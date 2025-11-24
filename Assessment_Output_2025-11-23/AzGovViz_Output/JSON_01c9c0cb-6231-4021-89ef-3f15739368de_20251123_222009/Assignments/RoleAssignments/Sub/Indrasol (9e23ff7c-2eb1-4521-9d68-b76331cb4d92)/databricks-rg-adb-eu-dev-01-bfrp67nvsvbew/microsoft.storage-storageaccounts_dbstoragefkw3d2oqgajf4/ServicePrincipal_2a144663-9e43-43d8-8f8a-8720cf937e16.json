@@ -1,0 +1,10 @@
+{
+  "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/databricks-rg-adb-eu-dev-01-bfrp67nvsvbew/providers/microsoft.storage/storageaccounts/dbstoragefkw3d2oqgajf4/providers/microsoft.authorization/roleassignments/2a144663-9e43-43d8-8f8a-8720cf937e16",
+  "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/databricks-rg-adb-eu-dev-01-bfrp67nvsvbew/providers/Microsoft.Storage/storageAccounts/dbstoragefkw3d2oqgajf4",
+  "DisplayName": "unity-catalog-access-connector",
+  "SignInName": null,
+  "RoleDefinitionName": "Storage Blob Data Contributor",
+  "RoleDefinitionId": "ba92f5b4-2d11-453d-a403-e96b0029c9fe",
+  "ObjectId": "e0b0f96c-ec15-4f23-bdf3-e196748ebd09",
+  "ObjectType": "ServicePrincipal"
+}

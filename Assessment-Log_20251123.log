@@ -1,0 +1,40 @@
+[2025-11-23 22:19:59] [Info] Checking prerequisites...
+[2025-11-23 22:19:59] [Success] PowerShell version: 7.5.2 ✓
+[2025-11-23 22:19:59] [Success] Module 'Az.Accounts' found ✓
+[2025-11-23 22:19:59] [Success] Module 'Az.ResourceGraph' found ✓
+[2025-11-23 22:25:15] [Info] Checking prerequisites...
+[2025-11-23 22:25:15] [Success] PowerShell version: 7.5.2 ✓
+[2025-11-23 22:25:15] [Success] Module 'Az.Accounts' found ✓
+[2025-11-23 22:25:15] [Success] Module 'Az.ResourceGraph' found ✓
+[2025-11-23 22:33:05] [Info] Checking prerequisites...
+[2025-11-23 22:33:05] [Success] PowerShell version: 7.5.2 ✓
+[2025-11-23 22:33:05] [Success] Module 'Az.Accounts' found ✓
+[2025-11-23 22:33:05] [Success] Module 'Az.ResourceGraph' found ✓
+[2025-11-23 22:34:24] [Info] Checking prerequisites...
+[2025-11-23 22:34:24] [Success] PowerShell version: 7.5.2 ✓
+[2025-11-23 22:34:24] [Success] Module 'Az.Accounts' found ✓
+[2025-11-23 22:34:24] [Success] Module 'Az.ResourceGraph' found ✓
+[2025-11-23 22:35:48] [Info] Checking prerequisites...
+[2025-11-23 22:35:48] [Success] PowerShell version: 7.5.2 ✓
+[2025-11-23 22:35:48] [Success] Module 'Az.Accounts' found ✓
+[2025-11-23 22:35:48] [Success] Module 'Az.ResourceGraph' found ✓
+[2025-11-23 22:39:04] [Info] Checking prerequisites...
+[2025-11-23 22:39:04] [Success] PowerShell version: 7.5.2 ✓
+[2025-11-23 22:39:04] [Success] Module 'Az.Accounts' found ✓
+[2025-11-23 22:39:04] [Success] Module 'Az.ResourceGraph' found ✓
+[2025-11-23 22:45:13] [Info] Checking prerequisites...
+[2025-11-23 22:45:13] [Success] PowerShell version: 7.5.2 ✓
+[2025-11-23 22:45:13] [Success] Module 'Az.Accounts' found ✓
+[2025-11-23 22:45:13] [Success] Module 'Az.ResourceGraph' found ✓
+[2025-11-23 22:48:35] [Info] Checking prerequisites...
+[2025-11-23 22:48:35] [Success] PowerShell version: 7.5.2 ✓
+[2025-11-23 22:48:35] [Success] Module 'Az.Accounts' found ✓
+[2025-11-23 22:48:35] [Success] Module 'Az.ResourceGraph' found ✓
+[2025-11-23 22:50:45] [Info] Checking prerequisites...
+[2025-11-23 22:50:45] [Success] PowerShell version: 7.5.2 ✓
+[2025-11-23 22:50:45] [Success] Module 'Az.Accounts' found ✓
+[2025-11-23 22:50:45] [Success] Module 'Az.ResourceGraph' found ✓
+[2025-11-23 22:51:22] [Info] Checking prerequisites...
+[2025-11-23 22:51:22] [Success] PowerShell version: 7.5.2 ✓
+[2025-11-23 22:51:22] [Success] Module 'Az.Accounts' found ✓
+[2025-11-23 22:51:22] [Success] Module 'Az.ResourceGraph' found ✓

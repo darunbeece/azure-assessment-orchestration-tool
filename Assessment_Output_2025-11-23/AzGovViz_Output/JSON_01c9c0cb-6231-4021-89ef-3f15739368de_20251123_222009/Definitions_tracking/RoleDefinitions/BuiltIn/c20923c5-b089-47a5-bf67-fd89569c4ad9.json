@@ -1,0 +1,33 @@
+{
+  "properties": {
+    "roleName": "Azure Programmable Connectivity Gateway Dataplane User",
+    "type": "BuiltInRole",
+    "description": "Allows access to all Gateway dataplane APIs.",
+    "assignableScopes": [
+      "/"
+    ],
+    "permissions": [
+      {
+        "actions": [
+          "Microsoft.ResourceHealth/availabilityStatuses/read",
+          "Microsoft.Resources/subscriptions/resourceGroups/read",
+          "Microsoft.Authorization/*/read",
+          "Microsoft.Insights/alertRules/*",
+          "Microsoft.Resources/deployments/*"
+        ],
+        "notActions": [],
+        "dataActions": [
+          "Microsoft.ProgrammableConnectivity/Gateways/NetworkAPIAccess"
+        ],
+        "notDataActions": []
+      }
+    ],
+    "createdOn": "2024-02-29T16:11:01.3963426Z",
+    "updatedOn": "2025-03-19T15:21:18.6264687Z",
+    "createdBy": null,
+    "updatedBy": null
+  },
+  "id": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/Microsoft.Authorization/roleDefinitions/c20923c5-b089-47a5-bf67-fd89569c4ad9",
+  "type": "Microsoft.Authorization/roleDefinitions",
+  "name": "c20923c5-b089-47a5-bf67-fd89569c4ad9"
+}

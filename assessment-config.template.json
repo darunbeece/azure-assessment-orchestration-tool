@@ -1,0 +1,56 @@
+{
+  "version": "1.0",
+  "description": "Azure Assessment Orchestration Tool Configuration",
+  "defaultOutputPath": "./Assessment_Output",
+  "azureConnection": {
+    "tenantId": "",
+    "subscriptionId": "",
+    "managementGroupId": ""
+  },
+  "assessments": {
+    "azGovViz": {
+      "enabled": true,
+      "parameters": {
+        "managementGroupId": "",
+        "hierarchyMapOnly": false,
+        "largeTenant": false,
+        "throttleLimit": 5,
+        "doAzureConsumption": false,
+        "noPolicyComplianceStates": false
+      }
+    },
+    "wara": {
+      "enabled": true,
+      "parameters": {
+        "subscriptionIds": [],
+        "resourceGroups": [],
+        "tags": "",
+        "specializedWorkloads": {
+          "avd": false,
+          "sap": false,
+          "hpc": false,
+          "avs": false
+        },
+        "generateReport": true
+      }
+    },
+    "psrule": {
+      "enabled": true,
+      "parameters": {
+        "subscriptionId": "",
+        "baseline": "Azure.Default",
+        "outputFormat": "Csv"
+      }
+    }
+  },
+  "logging": {
+    "logLevel": "Info",
+    "logToFile": true,
+    "logFileName": "Assessment-Log_{date}.log"
+  },
+  "notifications": {
+    "emailEnabled": false,
+    "emailRecipients": [],
+    "teamsWebhook": ""
+  }
+}

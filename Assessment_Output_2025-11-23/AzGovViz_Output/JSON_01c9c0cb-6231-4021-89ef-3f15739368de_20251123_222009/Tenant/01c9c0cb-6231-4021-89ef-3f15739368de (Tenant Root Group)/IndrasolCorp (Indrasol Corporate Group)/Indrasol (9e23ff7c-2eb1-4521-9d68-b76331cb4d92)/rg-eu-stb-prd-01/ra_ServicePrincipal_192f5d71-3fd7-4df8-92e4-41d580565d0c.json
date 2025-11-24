@@ -1,0 +1,10 @@
+{
+  "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.authorization/roleassignments/192f5d71-3fd7-4df8-92e4-41d580565d0c",
+  "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01",
+  "DisplayName": "SPN-STB-PRD-03",
+  "SignInName": null,
+  "RoleDefinitionName": "Website Contributor",
+  "RoleDefinitionId": "de139f84-1756-47ae-9be6-808fbbe84772",
+  "ObjectId": "4a9fa455-6ddd-4f3c-a862-fc3e573fb7e5",
+  "ObjectType": "ServicePrincipal"
+}

@@ -1,0 +1,186 @@
+[2025-11-23 22:16:34] [Success] Created date-stamped output directory: /Users/arund/Downloads/Repo/Assessment_Folder/Assessment_Output_2025-11-23
+[2025-11-23 22:16:34] [Info] Checking Azure connection...
+[2025-11-23 22:16:34] [Success] Connected to Azure as: arund@indrasol.com
+[2025-11-23 22:16:34] [Info] Tenant: 01c9c0cb-6231-4021-89ef-3f15739368de
+[2025-11-23 22:16:34] [Info] Subscription: Indrasol (9e23ff7c-2eb1-4521-9d68-b76331cb4d92)
+[2025-11-23 22:16:38] [Info] Starting WARA (Well-Architected Reliability Assessment)...
+[2025-11-23 22:16:38] [Success] WARA module loaded successfully
+[2025-11-23 22:16:39] [Info] Running WARA Collector for Subscription: 9e23ff7c-2eb1-4521-9d68-b76331cb4d92
+[2025-11-23 22:16:39] [Info] Step 1/3: Running WARA Collector...
+[2025-11-23 22:16:54] [Success] WARA data collected: WARA-File-2025-11-23-22-16.json
+[2025-11-23 22:16:54] [Info] Step 2/3: Running WARA Analyzer...
+[2025-11-23 22:16:56] [Success] WARA analysis completed: Expert-Analysis-v1-2025-11-23-22-16.xlsx
+[2025-11-23 22:16:56] [Success] WARA assessment completed successfully!
+[2025-11-23 22:16:56] [Info] Output location: /Users/arund/Downloads/Repo/Assessment_Folder/Assessment_Output_2025-11-23/WARA_Output
+[2025-11-23 22:19:14] [Info] Starting Azure Governance Visualizer Assessment...
+[2025-11-23 22:19:14] [Error] AzGovViz script not found at: /Users/arund/Downloads/Repo/Assessment_Folder/Azure-Governance-Visualizer/pwsh/AzGovVizParallel.ps1
+[2025-11-23 22:19:57] [Info] Exiting Azure Assessment Tool. Goodbye!
+[2025-11-23 22:19:59] [Info] Using existing output directory: /Users/arund/Downloads/Repo/Assessment_Folder/Assessment_Output_2025-11-23
+[2025-11-23 22:19:59] [Info] Checking Azure connection...
+[2025-11-23 22:19:59] [Success] Connected to Azure as: arund@indrasol.com
+[2025-11-23 22:19:59] [Info] Tenant: 01c9c0cb-6231-4021-89ef-3f15739368de
+[2025-11-23 22:19:59] [Info] Subscription: Indrasol (9e23ff7c-2eb1-4521-9d68-b76331cb4d92)
+[2025-11-23 22:20:01] [Info] Starting Azure Governance Visualizer Assessment...
+[2025-11-23 22:20:09] [Info] Running AzGovViz for Management Group: 01c9c0cb-6231-4021-89ef-3f15739368de
+[2025-11-23 22:23:35] [Success] AzGovViz assessment completed successfully!
+[2025-11-23 22:23:35] [Info] Output location: /Users/arund/Downloads/Repo/Assessment_Folder/Assessment_Output_2025-11-23/AzGovViz_Output
+[2025-11-23 22:25:15] [Info] Using existing output directory: /Users/arund/Downloads/Repo/Assessment_Folder/Assessment_Output_2025-11-23
+[2025-11-23 22:25:15] [Info] Checking Azure connection...
+[2025-11-23 22:25:15] [Success] Connected to Azure as: arund@indrasol.com
+[2025-11-23 22:25:15] [Info] Tenant: 01c9c0cb-6231-4021-89ef-3f15739368de
+[2025-11-23 22:25:15] [Info] Subscription: Indrasol (9e23ff7c-2eb1-4521-9d68-b76331cb4d92)
+[2025-11-23 22:25:19] [Info] Starting PSRule Assessment...
+[2025-11-23 22:25:20] [Warning] PSRule.Rules.Azure module not found. Installing from PowerShell Gallery...
+[2025-11-23 22:25:25] [Success] PSRule.Rules.Azure module loaded successfully
+[2025-11-23 22:27:44] [Info] Found 8 Terraform files
+[2025-11-23 22:27:44] [Info] Running PSRule analysis on Terraform code...
+[2025-11-23 22:28:11] [Success] Terraform code assessment completed!
+[2025-11-23 22:28:11] [Info] Results saved to: /Users/arund/Downloads/Repo/Assessment_Folder/Assessment_Output_2025-11-23/PSRule_Output/PSRule_Terraform_Results_20251123_222744.csv
+[2025-11-23 22:28:11] [Success] PSRule assessment completed successfully!
+[2025-11-23 22:28:11] [Info] Output location: /Users/arund/Downloads/Repo/Assessment_Folder/Assessment_Output_2025-11-23/PSRule_Output
+[2025-11-23 22:29:59] [Info] Starting PSRule Assessment...
+[2025-11-23 22:29:59] [Success] PSRule.Rules.Azure module loaded successfully
+[2025-11-23 22:30:11] [Warning] No Terraform files (*.tf) found in: /Users/arund/Downloads/Repo/Assessment_Folder
+[2025-11-23 22:30:11] [Warning] Skipping Terraform scan
+[2025-11-23 22:30:11] [Success] PSRule assessment completed successfully!
+[2025-11-23 22:30:11] [Info] Output location: /Users/arund/Downloads/Repo/Assessment_Folder/Assessment_Output_2025-11-23/PSRule_Output
+[2025-11-23 22:30:22] [Info] Starting PSRule Assessment...
+[2025-11-23 22:30:22] [Success] PSRule.Rules.Azure module loaded successfully
+[2025-11-23 22:30:41] [Info] Found 8 Terraform files
+[2025-11-23 22:30:41] [Info] Running PSRule analysis on Terraform code...
+[2025-11-23 22:32:21] [Success] Terraform code assessment completed!
+[2025-11-23 22:32:21] [Info] Results saved to: /Users/arund/Downloads/Repo/Assessment_Folder/Assessment_Output_2025-11-23/PSRule_Output/PSRule_Terraform_Results_20251123_223041.csv
+[2025-11-23 22:32:21] [Success] PSRule assessment completed successfully!
+[2025-11-23 22:32:21] [Info] Output location: /Users/arund/Downloads/Repo/Assessment_Folder/Assessment_Output_2025-11-23/PSRule_Output
+[2025-11-23 22:33:05] [Info] Using existing output directory: /Users/arund/Downloads/Repo/Assessment_Folder/Assessment_Output_2025-11-23
+[2025-11-23 22:33:05] [Info] Checking Azure connection...
+[2025-11-23 22:33:05] [Success] Connected to Azure as: arund@indrasol.com
+[2025-11-23 22:33:05] [Info] Tenant: 01c9c0cb-6231-4021-89ef-3f15739368de
+[2025-11-23 22:33:05] [Info] Subscription: Indrasol (9e23ff7c-2eb1-4521-9d68-b76331cb4d92)
+[2025-11-23 22:33:09] [Info] Starting PSRule Assessment...
+[2025-11-23 22:33:09] [Success] PSRule.Rules.Azure module loaded successfully
+[2025-11-23 22:33:23] [Error] Terraform path not found: /Users/arund/Downloads/Repo/Assessment_Folder/e can re‑add the Terraform‑scan logic to the script.
+[2025-11-23 22:33:26] [Info] Starting PSRule Assessment...
+[2025-11-23 22:33:26] [Success] PSRule.Rules.Azure module loaded successfully
+[2025-11-23 22:33:30] [Info] Exiting Azure Assessment Tool. Goodbye!
+[2025-11-23 22:33:39] [Info] Found 8 Terraform files
+[2025-11-23 22:33:39] [Info] Running PSRule analysis on Terraform code...
+[2025-11-23 22:34:17] [Success] Terraform code assessment completed!
+[2025-11-23 22:34:17] [Info] Results saved to: /Users/arund/Downloads/Repo/Assessment_Folder/Assessment_Output_2025-11-23/PSRule_Output/PSRule_Terraform_Results_20251123_223339.csv
+[2025-11-23 22:34:17] [Success] PSRule assessment completed successfully!
+[2025-11-23 22:34:17] [Info] Output location: /Users/arund/Downloads/Repo/Assessment_Folder/Assessment_Output_2025-11-23/PSRule_Output
+[2025-11-23 22:34:21] [Info] Exiting Azure Assessment Tool. Goodbye!
+[2025-11-23 22:34:24] [Info] Using existing output directory: /Users/arund/Downloads/Repo/Assessment_Folder/Assessment_Output_2025-11-23
+[2025-11-23 22:34:24] [Info] Checking Azure connection...
+[2025-11-23 22:34:24] [Success] Connected to Azure as: arund@indrasol.com
+[2025-11-23 22:34:24] [Info] Tenant: 01c9c0cb-6231-4021-89ef-3f15739368de
+[2025-11-23 22:34:24] [Info] Subscription: Indrasol (9e23ff7c-2eb1-4521-9d68-b76331cb4d92)
+[2025-11-23 22:34:27] [Info] Starting PSRule Assessment...
+[2025-11-23 22:34:27] [Success] PSRule.Rules.Azure module loaded successfully
+[2025-11-23 22:34:44] [Info] Found 8 Terraform files
+[2025-11-23 22:34:44] [Info] Running PSRule analysis on Terraform code...
+[2025-11-23 22:35:44] [Success] Terraform code assessment completed!
+[2025-11-23 22:35:44] [Info] Results saved to: /Users/arund/Downloads/Repo/Assessment_Folder/Assessment_Output_2025-11-23/PSRule_Output/PSRule_Terraform_Results_20251123_223444.csv
+[2025-11-23 22:35:44] [Success] PSRule assessment completed successfully!
+[2025-11-23 22:35:44] [Info] Output location: /Users/arund/Downloads/Repo/Assessment_Folder/Assessment_Output_2025-11-23/PSRule_Output
+[2025-11-23 22:35:46] [Info] Exiting Azure Assessment Tool. Goodbye!
+[2025-11-23 22:35:48] [Info] Using existing output directory: /Users/arund/Downloads/Repo/Assessment_Folder/Assessment_Output_2025-11-23
+[2025-11-23 22:35:48] [Info] Checking Azure connection...
+[2025-11-23 22:35:48] [Success] Connected to Azure as: arund@indrasol.com
+[2025-11-23 22:35:48] [Info] Tenant: 01c9c0cb-6231-4021-89ef-3f15739368de
+[2025-11-23 22:35:48] [Info] Subscription: Indrasol (9e23ff7c-2eb1-4521-9d68-b76331cb4d92)
+[2025-11-23 22:35:53] [Info] Starting PSRule Assessment...
+[2025-11-23 22:35:53] [Success] PSRule.Rules.Azure module loaded successfully
+[2025-11-23 22:36:04] [Info] Found 8 Terraform files
+[2025-11-23 22:36:04] [Info] Running PSRule analysis on Terraform code...
+[2025-11-23 22:38:56] [Success] Terraform code assessment completed!
+[2025-11-23 22:38:56] [Info] Results saved to: /Users/arund/Downloads/Repo/Assessment_Folder/Assessment_Output_2025-11-23/PSRule_Output/PSRule_Terraform_Results_20251123_223604.csv
+[2025-11-23 22:38:56] [Success] PSRule assessment completed successfully!
+[2025-11-23 22:38:56] [Info] Output location: /Users/arund/Downloads/Repo/Assessment_Folder/Assessment_Output_2025-11-23/PSRule_Output
+[2025-11-23 22:39:02] [Info] Exiting Azure Assessment Tool. Goodbye!
+[2025-11-23 22:39:04] [Info] Using existing output directory: /Users/arund/Downloads/Repo/Assessment_Folder/Assessment_Output_2025-11-23
+[2025-11-23 22:39:04] [Info] Checking Azure connection...
+[2025-11-23 22:39:04] [Success] Connected to Azure as: arund@indrasol.com
+[2025-11-23 22:39:04] [Info] Tenant: 01c9c0cb-6231-4021-89ef-3f15739368de
+[2025-11-23 22:39:04] [Info] Subscription: Indrasol (9e23ff7c-2eb1-4521-9d68-b76331cb4d92)
+[2025-11-23 22:39:08] [Info] Starting PSRule Assessment...
+[2025-11-23 22:39:08] [Success] PSRule.Rules.Azure module loaded successfully
+[2025-11-23 22:39:21] [Info] Found 8 Terraform files
+[2025-11-23 22:39:21] [Info] Running PSRule analysis on Terraform code...
+[2025-11-23 22:39:21] [Success] Terraform code assessment completed!
+[2025-11-23 22:39:21] [Info] Results saved to: /Users/arund/Downloads/Repo/Assessment_Folder/Assessment_Output_2025-11-23/PSRule_Output/PSRule_Terraform_Results_20251123_223921.csv
+[2025-11-23 22:39:21] [Success] PSRule assessment completed successfully!
+[2025-11-23 22:39:21] [Info] Output location: /Users/arund/Downloads/Repo/Assessment_Folder/Assessment_Output_2025-11-23/PSRule_Output
+[2025-11-23 22:42:42] [Info] Starting PSRule Assessment...
+[2025-11-23 22:42:42] [Success] PSRule.Rules.Azure module loaded successfully
+[2025-11-23 22:42:48] [Info] Found 45 Terraform files
+[2025-11-23 22:42:48] [Info] Running PSRule analysis on Terraform code...
+[2025-11-23 22:42:50] [Success] Terraform code assessment completed!
+[2025-11-23 22:42:50] [Info] Results saved to: /Users/arund/Downloads/Repo/Assessment_Folder/Assessment_Output_2025-11-23/PSRule_Output/PSRule_Terraform_Results_20251123_224248.csv
+[2025-11-23 22:42:50] [Success] PSRule assessment completed successfully!
+[2025-11-23 22:42:50] [Info] Output location: /Users/arund/Downloads/Repo/Assessment_Folder/Assessment_Output_2025-11-23/PSRule_Output
+[2025-11-23 22:45:12] [Info] Exiting Azure Assessment Tool. Goodbye!
+[2025-11-23 22:45:13] [Info] Using existing output directory: /Users/arund/Downloads/Repo/Assessment_Folder/Assessment_Output_2025-11-23
+[2025-11-23 22:45:13] [Info] Checking Azure connection...
+[2025-11-23 22:45:13] [Success] Connected to Azure as: arund@indrasol.com
+[2025-11-23 22:45:13] [Info] Tenant: 01c9c0cb-6231-4021-89ef-3f15739368de
+[2025-11-23 22:45:13] [Info] Subscription: Indrasol (9e23ff7c-2eb1-4521-9d68-b76331cb4d92)
+[2025-11-23 22:45:17] [Info] Starting PSRule Assessment...
+[2025-11-23 22:45:17] [Success] PSRule.Rules.Azure module loaded successfully
+[2025-11-23 22:45:35] [Info] Found 4 Terraform files
+[2025-11-23 22:45:35] [Info] Running PSRule analysis on Terraform code...
+[2025-11-23 22:46:44] [Success] Terraform code assessment completed!
+[2025-11-23 22:46:44] [Info] Results saved to: /Users/arund/Downloads/Repo/Assessment_Folder/Assessment_Output_2025-11-23/PSRule_Output/PSRule_Terraform_Results_20251123_224535.csv
+[2025-11-23 22:46:44] [Success] PSRule assessment completed successfully!
+[2025-11-23 22:46:44] [Info] Output location: /Users/arund/Downloads/Repo/Assessment_Folder/Assessment_Output_2025-11-23/PSRule_Output
+[2025-11-23 22:46:49] [Info] Starting PSRule Assessment...
+[2025-11-23 22:46:49] [Success] PSRule.Rules.Azure module loaded successfully
+[2025-11-23 22:47:03] [Info] Found 4 Terraform files
+[2025-11-23 22:47:03] [Info] Running PSRule analysis on Terraform code...
+[2025-11-23 22:48:15] [Success] Terraform code assessment completed!
+[2025-11-23 22:48:15] [Info] Results saved to: /Users/arund/Downloads/Repo/Assessment_Folder/Assessment_Output_2025-11-23/PSRule_Output/PSRule_Terraform_Results_20251123_224703.csv
+[2025-11-23 22:48:15] [Success] PSRule assessment completed successfully!
+[2025-11-23 22:48:15] [Info] Output location: /Users/arund/Downloads/Repo/Assessment_Folder/Assessment_Output_2025-11-23/PSRule_Output
+[2025-11-23 22:48:20] [Info] Exiting Azure Assessment Tool. Goodbye!
+[2025-11-23 22:48:35] [Info] Using existing output directory: /Users/arund/Downloads/Repo/Assessment_Folder/Assessment_Output_2025-11-23
+[2025-11-23 22:48:35] [Info] Checking Azure connection...
+[2025-11-23 22:48:35] [Success] Connected to Azure as: arund@indrasol.com
+[2025-11-23 22:48:35] [Info] Tenant: 01c9c0cb-6231-4021-89ef-3f15739368de
+[2025-11-23 22:48:35] [Info] Subscription: Indrasol (9e23ff7c-2eb1-4521-9d68-b76331cb4d92)
+[2025-11-23 22:48:39] [Info] Starting PSRule Assessment...
+[2025-11-23 22:48:39] [Success] PSRule.Rules.Azure module loaded successfully
+[2025-11-23 22:48:51] [Info] Found 4 Terraform files
+[2025-11-23 22:48:51] [Info] Running PSRule analysis on Terraform code...
+[2025-11-23 22:50:37] [Success] Terraform code assessment completed!
+[2025-11-23 22:50:37] [Info] Results saved to: /Users/arund/Downloads/Repo/Assessment_Folder/Assessment_Output_2025-11-23/PSRule_Output/PSRule_Terraform_Results_20251123_224851.csv
+[2025-11-23 22:50:37] [Success] PSRule assessment completed successfully!
+[2025-11-23 22:50:37] [Info] Output location: /Users/arund/Downloads/Repo/Assessment_Folder/Assessment_Output_2025-11-23/PSRule_Output
+[2025-11-23 22:50:43] [Info] Exiting Azure Assessment Tool. Goodbye!
+[2025-11-23 22:50:45] [Info] Using existing output directory: /Users/arund/Downloads/Repo/Assessment_Folder/Assessment_Output_2025-11-23
+[2025-11-23 22:50:45] [Info] Checking Azure connection...
+[2025-11-23 22:50:45] [Success] Connected to Azure as: arund@indrasol.com
+[2025-11-23 22:50:45] [Info] Tenant: 01c9c0cb-6231-4021-89ef-3f15739368de
+[2025-11-23 22:50:45] [Info] Subscription: Indrasol (9e23ff7c-2eb1-4521-9d68-b76331cb4d92)
+[2025-11-23 22:50:47] [Info] Starting WARA (Well-Architected Reliability Assessment)...
+[2025-11-23 22:50:47] [Success] WARA module loaded successfully
+[2025-11-23 22:50:51] [Info] Running WARA Collector for Subscription: 9e23ff7c-2eb1-4521-9d68-b76331cb4d92
+[2025-11-23 22:50:51] [Info] Step 1/3: Running WARA Collector...
+[2025-11-23 22:51:08] [Success] WARA data collected: WARA-File-2025-11-23-22-51.json
+[2025-11-23 22:51:08] [Info] Step 2/3: Running WARA Analyzer...
+[2025-11-23 22:51:12] [Success] WARA analysis completed: Expert-Analysis-v1-2025-11-23-22-51.xlsx
+[2025-11-23 22:51:12] [Success] WARA assessment completed successfully!
+[2025-11-23 22:51:12] [Info] Output location: /Users/arund/Downloads/Repo/Assessment_Folder/Assessment_Output_2025-11-23/WARA_Output
+[2025-11-23 22:51:18] [Info] Exiting Azure Assessment Tool. Goodbye!
+[2025-11-23 22:51:22] [Info] Using existing output directory: /Users/arund/Downloads/Repo/Assessment_Folder/Assessment_Output_2025-11-23
+[2025-11-23 22:51:22] [Info] Checking Azure connection...
+[2025-11-23 22:51:22] [Success] Connected to Azure as: arund@indrasol.com
+[2025-11-23 22:51:22] [Info] Tenant: 01c9c0cb-6231-4021-89ef-3f15739368de
+[2025-11-23 22:51:22] [Info] Subscription: Indrasol (9e23ff7c-2eb1-4521-9d68-b76331cb4d92)
+[2025-11-23 22:51:27] [Info] Starting PSRule Assessment...
+[2025-11-23 22:51:27] [Success] PSRule.Rules.Azure module loaded successfully
+[2025-11-23 22:51:40] [Info] Found 4 Terraform files
+[2025-11-23 22:51:40] [Info] Running PSRule analysis on Terraform code...
+[2025-11-23 22:51:41] [Success] Terraform code assessment completed!
+[2025-11-23 22:51:41] [Info] Results saved to: /Users/arund/Downloads/Repo/Assessment_Folder/Assessment_Output_2025-11-23/PSRule_Output/PSRule_Terraform_Results_20251123_225140.csv
+[2025-11-23 22:51:41] [Success] PSRule assessment completed successfully!
+[2025-11-23 22:51:41] [Info] Output location: /Users/arund/Downloads/Repo/Assessment_Folder/Assessment_Output_2025-11-23/PSRule_Output

@@ -1,0 +1,10 @@
+{
+  "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/d973761f-253c-45be-8524-942bc96c4da2",
+  "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92",
+  "DisplayName": "Chandrasekhar Ilindra",
+  "SignInName": "chandra@indrasol.com",
+  "RoleDefinitionName": "Owner",
+  "RoleDefinitionId": "8e3af657-a8ff-443c-a75c-2fe8c4bcb635",
+  "ObjectId": "270e9f35-d93b-4373-8244-625af9e13b67",
+  "ObjectType": "User"
+}

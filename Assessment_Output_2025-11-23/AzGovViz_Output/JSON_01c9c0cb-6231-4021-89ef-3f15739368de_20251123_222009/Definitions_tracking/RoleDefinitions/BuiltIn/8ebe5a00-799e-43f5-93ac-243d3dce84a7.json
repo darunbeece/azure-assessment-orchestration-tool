@@ -1,0 +1,27 @@
+{
+  "properties": {
+    "roleName": "Search Index Data Contributor",
+    "type": "BuiltInRole",
+    "description": "Grants full access to Azure Cognitive Search index data.",
+    "assignableScopes": [
+      "/"
+    ],
+    "permissions": [
+      {
+        "actions": [],
+        "notActions": [],
+        "dataActions": [
+          "Microsoft.Search/searchServices/indexes/documents/*"
+        ],
+        "notDataActions": []
+      }
+    ],
+    "createdOn": "2021-06-01T22:15:16.5388472Z",
+    "updatedOn": "2021-11-11T20:15:11.5504385Z",
+    "createdBy": null,
+    "updatedBy": null
+  },
+  "id": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/Microsoft.Authorization/roleDefinitions/8ebe5a00-799e-43f5-93ac-243d3dce84a7",
+  "type": "Microsoft.Authorization/roleDefinitions",
+  "name": "8ebe5a00-799e-43f5-93ac-243d3dce84a7"
+}

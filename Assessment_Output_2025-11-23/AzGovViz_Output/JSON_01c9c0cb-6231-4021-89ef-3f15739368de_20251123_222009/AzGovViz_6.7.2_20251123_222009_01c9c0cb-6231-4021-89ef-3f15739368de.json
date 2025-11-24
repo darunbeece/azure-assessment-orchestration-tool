@@ -1,0 +1,1402 @@
+{
+  "Tenant": {
+    "TenantId": "01c9c0cb-6231-4021-89ef-3f15739368de",
+    "RoleAssignments": {
+      "/providers/microsoft.authorization/roleassignments/1db23b06-0949-44ba-8514-6d3264c1b3d9": [
+        {
+          "RoleAssignmentId": "/providers/microsoft.authorization/roleassignments/1db23b06-0949-44ba-8514-6d3264c1b3d9",
+          "Scope": "/",
+          "DisplayName": "Chandrasekhar Ilindra",
+          "SignInName": "chandra@indrasol.com",
+          "RoleDefinitionName": "User Access Administrator",
+          "RoleDefinitionId": "18d7d88d-d35e-4fb5-a5c3-7773c20a72d9",
+          "ObjectId": "270e9f35-d93b-4373-8244-625af9e13b67",
+          "ObjectType": "User",
+          "PIM": "false"
+        }
+      ],
+      "/providers/microsoft.authorization/roleassignments/649c14fb-5286-4d95-ba6c-64a0742f36e0": [
+        {
+          "RoleAssignmentId": "/providers/microsoft.authorization/roleassignments/649c14fb-5286-4d95-ba6c-64a0742f36e0",
+          "Scope": "/",
+          "DisplayName": "Arun D",
+          "SignInName": "arund@indrasol.com",
+          "RoleDefinitionName": "User Access Administrator",
+          "RoleDefinitionId": "18d7d88d-d35e-4fb5-a5c3-7773c20a72d9",
+          "ObjectId": "037ca6a5-ac26-435b-a4d0-682d586a8d7a",
+          "ObjectType": "User",
+          "PIM": "false"
+        }
+      ]
+    },
+    "ManagementGroups": {
+      "01c9c0cb-6231-4021-89ef-3f15739368de": {
+        "MgId": "01c9c0cb-6231-4021-89ef-3f15739368de",
+        "MgName": "Tenant Root Group",
+        "mgParentId": "TenantRoot",
+        "mgParentName": "TenantRoot",
+        "level": "0",
+        "PolicyDefinitionsCustom": {},
+        "PolicySetDefinitionsCustom": {},
+        "BlueprintDefinitions": {},
+        "PolicyAssignments": {},
+        "RoleAssignments": {
+          "/providers/microsoft.management/managementgroups/01c9c0cb-6231-4021-89ef-3f15739368de/providers/microsoft.authorization/roleassignments/5a5a750c-87d9-47cc-819d-932616483d62": [
+            {
+              "RoleAssignmentId": "/providers/microsoft.management/managementgroups/01c9c0cb-6231-4021-89ef-3f15739368de/providers/microsoft.authorization/roleassignments/5a5a750c-87d9-47cc-819d-932616483d62",
+              "Scope": "/providers/Microsoft.Management/managementGroups/01c9c0cb-6231-4021-89ef-3f15739368de",
+              "DisplayName": "Arun D",
+              "SignInName": "arund@indrasol.com",
+              "RoleDefinitionName": "Owner",
+              "RoleDefinitionId": "8e3af657-a8ff-443c-a75c-2fe8c4bcb635",
+              "ObjectId": "037ca6a5-ac26-435b-a4d0-682d586a8d7a",
+              "ObjectType": "User",
+              "PIM": "false"
+            }
+          ]
+        },
+        "DiagnosticSettings": {},
+        "Subscriptions": {},
+        "ManagementGroups": {
+          "IndrasolCorp": {
+            "MgId": "IndrasolCorp",
+            "MgName": "Indrasol Corporate Group",
+            "mgParentId": "01c9c0cb-6231-4021-89ef-3f15739368de",
+            "mgParentName": "Tenant Root Group",
+            "level": "1",
+            "PolicyDefinitionsCustom": {},
+            "PolicySetDefinitionsCustom": {},
+            "BlueprintDefinitions": {},
+            "PolicyAssignments": {},
+            "RoleAssignments": {
+              "/providers/microsoft.management/managementgroups/indrasolcorp/providers/microsoft.authorization/roleassignments/c59d1fd0-b0ed-4c8d-be84-1167a4d3082a": [
+                {
+                  "RoleAssignmentId": "/providers/microsoft.management/managementgroups/indrasolcorp/providers/microsoft.authorization/roleassignments/c59d1fd0-b0ed-4c8d-be84-1167a4d3082a",
+                  "Scope": "/providers/Microsoft.Management/managementGroups/IndrasolCorp",
+                  "DisplayName": "Chandrasekhar Ilindra",
+                  "SignInName": "chandra@indrasol.com",
+                  "RoleDefinitionName": "Owner",
+                  "RoleDefinitionId": "8e3af657-a8ff-443c-a75c-2fe8c4bcb635",
+                  "ObjectId": "270e9f35-d93b-4373-8244-625af9e13b67",
+                  "ObjectType": "User",
+                  "PIM": "false"
+                }
+              ]
+            },
+            "DiagnosticSettings": {},
+            "Subscriptions": {
+              "9e23ff7c-2eb1-4521-9d68-b76331cb4d92": {
+                "SubscriptionName": "Indrasol",
+                "SubscriptionQuotaId": "MPN_2014-09-01",
+                "SubscriptionState": "Enabled",
+                "SubscriptionTags": {},
+                "PolicyDefinitionsCustom": {
+                  "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/policydefinitions/3567e107-5dab-4b94-bfea-9c5f2d0386ca": {
+                    "properties": {
+                      "displayName": "Allowed_resources_Webapp",
+                      "policyType": "Custom",
+                      "mode": "All",
+                      "metadata": {
+                        "category": "Custom",
+                        "createdBy": "037ca6a5-ac26-435b-a4d0-682d586a8d7a",
+                        "createdOn": "2025-05-11T02:21:52.2513802Z",
+                        "updatedBy": null,
+                        "updatedOn": null
+                      },
+                      "parameters": {
+                        "allowedLocations": {
+                          "type": "Array",
+                          "metadata": {
+                            "displayName": "Allowed Locations",
+                            "description": "Allowed regions (e.g., eastus, westus).",
+                            "strongType": "location"
+                          }
+                        },
+                        "allowedResourceTypes": {
+                          "type": "Array",
+                          "metadata": {
+                            "displayName": "Allowed Resource Types",
+                            "description": "Allowed Web App and component resource types.",
+                            "strongType": "resourceTypes"
+                          },
+                          "defaultValue": [
+                            "Microsoft.Web/sites",
+                            "Microsoft.Web/serverfarms",
+                            "Microsoft.Insights/components",
+                            "Microsoft.Web/connections",
+                            "Microsoft.Web/certificates",
+                            "Microsoft.Web/sites/slots",
+                            "Microsoft.Storage/storageAccounts"
+                          ]
+                        }
+                      },
+                      "policyRule": {
+                        "if": {
+                          "anyOf": [
+                            {
+                              "allOf": [
+                                {
+                                  "field": "type",
+                                  "notIn": "[parameters('allowedResourceTypes')]"
+                                },
+                                {
+                                  "field": "type",
+                                  "notEquals": "Microsoft.Resources/resourceGroups"
+                                }
+                              ]
+                            },
+                            {
+                              "field": "location",
+                              "notIn": "[parameters('allowedLocations')]"
+                            }
+                          ]
+                        },
+                        "then": {
+                          "effect": "deny"
+                        }
+                      }
+                    },
+                    "id": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/Microsoft.Authorization/policyDefinitions/3567e107-5dab-4b94-bfea-9c5f2d0386ca",
+                    "type": "Microsoft.Authorization/policyDefinitions",
+                    "name": "3567e107-5dab-4b94-bfea-9c5f2d0386ca",
+                    "systemData": {
+                      "createdBy": "arun.dhanaraj@indrasol.com",
+                      "createdByType": "User",
+                      "createdAt": "2025-05-11T02:21:52.2652828Z",
+                      "lastModifiedBy": "arun.dhanaraj@indrasol.com",
+                      "lastModifiedByType": "User",
+                      "lastModifiedAt": "2025-05-11T02:21:52.2652828Z"
+                    }
+                  }
+                },
+                "PolicySetDefinitionsCustom": {},
+                "BlueprintDefinitions": {},
+                "PolicyAssignments": {},
+                "RoleAssignments": {
+                  "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/4d894a3c-eecf-4375-90ea-9940f65d26ed": [
+                    {
+                      "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/4d894a3c-eecf-4375-90ea-9940f65d26ed",
+                      "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92",
+                      "DisplayName": "Arun D",
+                      "SignInName": "arund@indrasol.com",
+                      "RoleDefinitionName": "Owner",
+                      "RoleDefinitionId": "8e3af657-a8ff-443c-a75c-2fe8c4bcb635",
+                      "ObjectId": "037ca6a5-ac26-435b-a4d0-682d586a8d7a",
+                      "ObjectType": "User",
+                      "PIM": "false"
+                    }
+                  ],
+                  "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/4f439729-9919-4a9e-856e-0ad97459be3b": [
+                    {
+                      "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/4f439729-9919-4a9e-856e-0ad97459be3b",
+                      "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92",
+                      "DisplayName": "SPN-SCAN-POC-01",
+                      "SignInName": null,
+                      "RoleDefinitionName": "scan_role",
+                      "RoleDefinitionId": "83ed39fd-30c2-46e2-a0c6-67fc2ceb66c0",
+                      "ObjectId": "c997838c-d264-4698-abf4-3ef3c02d1a04",
+                      "ObjectType": "ServicePrincipal",
+                      "PIM": "false"
+                    }
+                  ],
+                  "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/62d1aa72-566d-445a-a940-bc7bfdf4c4c2": [
+                    {
+                      "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/62d1aa72-566d-445a-a940-bc7bfdf4c4c2",
+                      "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92",
+                      "DisplayName": "Vasavi Chavala",
+                      "SignInName": "vasavi.chavala@indrasol.com",
+                      "RoleDefinitionName": "Storage Blob Data Owner",
+                      "RoleDefinitionId": "b7e6dc6d-f1e8-4753-8033-0f276bb0955b",
+                      "ObjectId": "47c1a053-2845-47ae-97ba-1537f5712bf0",
+                      "ObjectType": "User",
+                      "PIM": "false"
+                    }
+                  ],
+                  "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/67f113b2-6f33-4f79-81b7-c1cd8d0197d3": [
+                    {
+                      "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/67f113b2-6f33-4f79-81b7-c1cd8d0197d3",
+                      "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92",
+                      "DisplayName": "SPN-STB-PRD-03",
+                      "SignInName": null,
+                      "RoleDefinitionName": "Contributor",
+                      "RoleDefinitionId": "b24988ac-6180-42a0-ab88-20f7382dd24c",
+                      "ObjectId": "4a9fa455-6ddd-4f3c-a862-fc3e573fb7e5",
+                      "ObjectType": "ServicePrincipal",
+                      "PIM": "false"
+                    }
+                  ],
+                  "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/68990e3f-75a3-4ffa-9ac0-62a00fa96cdc": [
+                    {
+                      "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/68990e3f-75a3-4ffa-9ac0-62a00fa96cdc",
+                      "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92",
+                      "DisplayName": "Indraone",
+                      "SignInName": null,
+                      "RoleDefinitionName": "Reader",
+                      "RoleDefinitionId": "acdd72a7-3385-48ef-bd42-f606fba81ae7",
+                      "ObjectId": "d3aefd40-748e-4eb4-b2b2-0dbdd432a7dd",
+                      "ObjectType": "ServicePrincipal",
+                      "PIM": "false"
+                    }
+                  ],
+                  "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/6dada076-4a0e-4f99-b7b9-4a7a9fe40cf5": [
+                    {
+                      "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/6dada076-4a0e-4f99-b7b9-4a7a9fe40cf5",
+                      "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92",
+                      "DisplayName": "Karthik Gudipally",
+                      "SignInName": "karthik.gudipally@indrasol.com",
+                      "RoleDefinitionName": "Reader",
+                      "RoleDefinitionId": "acdd72a7-3385-48ef-bd42-f606fba81ae7",
+                      "ObjectId": "8013e283-7b3a-4c0e-b473-fa0a938c7567",
+                      "ObjectType": "User",
+                      "PIM": "false"
+                    }
+                  ],
+                  "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/8a9bea61-9820-4532-9d2c-93f8048cd176": [
+                    {
+                      "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/8a9bea61-9820-4532-9d2c-93f8048cd176",
+                      "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92",
+                      "DisplayName": "Rithin Gullapalli",
+                      "SignInName": "rithin.gullapalli@indrasol.com",
+                      "RoleDefinitionName": "Reader",
+                      "RoleDefinitionId": "acdd72a7-3385-48ef-bd42-f606fba81ae7",
+                      "ObjectId": "0615080f-1c3f-4f04-9714-e2e05d31a97f",
+                      "ObjectType": "User",
+                      "PIM": "false"
+                    }
+                  ],
+                  "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/90c7097a-2015-4a52-8d03-7c3827d710ae": [
+                    {
+                      "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/90c7097a-2015-4a52-8d03-7c3827d710ae",
+                      "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92",
+                      "DisplayName": "Vasavi Chavala",
+                      "SignInName": "vasavi.chavala@indrasol.com",
+                      "RoleDefinitionName": "Storage Account Contributor",
+                      "RoleDefinitionId": "17d1049b-9a84-46fb-8f53-869881c3d3ab",
+                      "ObjectId": "47c1a053-2845-47ae-97ba-1537f5712bf0",
+                      "ObjectType": "User",
+                      "PIM": "false"
+                    }
+                  ],
+                  "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/d973761f-253c-45be-8524-942bc96c4da2": [
+                    {
+                      "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/d973761f-253c-45be-8524-942bc96c4da2",
+                      "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92",
+                      "DisplayName": "Chandrasekhar Ilindra",
+                      "SignInName": "chandra@indrasol.com",
+                      "RoleDefinitionName": "Owner",
+                      "RoleDefinitionId": "8e3af657-a8ff-443c-a75c-2fe8c4bcb635",
+                      "ObjectId": "270e9f35-d93b-4373-8244-625af9e13b67",
+                      "ObjectType": "User",
+                      "PIM": "false"
+                    }
+                  ],
+                  "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/df1f5ac2-e87d-400d-b334-c1ab59c0332b": [
+                    {
+                      "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/df1f5ac2-e87d-400d-b334-c1ab59c0332b",
+                      "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92",
+                      "DisplayName": "az-demo",
+                      "SignInName": null,
+                      "RoleDefinitionName": "Contributor",
+                      "RoleDefinitionId": "b24988ac-6180-42a0-ab88-20f7382dd24c",
+                      "ObjectId": "741a81aa-48ed-43d9-b20f-145c6fd43186",
+                      "ObjectType": "ServicePrincipal",
+                      "PIM": "false"
+                    }
+                  ],
+                  "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/e2759ff2-dc48-43f3-8eb3-36b305eee889": [
+                    {
+                      "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/e2759ff2-dc48-43f3-8eb3-36b305eee889",
+                      "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92",
+                      "DisplayName": "Karthik Gudipally",
+                      "SignInName": "karthik.gudipally@indrasol.com",
+                      "RoleDefinitionName": "Security Reader",
+                      "RoleDefinitionId": "39bc4728-0917-49c7-9d2c-d95423bc2eb4",
+                      "ObjectId": "8013e283-7b3a-4c0e-b473-fa0a938c7567",
+                      "ObjectType": "User",
+                      "PIM": "false"
+                    }
+                  ],
+                  "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/e322532d-1721-45fe-b950-605fdb8f34d2": [
+                    {
+                      "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/e322532d-1721-45fe-b950-605fdb8f34d2",
+                      "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92",
+                      "DisplayName": "INDRA-CMD-SEARCH",
+                      "SignInName": null,
+                      "RoleDefinitionName": "Reader",
+                      "RoleDefinitionId": "acdd72a7-3385-48ef-bd42-f606fba81ae7",
+                      "ObjectId": "f44e95d2-49d0-4cc9-bc4b-7a4ddbfca246",
+                      "ObjectType": "ServicePrincipal",
+                      "PIM": "false"
+                    }
+                  ],
+                  "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/e3fb8bde-e826-45c1-93f5-de5e3cd665e3": [
+                    {
+                      "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/e3fb8bde-e826-45c1-93f5-de5e3cd665e3",
+                      "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92",
+                      "DisplayName": "Brahma Gupta  Ilindra",
+                      "SignInName": "bgupta@indrasol.com",
+                      "RoleDefinitionName": "Owner",
+                      "RoleDefinitionId": "8e3af657-a8ff-443c-a75c-2fe8c4bcb635",
+                      "ObjectId": "48b87c77-194f-4401-a03c-fcdae0e10125",
+                      "ObjectType": "User",
+                      "PIM": "false"
+                    }
+                  ]
+                },
+                "BlueprintAssignments": {},
+                "DiagnosticSettings": {},
+                "ResourceGroups": {
+                  "databricks-rg-adb-eu-dev-01-bfrp67nvsvbew": {
+                    "Resources": {
+                      "microsoft.storage-storageaccounts_dbstoragefkw3d2oqgajf4": {
+                        "RoleAssignments": {
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/databricks-rg-adb-eu-dev-01-bfrp67nvsvbew/providers/microsoft.storage/storageaccounts/dbstoragefkw3d2oqgajf4/providers/microsoft.authorization/roleassignments/2a144663-9e43-43d8-8f8a-8720cf937e16": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/databricks-rg-adb-eu-dev-01-bfrp67nvsvbew/providers/microsoft.storage/storageaccounts/dbstoragefkw3d2oqgajf4/providers/microsoft.authorization/roleassignments/2a144663-9e43-43d8-8f8a-8720cf937e16",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/databricks-rg-adb-eu-dev-01-bfrp67nvsvbew/providers/Microsoft.Storage/storageAccounts/dbstoragefkw3d2oqgajf4",
+                              "DisplayName": "unity-catalog-access-connector",
+                              "SignInName": null,
+                              "RoleDefinitionName": "Storage Blob Data Contributor",
+                              "RoleDefinitionId": "ba92f5b4-2d11-453d-a403-e96b0029c9fe",
+                              "ObjectId": "e0b0f96c-ec15-4f23-bdf3-e196748ebd09",
+                              "ObjectType": "ServicePrincipal",
+                              "PIM": "false"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "rg-eu-adb-dev-01": {
+                    "Resources": {
+                      "microsoft.storage-storageaccounts_saadbuc02": {
+                        "RoleAssignments": {
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-adb-dev-01/providers/microsoft.storage/storageaccounts/saadbuc02/providers/microsoft.authorization/roleassignments/205b78a0-261f-4cf6-8d62-0f89a1845d7a": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-adb-dev-01/providers/microsoft.storage/storageaccounts/saadbuc02/providers/microsoft.authorization/roleassignments/205b78a0-261f-4cf6-8d62-0f89a1845d7a",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-ADB-DEV-01/providers/Microsoft.Storage/storageAccounts/saadbuc02",
+                              "DisplayName": "unity-catalog-access-connector",
+                              "SignInName": null,
+                              "RoleDefinitionName": "Storage Blob Data Contributor",
+                              "RoleDefinitionId": "ba92f5b4-2d11-453d-a403-e96b0029c9fe",
+                              "ObjectId": "e0b0f96c-ec15-4f23-bdf3-e196748ebd09",
+                              "ObjectType": "ServicePrincipal",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-adb-dev-01/providers/microsoft.storage/storageaccounts/saadbuc02/providers/microsoft.authorization/roleassignments/8825cd1f-d76a-4be5-9f19-436af57c4b82": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-adb-dev-01/providers/microsoft.storage/storageaccounts/saadbuc02/providers/microsoft.authorization/roleassignments/8825cd1f-d76a-4be5-9f19-436af57c4b82",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-ADB-DEV-01/providers/Microsoft.Storage/storageAccounts/saadbuc02",
+                              "DisplayName": "ADB-METASTORE-ADMIN",
+                              "SignInName": null,
+                              "RoleDefinitionName": "Storage Blob Data Contributor",
+                              "RoleDefinitionId": "ba92f5b4-2d11-453d-a403-e96b0029c9fe",
+                              "ObjectId": "fc0a8ef6-0fa4-42eb-9d94-1e4d92044b40",
+                              "ObjectType": "Group",
+                              "PIM": "false"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "rg-eu-dev-prd-01": {
+                    "Resources": {
+                      "microsoft.network-virtualnetworks_rg-eu-dev-prd-01-vnet": {
+                        "RoleAssignments": {
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-dev-prd-01/providers/microsoft.network/virtualnetworks/rg-eu-dev-prd-01-vnet/subnets/default/providers/microsoft.authorization/roleassignments/4a2cabb4-e429-889e-20e2-3537e77ee0f4": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-dev-prd-01/providers/microsoft.network/virtualnetworks/rg-eu-dev-prd-01-vnet/subnets/default/providers/microsoft.authorization/roleassignments/4a2cabb4-e429-889e-20e2-3537e77ee0f4",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/RG-EU-DEV-PRD-01/providers/Microsoft.Network/virtualNetworks/RG-EU-DEV-PRD-01-vnet/subnets/default",
+                              "DisplayName": null,
+                              "SignInName": null,
+                              "RoleDefinitionName": "Network Contributor",
+                              "RoleDefinitionId": "4d97b98b-1d4f-4787-a291-c67834d212e7",
+                              "ObjectId": "3072ea51-8558-4ca0-bbc5-5e81695ca0b0",
+                              "ObjectType": "Unknown",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-dev-prd-01/providers/microsoft.network/virtualnetworks/rg-eu-dev-prd-01-vnet/subnets/virtual-node-aci/providers/microsoft.authorization/roleassignments/f3d66160-dd90-581a-f8e8-bcdd45596adc": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-dev-prd-01/providers/microsoft.network/virtualnetworks/rg-eu-dev-prd-01-vnet/subnets/virtual-node-aci/providers/microsoft.authorization/roleassignments/f3d66160-dd90-581a-f8e8-bcdd45596adc",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/RG-EU-DEV-PRD-01/providers/Microsoft.Network/virtualNetworks/RG-EU-DEV-PRD-01-vnet/subnets/virtual-node-aci",
+                              "DisplayName": null,
+                              "SignInName": null,
+                              "RoleDefinitionName": "Network Contributor",
+                              "RoleDefinitionId": "4d97b98b-1d4f-4787-a291-c67834d212e7",
+                              "ObjectId": "3f33a80c-e4d4-4af0-99a7-8db5d87c8102",
+                              "ObjectType": "Unknown",
+                              "PIM": "false"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "rg-eu-stb-prd-01": {
+                    "RoleAssignments": {
+                      "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.authorization/roleassignments/192f5d71-3fd7-4df8-92e4-41d580565d0c": [
+                        {
+                          "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.authorization/roleassignments/192f5d71-3fd7-4df8-92e4-41d580565d0c",
+                          "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01",
+                          "DisplayName": "SPN-STB-PRD-03",
+                          "SignInName": null,
+                          "RoleDefinitionName": "Website Contributor",
+                          "RoleDefinitionId": "de139f84-1756-47ae-9be6-808fbbe84772",
+                          "ObjectId": "4a9fa455-6ddd-4f3c-a862-fc3e573fb7e5",
+                          "ObjectType": "ServicePrincipal",
+                          "PIM": "false"
+                        }
+                      ],
+                      "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.authorization/roleassignments/2f709554-6a94-4f6d-b2e4-23d0d1e374e0": [
+                        {
+                          "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.authorization/roleassignments/2f709554-6a94-4f6d-b2e4-23d0d1e374e0",
+                          "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01",
+                          "DisplayName": "INDRA-CMD-SEARCH",
+                          "SignInName": null,
+                          "RoleDefinitionName": "Website Contributor",
+                          "RoleDefinitionId": "de139f84-1756-47ae-9be6-808fbbe84772",
+                          "ObjectId": "f44e95d2-49d0-4cc9-bc4b-7a4ddbfca246",
+                          "ObjectType": "ServicePrincipal",
+                          "PIM": "false"
+                        }
+                      ],
+                      "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.authorization/roleassignments/356655d7-d897-4160-bc83-fbf57b02168a": [
+                        {
+                          "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.authorization/roleassignments/356655d7-d897-4160-bc83-fbf57b02168a",
+                          "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/RG-EU-STB-PRD-01",
+                          "DisplayName": "SPN-STB-PRD-02",
+                          "SignInName": null,
+                          "RoleDefinitionName": "Contributor",
+                          "RoleDefinitionId": "b24988ac-6180-42a0-ab88-20f7382dd24c",
+                          "ObjectId": "92021403-d1e0-4569-b9d5-d1ecf536242a",
+                          "ObjectType": "ServicePrincipal",
+                          "PIM": "false"
+                        }
+                      ],
+                      "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.authorization/roleassignments/3bf11d70-f922-4c8f-acc5-b03ab62deff2": [
+                        {
+                          "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.authorization/roleassignments/3bf11d70-f922-4c8f-acc5-b03ab62deff2",
+                          "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01",
+                          "DisplayName": "SPN-STB-PRD-01",
+                          "SignInName": null,
+                          "RoleDefinitionName": "Contributor",
+                          "RoleDefinitionId": "b24988ac-6180-42a0-ab88-20f7382dd24c",
+                          "ObjectId": "cc7abda1-ede1-42f1-95b7-4173f5814ebf",
+                          "ObjectType": "ServicePrincipal",
+                          "PIM": "false"
+                        }
+                      ],
+                      "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.authorization/roleassignments/5175c00c-38bc-4650-94e9-2ec5bdb8512c": [
+                        {
+                          "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.authorization/roleassignments/5175c00c-38bc-4650-94e9-2ec5bdb8512c",
+                          "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/rg-eu-stb-prd-01",
+                          "DisplayName": "Rithin Gullapalli",
+                          "SignInName": "rithin.gullapalli@indrasol.com",
+                          "RoleDefinitionName": "Contributor",
+                          "RoleDefinitionId": "b24988ac-6180-42a0-ab88-20f7382dd24c",
+                          "ObjectId": "0615080f-1c3f-4f04-9714-e2e05d31a97f",
+                          "ObjectType": "User",
+                          "PIM": "false"
+                        }
+                      ],
+                      "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.authorization/roleassignments/86eadc4e-70f8-4655-ac25-be0e10d510f4": [
+                        {
+                          "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.authorization/roleassignments/86eadc4e-70f8-4655-ac25-be0e10d510f4",
+                          "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01",
+                          "DisplayName": "SPN-STB-PRD-03",
+                          "SignInName": null,
+                          "RoleDefinitionName": "Web Plan Contributor",
+                          "RoleDefinitionId": "2cc479cb-7b4d-49a8-b449-8c00fd0f0a4b",
+                          "ObjectId": "4a9fa455-6ddd-4f3c-a862-fc3e573fb7e5",
+                          "ObjectType": "ServicePrincipal",
+                          "PIM": "false"
+                        }
+                      ],
+                      "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.authorization/roleassignments/a2346e6c-a11e-43f8-9817-838c57e54723": [
+                        {
+                          "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.authorization/roleassignments/a2346e6c-a11e-43f8-9817-838c57e54723",
+                          "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01",
+                          "DisplayName": null,
+                          "SignInName": null,
+                          "RoleDefinitionName": "AcrPull",
+                          "RoleDefinitionId": "7f951dda-4ed3-4680-a7ca-43fe172d538d",
+                          "ObjectId": "19584011-7db8-484d-b4b0-f8011cb7c55c",
+                          "ObjectType": "Unknown",
+                          "PIM": "false"
+                        }
+                      ],
+                      "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.authorization/roleassignments/b8591560-3b4c-492c-a183-e602f4bc5212": [
+                        {
+                          "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.authorization/roleassignments/b8591560-3b4c-492c-a183-e602f4bc5212",
+                          "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01",
+                          "DisplayName": "Rithin Gullapalli",
+                          "SignInName": "rithin.gullapalli@indrasol.com",
+                          "RoleDefinitionName": "Website Contributor",
+                          "RoleDefinitionId": "de139f84-1756-47ae-9be6-808fbbe84772",
+                          "ObjectId": "0615080f-1c3f-4f04-9714-e2e05d31a97f",
+                          "ObjectType": "User",
+                          "PIM": "false"
+                        }
+                      ],
+                      "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.authorization/roleassignments/d202422c-fe90-4c7f-9ed3-b927ca21b493": [
+                        {
+                          "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.authorization/roleassignments/d202422c-fe90-4c7f-9ed3-b927ca21b493",
+                          "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01",
+                          "DisplayName": "Rithin Gullapalli",
+                          "SignInName": "rithin.gullapalli@indrasol.com",
+                          "RoleDefinitionName": "User Access Administrator",
+                          "RoleDefinitionId": "18d7d88d-d35e-4fb5-a5c3-7773c20a72d9",
+                          "ObjectId": "0615080f-1c3f-4f04-9714-e2e05d31a97f",
+                          "ObjectType": "User",
+                          "PIM": "false"
+                        }
+                      ],
+                      "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.authorization/roleassignments/ead9454d-f1be-4cf6-863a-e9d5f09713c1": [
+                        {
+                          "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.authorization/roleassignments/ead9454d-f1be-4cf6-863a-e9d5f09713c1",
+                          "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01",
+                          "DisplayName": "Indraone",
+                          "SignInName": null,
+                          "RoleDefinitionName": "Website Contributor",
+                          "RoleDefinitionId": "de139f84-1756-47ae-9be6-808fbbe84772",
+                          "ObjectId": "d3aefd40-748e-4eb4-b2b2-0dbdd432a7dd",
+                          "ObjectType": "ServicePrincipal",
+                          "PIM": "false"
+                        }
+                      ]
+                    },
+                    "Resources": {
+                      "microsoft.containerregistry-registries_securetrack": {
+                        "RoleAssignments": {
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/1eaa82e1-2add-4992-8109-f7ed59c0b241": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/1eaa82e1-2add-4992-8109-f7ed59c0b241",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.ContainerRegistry/registries/securetrack",
+                              "DisplayName": "my-ai-receptionist/slots/dev",
+                              "SignInName": null,
+                              "RoleDefinitionName": "AcrPull",
+                              "RoleDefinitionId": "7f951dda-4ed3-4680-a7ca-43fe172d538d",
+                              "ObjectId": "4fe44d0b-0a6a-4e49-b2e7-3e5f15a558b5",
+                              "ObjectType": "ServicePrincipal",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/23e2c31f-581d-4a6e-b251-9c5f0a6822a9": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/23e2c31f-581d-4a6e-b251-9c5f0a6822a9",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.ContainerRegistry/registries/securetrack",
+                              "DisplayName": "Raghavendra Dinesh",
+                              "SignInName": "Raghavendra.Dinesh@indrasol.com",
+                              "RoleDefinitionName": "AcrDelete",
+                              "RoleDefinitionId": "c2f4ef07-c644-48eb-af81-4b1b4947fb11",
+                              "ObjectId": "585b7c31-eff9-4edd-92db-d7941b041eac",
+                              "ObjectType": "User",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/38d2cd6b-93ad-42ee-86d7-882fa9660683": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/38d2cd6b-93ad-42ee-86d7-882fa9660683",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.ContainerRegistry/registries/securetrack",
+                              "DisplayName": "Raghavendra Dinesh",
+                              "SignInName": "Raghavendra.Dinesh@indrasol.com",
+                              "RoleDefinitionName": "Reader",
+                              "RoleDefinitionId": "acdd72a7-3385-48ef-bd42-f606fba81ae7",
+                              "ObjectId": "585b7c31-eff9-4edd-92db-d7941b041eac",
+                              "ObjectType": "User",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/3fc0c231-13cd-4d93-ac1f-c85542faf5dc": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/3fc0c231-13cd-4d93-ac1f-c85542faf5dc",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.ContainerRegistry/registries/securetrack",
+                              "DisplayName": "indraone",
+                              "SignInName": null,
+                              "RoleDefinitionName": "AcrPull",
+                              "RoleDefinitionId": "7f951dda-4ed3-4680-a7ca-43fe172d538d",
+                              "ObjectId": "869c12ab-2663-4296-8e42-93a5f0c4ee59",
+                              "ObjectType": "ServicePrincipal",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/3fdca90d-ec11-4bcb-a8ee-4c93ab62b1f4": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/3fdca90d-ec11-4bcb-a8ee-4c93ab62b1f4",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.ContainerRegistry/registries/securetrack",
+                              "DisplayName": "indrasearch",
+                              "SignInName": null,
+                              "RoleDefinitionName": "AcrDelete",
+                              "RoleDefinitionId": "c2f4ef07-c644-48eb-af81-4b1b4947fb11",
+                              "ObjectId": "37305c2c-3286-4d60-b747-8ca71d471c69",
+                              "ObjectType": "ServicePrincipal",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/46874562-401e-4712-8389-72fffe365abe": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/46874562-401e-4712-8389-72fffe365abe",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.ContainerRegistry/registries/securetrack",
+                              "DisplayName": "indrasearch",
+                              "SignInName": null,
+                              "RoleDefinitionName": "AcrPush",
+                              "RoleDefinitionId": "8311e382-0749-4cb8-b61a-304f252e45ec",
+                              "ObjectId": "37305c2c-3286-4d60-b747-8ca71d471c69",
+                              "ObjectType": "ServicePrincipal",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/48906103-1cac-4cb2-aca1-79d9af67f8cf": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/48906103-1cac-4cb2-aca1-79d9af67f8cf",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.ContainerRegistry/registries/securetrack",
+                              "DisplayName": "INDRA-CMD-SEARCH",
+                              "SignInName": null,
+                              "RoleDefinitionName": "AcrDelete",
+                              "RoleDefinitionId": "c2f4ef07-c644-48eb-af81-4b1b4947fb11",
+                              "ObjectId": "f44e95d2-49d0-4cc9-bc4b-7a4ddbfca246",
+                              "ObjectType": "ServicePrincipal",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/49bf341b-9f3b-4c24-932d-abdca5f7775e": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/49bf341b-9f3b-4c24-932d-abdca5f7775e",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.ContainerRegistry/registries/securetrack",
+                              "DisplayName": "bizradarv1",
+                              "SignInName": null,
+                              "RoleDefinitionName": "AcrPull",
+                              "RoleDefinitionId": "7f951dda-4ed3-4680-a7ca-43fe172d538d",
+                              "ObjectId": "4f30a20f-eb78-46ce-8579-125b79253462",
+                              "ObjectType": "ServicePrincipal",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/4fdd2622-ee11-448b-81ae-7b1484856339": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/4fdd2622-ee11-448b-81ae-7b1484856339",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.ContainerRegistry/registries/securetrack",
+                              "DisplayName": "csa-sfo",
+                              "SignInName": null,
+                              "RoleDefinitionName": "AcrPull",
+                              "RoleDefinitionId": "7f951dda-4ed3-4680-a7ca-43fe172d538d",
+                              "ObjectId": "31e7e05c-f878-4f3f-b606-0a9484f88c80",
+                              "ObjectType": "ServicePrincipal",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/5800a8c1-994a-45c1-b671-12c26c913b28": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/5800a8c1-994a-45c1-b671-12c26c913b28",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.ContainerRegistry/registries/securetrack",
+                              "DisplayName": "indraone",
+                              "SignInName": null,
+                              "RoleDefinitionName": "AcrDelete",
+                              "RoleDefinitionId": "c2f4ef07-c644-48eb-af81-4b1b4947fb11",
+                              "ObjectId": "869c12ab-2663-4296-8e42-93a5f0c4ee59",
+                              "ObjectType": "ServicePrincipal",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/72ff91ac-185f-462b-93b6-8a1b5695e544": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/72ff91ac-185f-462b-93b6-8a1b5695e544",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.ContainerRegistry/registries/securetrack",
+                              "DisplayName": "indrasol-website/slots/dev",
+                              "SignInName": null,
+                              "RoleDefinitionName": "AcrPull",
+                              "RoleDefinitionId": "7f951dda-4ed3-4680-a7ca-43fe172d538d",
+                              "ObjectId": "0e0138ca-e4d3-4675-a59d-92602c5571f7",
+                              "ObjectType": "ServicePrincipal",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/7ab80c18-71b9-40a9-81ca-8be81e96bb55": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/7ab80c18-71b9-40a9-81ca-8be81e96bb55",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.ContainerRegistry/registries/securetrack",
+                              "DisplayName": "Indraone",
+                              "SignInName": null,
+                              "RoleDefinitionName": "AcrDelete",
+                              "RoleDefinitionId": "c2f4ef07-c644-48eb-af81-4b1b4947fb11",
+                              "ObjectId": "d3aefd40-748e-4eb4-b2b2-0dbdd432a7dd",
+                              "ObjectType": "ServicePrincipal",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/7df2dd58-c48b-4575-bc40-dbfe6735c5af": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/7df2dd58-c48b-4575-bc40-dbfe6735c5af",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/RG-EU-STB-PRD-01/providers/Microsoft.ContainerRegistry/registries/securetrack",
+                              "DisplayName": null,
+                              "SignInName": null,
+                              "RoleDefinitionName": "AcrPull",
+                              "RoleDefinitionId": "7f951dda-4ed3-4680-a7ca-43fe172d538d",
+                              "ObjectId": "69997413-f888-439b-b0b2-1f0dae3b7000",
+                              "ObjectType": "Unknown",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/8ff99037-8287-4add-a2a4-9002fae689f0": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/8ff99037-8287-4add-a2a4-9002fae689f0",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.ContainerRegistry/registries/securetrack",
+                              "DisplayName": "tasksmate/slots/dev",
+                              "SignInName": null,
+                              "RoleDefinitionName": "AcrPull",
+                              "RoleDefinitionId": "7f951dda-4ed3-4680-a7ca-43fe172d538d",
+                              "ObjectId": "823c7cf1-b8a2-418a-b65f-bd773f3e0386",
+                              "ObjectType": "ServicePrincipal",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/a1866ac2-d5a8-4622-81a9-922a9445c111": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/a1866ac2-d5a8-4622-81a9-922a9445c111",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.ContainerRegistry/registries/securetrack",
+                              "DisplayName": "securetrackv1",
+                              "SignInName": null,
+                              "RoleDefinitionName": "AcrPull",
+                              "RoleDefinitionId": "7f951dda-4ed3-4680-a7ca-43fe172d538d",
+                              "ObjectId": "77ca68f1-8b79-446e-8504-1dcf20c27002",
+                              "ObjectType": "ServicePrincipal",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/a929cb20-4b57-4127-a1ab-5b7c45ac5858": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/a929cb20-4b57-4127-a1ab-5b7c45ac5858",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.ContainerRegistry/registries/securetrack",
+                              "DisplayName": "tasksmate",
+                              "SignInName": null,
+                              "RoleDefinitionName": "AcrPull",
+                              "RoleDefinitionId": "7f951dda-4ed3-4680-a7ca-43fe172d538d",
+                              "ObjectId": "7328b857-5f83-45a3-8346-88c94a291b13",
+                              "ObjectType": "ServicePrincipal",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/aada2d9d-b3f0-4ae0-a2a8-103bfba2adcb": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/aada2d9d-b3f0-4ae0-a2a8-103bfba2adcb",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.ContainerRegistry/registries/securetrack",
+                              "DisplayName": "my-ai-receptionist",
+                              "SignInName": null,
+                              "RoleDefinitionName": "AcrPull",
+                              "RoleDefinitionId": "7f951dda-4ed3-4680-a7ca-43fe172d538d",
+                              "ObjectId": "313afd08-9fb7-430f-9a1c-415784da310c",
+                              "ObjectType": "ServicePrincipal",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/b008b977-b8e0-42a4-941f-1751aef6cebd": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/b008b977-b8e0-42a4-941f-1751aef6cebd",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.ContainerRegistry/registries/securetrack",
+                              "DisplayName": "indrasol-website",
+                              "SignInName": null,
+                              "RoleDefinitionName": "AcrPull",
+                              "RoleDefinitionId": "7f951dda-4ed3-4680-a7ca-43fe172d538d",
+                              "ObjectId": "5b4eafa9-dbbe-4706-bcb2-4646d48ebde1",
+                              "ObjectType": "ServicePrincipal",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/b35415a9-e62e-4182-afe8-092e6cab1ff2": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/b35415a9-e62e-4182-afe8-092e6cab1ff2",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.ContainerRegistry/registries/securetrack",
+                              "DisplayName": "indrasearch",
+                              "SignInName": null,
+                              "RoleDefinitionName": "AcrPull",
+                              "RoleDefinitionId": "7f951dda-4ed3-4680-a7ca-43fe172d538d",
+                              "ObjectId": "37305c2c-3286-4d60-b747-8ca71d471c69",
+                              "ObjectType": "ServicePrincipal",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/b6ff1ced-9be7-4bf2-bba5-e6226343cbe4": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/b6ff1ced-9be7-4bf2-bba5-e6226343cbe4",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.ContainerRegistry/registries/securetrack",
+                              "DisplayName": "INDRA-CMD-SEARCH",
+                              "SignInName": null,
+                              "RoleDefinitionName": "AcrPush",
+                              "RoleDefinitionId": "8311e382-0749-4cb8-b61a-304f252e45ec",
+                              "ObjectId": "f44e95d2-49d0-4cc9-bc4b-7a4ddbfca246",
+                              "ObjectType": "ServicePrincipal",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/be42f268-93bb-4013-bcaa-e4bfff5c24f1": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/be42f268-93bb-4013-bcaa-e4bfff5c24f1",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.ContainerRegistry/registries/securetrack",
+                              "DisplayName": "Indraone",
+                              "SignInName": null,
+                              "RoleDefinitionName": "AcrPush",
+                              "RoleDefinitionId": "8311e382-0749-4cb8-b61a-304f252e45ec",
+                              "ObjectId": "d3aefd40-748e-4eb4-b2b2-0dbdd432a7dd",
+                              "ObjectType": "ServicePrincipal",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/d325dbc9-8e60-41fe-a78b-5a14052c9f76": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/d325dbc9-8e60-41fe-a78b-5a14052c9f76",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.ContainerRegistry/registries/securetrack",
+                              "DisplayName": "rangmantra",
+                              "SignInName": null,
+                              "RoleDefinitionName": "AcrPull",
+                              "RoleDefinitionId": "7f951dda-4ed3-4680-a7ca-43fe172d538d",
+                              "ObjectId": "447c65e5-7744-43d1-9f23-9f2b6f90caa4",
+                              "ObjectType": "ServicePrincipal",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/e07f7212-d9f4-4f00-aee7-c358fc1f1199": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/e07f7212-d9f4-4f00-aee7-c358fc1f1199",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.ContainerRegistry/registries/securetrack",
+                              "DisplayName": "bizradarv1/slots/dev",
+                              "SignInName": null,
+                              "RoleDefinitionName": "AcrPull",
+                              "RoleDefinitionId": "7f951dda-4ed3-4680-a7ca-43fe172d538d",
+                              "ObjectId": "1d929899-32a1-4398-a06a-20b466456091",
+                              "ObjectType": "ServicePrincipal",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/f16824f9-cfbe-4574-a4f4-050ff48be9f5": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/f16824f9-cfbe-4574-a4f4-050ff48be9f5",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.ContainerRegistry/registries/securetrack",
+                              "DisplayName": "indraone",
+                              "SignInName": null,
+                              "RoleDefinitionName": "AcrPush",
+                              "RoleDefinitionId": "8311e382-0749-4cb8-b61a-304f252e45ec",
+                              "ObjectId": "869c12ab-2663-4296-8e42-93a5f0c4ee59",
+                              "ObjectType": "ServicePrincipal",
+                              "PIM": "false"
+                            }
+                          ]
+                        }
+                      },
+                      "microsoft.keyvault-vaults_kv-stb-prd-01": {
+                        "RoleAssignments": {
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/00457c44-a717-4bca-97f9-1908b4681194": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/00457c44-a717-4bca-97f9-1908b4681194",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.KeyVault/vaults/KV-STB-PRD-01",
+                              "DisplayName": null,
+                              "SignInName": null,
+                              "RoleDefinitionName": "Key Vault Secrets User",
+                              "RoleDefinitionId": "4633458b-17de-408a-b874-0445c86b69e6",
+                              "ObjectId": "32298279-e7b6-4eb1-ac47-5469f1e61b8e",
+                              "ObjectType": "Unknown",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/090fc9d6-912e-4467-a8be-3dc4eef1fe5e": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/090fc9d6-912e-4467-a8be-3dc4eef1fe5e",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.KeyVault/vaults/KV-STB-PRD-01",
+                              "DisplayName": "indraone",
+                              "SignInName": null,
+                              "RoleDefinitionName": "Key Vault Secrets User",
+                              "RoleDefinitionId": "4633458b-17de-408a-b874-0445c86b69e6",
+                              "ObjectId": "869c12ab-2663-4296-8e42-93a5f0c4ee59",
+                              "ObjectType": "ServicePrincipal",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/114fbdf9-e438-4865-b9fe-755e91d60fd3": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/114fbdf9-e438-4865-b9fe-755e91d60fd3",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.KeyVault/vaults/KV-STB-PRD-01",
+                              "DisplayName": "SPN-STB-PRD-03",
+                              "SignInName": null,
+                              "RoleDefinitionName": "Key Vault Secrets Officer",
+                              "RoleDefinitionId": "b86a8fe4-44ce-4948-aee5-eccb2c155cd7",
+                              "ObjectId": "4a9fa455-6ddd-4f3c-a862-fc3e573fb7e5",
+                              "ObjectType": "ServicePrincipal",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/4111b1b1-1be8-41e9-a6c1-63dfce6c2962": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/4111b1b1-1be8-41e9-a6c1-63dfce6c2962",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.KeyVault/vaults/KV-STB-PRD-01",
+                              "DisplayName": "Rithin Gullapalli",
+                              "SignInName": "rithin.gullapalli@indrasol.com",
+                              "RoleDefinitionName": "Key Vault Secrets Officer",
+                              "RoleDefinitionId": "b86a8fe4-44ce-4948-aee5-eccb2c155cd7",
+                              "ObjectId": "0615080f-1c3f-4f04-9714-e2e05d31a97f",
+                              "ObjectType": "User",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/4d992b22-c1e8-47ed-a762-610abbfb107a": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/4d992b22-c1e8-47ed-a762-610abbfb107a",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.KeyVault/vaults/KV-STB-PRD-01",
+                              "DisplayName": "tasksmate/slots/dev",
+                              "SignInName": null,
+                              "RoleDefinitionName": "Key Vault Secrets User",
+                              "RoleDefinitionId": "4633458b-17de-408a-b874-0445c86b69e6",
+                              "ObjectId": "823c7cf1-b8a2-418a-b65f-bd773f3e0386",
+                              "ObjectType": "ServicePrincipal",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/559df040-b270-48c8-a1c0-60d0e3e8adaa": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/559df040-b270-48c8-a1c0-60d0e3e8adaa",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.KeyVault/vaults/KV-STB-PRD-01",
+                              "DisplayName": "Raghavendra Dinesh",
+                              "SignInName": "Raghavendra.Dinesh@indrasol.com",
+                              "RoleDefinitionName": "Key Vault Secrets Officer",
+                              "RoleDefinitionId": "b86a8fe4-44ce-4948-aee5-eccb2c155cd7",
+                              "ObjectId": "585b7c31-eff9-4edd-92db-d7941b041eac",
+                              "ObjectType": "User",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/5aa08dde-dd2e-4fdb-a52f-7b1841e7e89c": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/5aa08dde-dd2e-4fdb-a52f-7b1841e7e89c",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.KeyVault/vaults/KV-STB-PRD-01",
+                              "DisplayName": "Kanoj Gollamudi",
+                              "SignInName": "kanoj.gollamudi@indrasol.com",
+                              "RoleDefinitionName": "Key Vault Secrets Officer",
+                              "RoleDefinitionId": "b86a8fe4-44ce-4948-aee5-eccb2c155cd7",
+                              "ObjectId": "83b7709d-cbc9-4d8b-9933-9b8e351dd025",
+                              "ObjectType": "User",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/60613fa6-3a40-47b3-ac4b-f4a8a963bda9": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/60613fa6-3a40-47b3-ac4b-f4a8a963bda9",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.KeyVault/vaults/KV-STB-PRD-01",
+                              "DisplayName": "my-ai-receptionist",
+                              "SignInName": null,
+                              "RoleDefinitionName": "Key Vault Secrets User",
+                              "RoleDefinitionId": "4633458b-17de-408a-b874-0445c86b69e6",
+                              "ObjectId": "313afd08-9fb7-430f-9a1c-415784da310c",
+                              "ObjectType": "ServicePrincipal",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/60990ad4-ea7e-48be-b714-46d66345bab6": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/60990ad4-ea7e-48be-b714-46d66345bab6",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.KeyVault/vaults/KV-STB-PRD-01",
+                              "DisplayName": "rangmantra",
+                              "SignInName": null,
+                              "RoleDefinitionName": "Key Vault Secrets User",
+                              "RoleDefinitionId": "4633458b-17de-408a-b874-0445c86b69e6",
+                              "ObjectId": "447c65e5-7744-43d1-9f23-9f2b6f90caa4",
+                              "ObjectType": "ServicePrincipal",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/6a4ad32f-7e72-42c1-986d-51ad7c4a6972": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/6a4ad32f-7e72-42c1-986d-51ad7c4a6972",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.KeyVault/vaults/KV-STB-PRD-01",
+                              "DisplayName": "indrasol-website",
+                              "SignInName": null,
+                              "RoleDefinitionName": "Key Vault Secrets User",
+                              "RoleDefinitionId": "4633458b-17de-408a-b874-0445c86b69e6",
+                              "ObjectId": "5b4eafa9-dbbe-4706-bcb2-4646d48ebde1",
+                              "ObjectType": "ServicePrincipal",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/723229a4-7e12-4a2d-9f4a-b75c12277dde": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/723229a4-7e12-4a2d-9f4a-b75c12277dde",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.KeyVault/vaults/KV-STB-PRD-01",
+                              "DisplayName": "Dharmatej Nandikanti",
+                              "SignInName": "dharmatej.nandikanti@indrasol.com",
+                              "RoleDefinitionName": "Key Vault Secrets Officer",
+                              "RoleDefinitionId": "b86a8fe4-44ce-4948-aee5-eccb2c155cd7",
+                              "ObjectId": "d7cdc6c8-14da-4cc1-a7a7-f9e6b58bef7d",
+                              "ObjectType": "User",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/8ad98534-52fa-41a9-b551-fe4f366acf8d": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/8ad98534-52fa-41a9-b551-fe4f366acf8d",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.KeyVault/vaults/KV-STB-PRD-01",
+                              "DisplayName": "securetrackv1",
+                              "SignInName": null,
+                              "RoleDefinitionName": "Key Vault Secrets User",
+                              "RoleDefinitionId": "4633458b-17de-408a-b874-0445c86b69e6",
+                              "ObjectId": "77ca68f1-8b79-446e-8504-1dcf20c27002",
+                              "ObjectType": "ServicePrincipal",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/8cac6ef9-cff0-46df-8711-bd7d55e62b6c": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/8cac6ef9-cff0-46df-8711-bd7d55e62b6c",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.KeyVault/vaults/KV-STB-PRD-01",
+                              "DisplayName": "bizradarv1",
+                              "SignInName": null,
+                              "RoleDefinitionName": "Key Vault Secrets User",
+                              "RoleDefinitionId": "4633458b-17de-408a-b874-0445c86b69e6",
+                              "ObjectId": "4f30a20f-eb78-46ce-8579-125b79253462",
+                              "ObjectType": "ServicePrincipal",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/8dcafe02-57a6-40c3-9757-f97d45f8bffb": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/8dcafe02-57a6-40c3-9757-f97d45f8bffb",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.KeyVault/vaults/KV-STB-PRD-01",
+                              "DisplayName": "bizradarv1/slots/dev",
+                              "SignInName": null,
+                              "RoleDefinitionName": "Key Vault Secrets User",
+                              "RoleDefinitionId": "4633458b-17de-408a-b874-0445c86b69e6",
+                              "ObjectId": "1d929899-32a1-4398-a06a-20b466456091",
+                              "ObjectType": "ServicePrincipal",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/93f54ae2-9acb-4af0-b931-d80f4e623f02": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/93f54ae2-9acb-4af0-b931-d80f4e623f02",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.KeyVault/vaults/KV-STB-PRD-01",
+                              "DisplayName": null,
+                              "SignInName": null,
+                              "RoleDefinitionName": "Key Vault Secrets User",
+                              "RoleDefinitionId": "4633458b-17de-408a-b874-0445c86b69e6",
+                              "ObjectId": "7232ed95-b560-422a-be5f-a154c44e83c3",
+                              "ObjectType": "Unknown",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/95b16e67-a82c-461e-860a-c5b0ef2a10a2": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/95b16e67-a82c-461e-860a-c5b0ef2a10a2",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.KeyVault/vaults/KV-STB-PRD-01",
+                              "DisplayName": "my-ai-receptionist/slots/dev",
+                              "SignInName": null,
+                              "RoleDefinitionName": "Key Vault Secrets User",
+                              "RoleDefinitionId": "4633458b-17de-408a-b874-0445c86b69e6",
+                              "ObjectId": "4fe44d0b-0a6a-4e49-b2e7-3e5f15a558b5",
+                              "ObjectType": "ServicePrincipal",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/a882c53d-2f9b-4c4e-b9ba-42193d571aae": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/a882c53d-2f9b-4c4e-b9ba-42193d571aae",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.KeyVault/vaults/KV-STB-PRD-01",
+                              "DisplayName": "csa-sfo",
+                              "SignInName": null,
+                              "RoleDefinitionName": "Key Vault Secrets User",
+                              "RoleDefinitionId": "4633458b-17de-408a-b874-0445c86b69e6",
+                              "ObjectId": "31e7e05c-f878-4f3f-b606-0a9484f88c80",
+                              "ObjectType": "ServicePrincipal",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/b4c754aa-3836-4649-ad23-c4c446feb7ea": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/b4c754aa-3836-4649-ad23-c4c446feb7ea",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.KeyVault/vaults/KV-STB-PRD-01",
+                              "DisplayName": "indrasol-website/slots/dev",
+                              "SignInName": null,
+                              "RoleDefinitionName": "Key Vault Secrets User",
+                              "RoleDefinitionId": "4633458b-17de-408a-b874-0445c86b69e6",
+                              "ObjectId": "0e0138ca-e4d3-4675-a59d-92602c5571f7",
+                              "ObjectType": "ServicePrincipal",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/d77a600d-c9d3-4060-92d1-b3d8a90ae0b6": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/d77a600d-c9d3-4060-92d1-b3d8a90ae0b6",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.KeyVault/vaults/KV-STB-PRD-01",
+                              "DisplayName": "indrasearch",
+                              "SignInName": null,
+                              "RoleDefinitionName": "Key Vault Secrets User",
+                              "RoleDefinitionId": "4633458b-17de-408a-b874-0445c86b69e6",
+                              "ObjectId": "37305c2c-3286-4d60-b747-8ca71d471c69",
+                              "ObjectType": "ServicePrincipal",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/f34390eb-7d1c-49d0-846f-32a3b7942e40": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/f34390eb-7d1c-49d0-846f-32a3b7942e40",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.KeyVault/vaults/KV-STB-PRD-01",
+                              "DisplayName": "tasksmate",
+                              "SignInName": null,
+                              "RoleDefinitionName": "Key Vault Secrets User",
+                              "RoleDefinitionId": "4633458b-17de-408a-b874-0445c86b69e6",
+                              "ObjectId": "7328b857-5f83-45a3-8346-88c94a291b13",
+                              "ObjectType": "ServicePrincipal",
+                              "PIM": "false"
+                            }
+                          ]
+                        }
+                      },
+                      "microsoft.web-sites_bizradarv1": {
+                        "RoleAssignments": {
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/bizradarv1/providers/microsoft.authorization/roleassignments/2b8381a1-190d-4f65-87cb-003de34e06b4": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/bizradarv1/providers/microsoft.authorization/roleassignments/2b8381a1-190d-4f65-87cb-003de34e06b4",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/rg-eu-stb-prd-01/providers/Microsoft.Web/sites/bizradarv1",
+                              "DisplayName": "Raghavendra Dinesh",
+                              "SignInName": "Raghavendra.Dinesh@indrasol.com",
+                              "RoleDefinitionName": "Website Contributor",
+                              "RoleDefinitionId": "de139f84-1756-47ae-9be6-808fbbe84772",
+                              "ObjectId": "585b7c31-eff9-4edd-92db-d7941b041eac",
+                              "ObjectType": "User",
+                              "PIM": "false"
+                            }
+                          ]
+                        }
+                      },
+                      "microsoft.web-sites_csa-sfo": {
+                        "RoleAssignments": {
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/csa-sfo/providers/microsoft.authorization/roleassignments/3f0fde49-da72-4577-a496-fd2927f7ffc2": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/csa-sfo/providers/microsoft.authorization/roleassignments/3f0fde49-da72-4577-a496-fd2927f7ffc2",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.Web/sites/csa-sfo",
+                              "DisplayName": "Raghavendra Dinesh",
+                              "SignInName": "Raghavendra.Dinesh@indrasol.com",
+                              "RoleDefinitionName": "Website Contributor",
+                              "RoleDefinitionId": "de139f84-1756-47ae-9be6-808fbbe84772",
+                              "ObjectId": "585b7c31-eff9-4edd-92db-d7941b041eac",
+                              "ObjectType": "User",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/csa-sfo/providers/microsoft.authorization/roleassignments/eb507531-b2bd-4fd4-b7e0-16b2653d040e": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/csa-sfo/providers/microsoft.authorization/roleassignments/eb507531-b2bd-4fd4-b7e0-16b2653d040e",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.Web/sites/csa-sfo",
+                              "DisplayName": "Kanoj Gollamudi",
+                              "SignInName": "kanoj.gollamudi@indrasol.com",
+                              "RoleDefinitionName": "Website Contributor",
+                              "RoleDefinitionId": "de139f84-1756-47ae-9be6-808fbbe84772",
+                              "ObjectId": "83b7709d-cbc9-4d8b-9933-9b8e351dd025",
+                              "ObjectType": "User",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/csa-sfo/providers/microsoft.authorization/roleassignments/ee8ea74b-0278-4a29-b397-7eda4ae5aff8": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/csa-sfo/providers/microsoft.authorization/roleassignments/ee8ea74b-0278-4a29-b397-7eda4ae5aff8",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.Web/sites/csa-sfo",
+                              "DisplayName": "Keerthi Yerabolu",
+                              "SignInName": "keerthi.yerabolu@indrasol.com",
+                              "RoleDefinitionName": "Website Contributor",
+                              "RoleDefinitionId": "de139f84-1756-47ae-9be6-808fbbe84772",
+                              "ObjectId": "3c9039c5-8c67-42e1-9b86-2b1869ce2a75",
+                              "ObjectType": "User",
+                              "PIM": "false"
+                            }
+                          ]
+                        }
+                      },
+                      "microsoft.web-sites_indraone": {
+                        "RoleAssignments": {
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/indraone/providers/microsoft.authorization/roleassignments/f31718da-ef07-4a88-bd85-981621c130d1": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/indraone/providers/microsoft.authorization/roleassignments/f31718da-ef07-4a88-bd85-981621c130d1",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.Web/sites/indraone",
+                              "DisplayName": "Raghavendra Dinesh",
+                              "SignInName": "Raghavendra.Dinesh@indrasol.com",
+                              "RoleDefinitionName": "Website Contributor",
+                              "RoleDefinitionId": "de139f84-1756-47ae-9be6-808fbbe84772",
+                              "ObjectId": "585b7c31-eff9-4edd-92db-d7941b041eac",
+                              "ObjectType": "User",
+                              "PIM": "false"
+                            }
+                          ]
+                        }
+                      },
+                      "microsoft.web-sites_indrasearch": {
+                        "RoleAssignments": {
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/indrasearch/providers/microsoft.authorization/roleassignments/82d5594a-17d4-4b4f-8144-fea0e7f17eb7": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/indrasearch/providers/microsoft.authorization/roleassignments/82d5594a-17d4-4b4f-8144-fea0e7f17eb7",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.Web/sites/indrasearch",
+                              "DisplayName": "Raghavendra Dinesh",
+                              "SignInName": "Raghavendra.Dinesh@indrasol.com",
+                              "RoleDefinitionName": "Website Contributor",
+                              "RoleDefinitionId": "de139f84-1756-47ae-9be6-808fbbe84772",
+                              "ObjectId": "585b7c31-eff9-4edd-92db-d7941b041eac",
+                              "ObjectType": "User",
+                              "PIM": "false"
+                            }
+                          ]
+                        }
+                      },
+                      "microsoft.web-sites_indrasol-website": {
+                        "RoleAssignments": {
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/indrasol-website/providers/microsoft.authorization/roleassignments/72c12391-afe1-4e01-b55f-f8ba570ee5ce": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/indrasol-website/providers/microsoft.authorization/roleassignments/72c12391-afe1-4e01-b55f-f8ba570ee5ce",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.Web/sites/indrasol-website",
+                              "DisplayName": "Raghavendra Dinesh",
+                              "SignInName": "Raghavendra.Dinesh@indrasol.com",
+                              "RoleDefinitionName": "Website Contributor",
+                              "RoleDefinitionId": "de139f84-1756-47ae-9be6-808fbbe84772",
+                              "ObjectId": "585b7c31-eff9-4edd-92db-d7941b041eac",
+                              "ObjectType": "User",
+                              "PIM": "false"
+                            }
+                          ]
+                        }
+                      },
+                      "microsoft.web-sites_my-ai-receptionist": {
+                        "RoleAssignments": {
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/my-ai-receptionist/providers/microsoft.authorization/roleassignments/79425cc1-d449-4c77-980b-e0e0007ab07d": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/my-ai-receptionist/providers/microsoft.authorization/roleassignments/79425cc1-d449-4c77-980b-e0e0007ab07d",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.Web/sites/my-ai-receptionist",
+                              "DisplayName": "Kanoj Gollamudi",
+                              "SignInName": "kanoj.gollamudi@indrasol.com",
+                              "RoleDefinitionName": "Reader",
+                              "RoleDefinitionId": "acdd72a7-3385-48ef-bd42-f606fba81ae7",
+                              "ObjectId": "83b7709d-cbc9-4d8b-9933-9b8e351dd025",
+                              "ObjectType": "User",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/my-ai-receptionist/providers/microsoft.authorization/roleassignments/aaf6f2b2-c108-4137-9226-a1677fe8ea59": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/my-ai-receptionist/providers/microsoft.authorization/roleassignments/aaf6f2b2-c108-4137-9226-a1677fe8ea59",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.Web/sites/my-ai-receptionist",
+                              "DisplayName": "Kanoj Gollamudi",
+                              "SignInName": "kanoj.gollamudi@indrasol.com",
+                              "RoleDefinitionName": "Website Contributor",
+                              "RoleDefinitionId": "de139f84-1756-47ae-9be6-808fbbe84772",
+                              "ObjectId": "83b7709d-cbc9-4d8b-9933-9b8e351dd025",
+                              "ObjectType": "User",
+                              "PIM": "false"
+                            }
+                          ]
+                        }
+                      },
+                      "microsoft.web-sites_securetrackv1": {
+                        "RoleAssignments": {
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/securetrackv1/providers/microsoft.authorization/roleassignments/175be867-107c-4a2f-894e-4dca66185281": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/securetrackv1/providers/microsoft.authorization/roleassignments/175be867-107c-4a2f-894e-4dca66185281",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.Web/sites/securetrackv1",
+                              "DisplayName": "Raghavendra Dinesh",
+                              "SignInName": "Raghavendra.Dinesh@indrasol.com",
+                              "RoleDefinitionName": "Website Contributor",
+                              "RoleDefinitionId": "de139f84-1756-47ae-9be6-808fbbe84772",
+                              "ObjectId": "585b7c31-eff9-4edd-92db-d7941b041eac",
+                              "ObjectType": "User",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/securetrackv1/providers/microsoft.authorization/roleassignments/e60e66c3-61b8-41dc-bba3-25ef006e44d1": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/securetrackv1/providers/microsoft.authorization/roleassignments/e60e66c3-61b8-41dc-bba3-25ef006e44d1",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.Web/sites/securetrackv1",
+                              "DisplayName": "Vasavi Chavala",
+                              "SignInName": "vasavi.chavala@indrasol.com",
+                              "RoleDefinitionName": "Website Contributor",
+                              "RoleDefinitionId": "de139f84-1756-47ae-9be6-808fbbe84772",
+                              "ObjectId": "47c1a053-2845-47ae-97ba-1537f5712bf0",
+                              "ObjectType": "User",
+                              "PIM": "false"
+                            }
+                          ]
+                        }
+                      },
+                      "microsoft.web-sites_tasksmate": {
+                        "RoleAssignments": {
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/tasksmate/providers/microsoft.authorization/roleassignments/32562377-eec3-4764-bc99-5136367e9b1a": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/tasksmate/providers/microsoft.authorization/roleassignments/32562377-eec3-4764-bc99-5136367e9b1a",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.Web/sites/tasksmate",
+                              "DisplayName": "Dharmatej Nandikanti",
+                              "SignInName": "dharmatej.nandikanti@indrasol.com",
+                              "RoleDefinitionName": "Website Contributor",
+                              "RoleDefinitionId": "de139f84-1756-47ae-9be6-808fbbe84772",
+                              "ObjectId": "d7cdc6c8-14da-4cc1-a7a7-f9e6b58bef7d",
+                              "ObjectType": "User",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/tasksmate/providers/microsoft.authorization/roleassignments/db9b6889-9cb7-4fd1-96fb-784e50b17f80": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/tasksmate/providers/microsoft.authorization/roleassignments/db9b6889-9cb7-4fd1-96fb-784e50b17f80",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.Web/sites/tasksmate",
+                              "DisplayName": "Kanoj Gollamudi",
+                              "SignInName": "kanoj.gollamudi@indrasol.com",
+                              "RoleDefinitionName": "Website Contributor",
+                              "RoleDefinitionId": "de139f84-1756-47ae-9be6-808fbbe84772",
+                              "ObjectId": "83b7709d-cbc9-4d8b-9933-9b8e351dd025",
+                              "ObjectType": "User",
+                              "PIM": "false"
+                            }
+                          ],
+                          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/tasksmate/slots/dev/providers/microsoft.authorization/roleassignments/f512e29a-43af-418c-bf5a-5a92f903f457": [
+                            {
+                              "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/tasksmate/slots/dev/providers/microsoft.authorization/roleassignments/f512e29a-43af-418c-bf5a-5a92f903f457",
+                              "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/rg-eu-stb-prd-01/providers/Microsoft.Web/sites/tasksmate/slots/dev",
+                              "DisplayName": "Kanoj Gollamudi",
+                              "SignInName": "kanoj.gollamudi@indrasol.com",
+                              "RoleDefinitionName": "Website Contributor",
+                              "RoleDefinitionId": "de139f84-1756-47ae-9be6-808fbbe84772",
+                              "ObjectId": "83b7709d-cbc9-4d8b-9933-9b8e351dd025",
+                              "ObjectType": "User",
+                              "PIM": "false"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "ManagementGroups": {}
+          }
+        }
+      }
+    },
+    "CustomRoleDefinitions": {
+      "83ed39fd-30c2-46e2-a0c6-67fc2ceb66c0": {
+        "roleName": "scan_role",
+        "type": "CustomRole",
+        "description": "",
+        "assignableScopes": [
+          "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92"
+        ],
+        "permissions": [
+          {
+            "actions": [
+              "Microsoft.Web/sites/config/list/Action",
+              "microsoft.web/sites/host/listkeys/action"
+            ],
+            "notActions": [],
+            "dataActions": [],
+            "notDataActions": []
+          }
+        ],
+        "createdOn": "2025-07-17T02:48:36.0328653Z",
+        "updatedOn": "2025-07-17T02:48:36.0328653Z",
+        "createdBy": "037ca6a5-ac26-435b-a4d0-682d586a8d7a",
+        "updatedBy": "037ca6a5-ac26-435b-a4d0-682d586a8d7a"
+      }
+    }
+  }
+}

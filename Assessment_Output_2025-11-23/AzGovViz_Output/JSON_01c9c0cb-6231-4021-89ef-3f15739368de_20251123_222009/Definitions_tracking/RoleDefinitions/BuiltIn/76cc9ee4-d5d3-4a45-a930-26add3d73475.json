@@ -1,0 +1,29 @@
+{
+  "properties": {
+    "roleName": "Access Review Operator Service Role",
+    "type": "BuiltInRole",
+    "description": "Lets you grant Access Review System app permissions to discover and revoke access as needed by the access review process.",
+    "assignableScopes": [
+      "/"
+    ],
+    "permissions": [
+      {
+        "actions": [
+          "Microsoft.Authorization/roleAssignments/read",
+          "Microsoft.Authorization/roleAssignments/delete",
+          "Microsoft.Management/getEntities/action"
+        ],
+        "notActions": [],
+        "dataActions": [],
+        "notDataActions": []
+      }
+    ],
+    "createdOn": "2022-07-04T19:06:39.6698534Z",
+    "updatedOn": "2022-07-04T19:06:39.6698534Z",
+    "createdBy": null,
+    "updatedBy": null
+  },
+  "id": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/Microsoft.Authorization/roleDefinitions/76cc9ee4-d5d3-4a45-a930-26add3d73475",
+  "type": "Microsoft.Authorization/roleDefinitions",
+  "name": "76cc9ee4-d5d3-4a45-a930-26add3d73475"
+}

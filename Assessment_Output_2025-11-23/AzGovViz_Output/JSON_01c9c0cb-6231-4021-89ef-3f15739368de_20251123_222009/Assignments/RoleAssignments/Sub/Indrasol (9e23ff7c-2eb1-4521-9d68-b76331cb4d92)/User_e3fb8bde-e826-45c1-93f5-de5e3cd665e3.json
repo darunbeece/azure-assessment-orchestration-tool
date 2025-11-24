@@ -1,0 +1,10 @@
+{
+  "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/e3fb8bde-e826-45c1-93f5-de5e3cd665e3",
+  "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92",
+  "DisplayName": "Brahma Gupta  Ilindra",
+  "SignInName": "bgupta@indrasol.com",
+  "RoleDefinitionName": "Owner",
+  "RoleDefinitionId": "8e3af657-a8ff-443c-a75c-2fe8c4bcb635",
+  "ObjectId": "48b87c77-194f-4401-a03c-fcdae0e10125",
+  "ObjectType": "User"
+}

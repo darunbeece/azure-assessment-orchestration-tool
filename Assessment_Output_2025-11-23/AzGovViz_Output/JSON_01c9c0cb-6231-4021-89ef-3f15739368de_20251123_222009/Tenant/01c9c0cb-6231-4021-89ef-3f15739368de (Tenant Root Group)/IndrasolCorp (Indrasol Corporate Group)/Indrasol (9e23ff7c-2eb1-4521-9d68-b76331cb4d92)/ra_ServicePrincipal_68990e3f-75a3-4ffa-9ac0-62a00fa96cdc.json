@@ -1,0 +1,10 @@
+{
+  "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/68990e3f-75a3-4ffa-9ac0-62a00fa96cdc",
+  "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92",
+  "DisplayName": "Indraone",
+  "SignInName": null,
+  "RoleDefinitionName": "Reader",
+  "RoleDefinitionId": "acdd72a7-3385-48ef-bd42-f606fba81ae7",
+  "ObjectId": "d3aefd40-748e-4eb4-b2b2-0dbdd432a7dd",
+  "ObjectType": "ServicePrincipal"
+}

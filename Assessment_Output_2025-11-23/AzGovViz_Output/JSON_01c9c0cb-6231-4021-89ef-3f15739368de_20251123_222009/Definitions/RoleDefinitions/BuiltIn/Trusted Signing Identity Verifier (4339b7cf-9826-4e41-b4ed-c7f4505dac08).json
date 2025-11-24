@@ -1,0 +1,26 @@
+{
+  "roleName": "Trusted Signing Identity Verifier",
+  "type": "BuiltInRole",
+  "description": "Manage identity or business verification requests. This role is in preview and subject to change.",
+  "assignableScopes": [
+    "/"
+  ],
+  "permissions": [
+    {
+      "actions": [
+        "Microsoft.CodeSigning/*/read"
+      ],
+      "notActions": [],
+      "dataActions": [
+        "Microsoft.CodeSigning/IdentityVerification/Read",
+        "Microsoft.CodeSigning/IdentityVerification/Write",
+        "Microsoft.CodeSigning/IdentityVerification/Delete"
+      ],
+      "notDataActions": []
+    }
+  ],
+  "createdOn": "2022-07-29T09:38:19.4833637Z",
+  "updatedOn": "2024-10-25T14:18:04.3435129Z",
+  "createdBy": null,
+  "updatedBy": null
+}

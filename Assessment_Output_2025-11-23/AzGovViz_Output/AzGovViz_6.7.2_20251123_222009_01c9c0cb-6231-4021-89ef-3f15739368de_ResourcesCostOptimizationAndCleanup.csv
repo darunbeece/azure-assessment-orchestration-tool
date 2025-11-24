@@ -1,0 +1,4 @@
+"type";"subscriptionId";"Resource";"Intent"
+"microsoft.network/virtualnetworks";"9e23ff7c-2eb1-4521-9d68-b76331cb4d92";"/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/databricks-rg-adb-eu-dev-01-bfrp67nvsvbew/providers/Microsoft.Network/virtualNetworks/workers-vnet/subnets/private-subnet";"misconfiguration"
+"microsoft.network/virtualnetworks";"9e23ff7c-2eb1-4521-9d68-b76331cb4d92";"/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/databricks-rg-adb-eu-dev-01-bfrp67nvsvbew/providers/Microsoft.Network/virtualNetworks/workers-vnet/subnets/public-subnet";"misconfiguration"
+"microsoft.network/virtualnetworks";"9e23ff7c-2eb1-4521-9d68-b76331cb4d92";"/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-DEV-PRD-01/providers/Microsoft.Network/virtualNetworks/RG-EU-DEV-PRD-01-vnet/subnets/default";"misconfiguration"

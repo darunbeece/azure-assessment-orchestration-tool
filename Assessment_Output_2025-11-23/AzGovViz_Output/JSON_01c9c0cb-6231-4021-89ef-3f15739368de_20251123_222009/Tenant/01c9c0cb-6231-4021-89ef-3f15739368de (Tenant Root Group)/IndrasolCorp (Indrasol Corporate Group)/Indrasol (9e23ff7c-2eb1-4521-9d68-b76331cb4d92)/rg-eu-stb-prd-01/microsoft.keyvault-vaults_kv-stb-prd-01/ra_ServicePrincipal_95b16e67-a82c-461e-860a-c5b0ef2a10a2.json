@@ -1,0 +1,10 @@
+{
+  "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/95b16e67-a82c-461e-860a-c5b0ef2a10a2",
+  "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.KeyVault/vaults/KV-STB-PRD-01",
+  "DisplayName": "my-ai-receptionist/slots/dev",
+  "SignInName": null,
+  "RoleDefinitionName": "Key Vault Secrets User",
+  "RoleDefinitionId": "4633458b-17de-408a-b874-0445c86b69e6",
+  "ObjectId": "4fe44d0b-0a6a-4e49-b2e7-3e5f15a558b5",
+  "ObjectType": "ServicePrincipal"
+}

@@ -1,0 +1,10 @@
+{
+  "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-dev-prd-01/providers/microsoft.network/virtualnetworks/rg-eu-dev-prd-01-vnet/subnets/default/providers/microsoft.authorization/roleassignments/4a2cabb4-e429-889e-20e2-3537e77ee0f4",
+  "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/RG-EU-DEV-PRD-01/providers/Microsoft.Network/virtualNetworks/RG-EU-DEV-PRD-01-vnet/subnets/default",
+  "DisplayName": null,
+  "SignInName": null,
+  "RoleDefinitionName": "Network Contributor",
+  "RoleDefinitionId": "4d97b98b-1d4f-4787-a291-c67834d212e7",
+  "ObjectId": "3072ea51-8558-4ca0-bbc5-5e81695ca0b0",
+  "ObjectType": "Unknown"
+}

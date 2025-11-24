@@ -1,0 +1,10 @@
+{
+  "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/48906103-1cac-4cb2-aca1-79d9af67f8cf",
+  "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.ContainerRegistry/registries/securetrack",
+  "DisplayName": "INDRA-CMD-SEARCH",
+  "SignInName": null,
+  "RoleDefinitionName": "AcrDelete",
+  "RoleDefinitionId": "c2f4ef07-c644-48eb-af81-4b1b4947fb11",
+  "ObjectId": "f44e95d2-49d0-4cc9-bc4b-7a4ddbfca246",
+  "ObjectType": "ServicePrincipal"
+}

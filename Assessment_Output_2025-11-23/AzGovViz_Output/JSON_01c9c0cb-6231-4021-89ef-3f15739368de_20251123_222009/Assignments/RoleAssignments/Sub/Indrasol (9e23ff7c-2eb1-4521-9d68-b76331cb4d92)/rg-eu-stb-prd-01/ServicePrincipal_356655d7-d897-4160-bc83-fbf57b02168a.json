@@ -1,0 +1,10 @@
+{
+  "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.authorization/roleassignments/356655d7-d897-4160-bc83-fbf57b02168a",
+  "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/RG-EU-STB-PRD-01",
+  "DisplayName": "SPN-STB-PRD-02",
+  "SignInName": null,
+  "RoleDefinitionName": "Contributor",
+  "RoleDefinitionId": "b24988ac-6180-42a0-ab88-20f7382dd24c",
+  "ObjectId": "92021403-d1e0-4569-b9d5-d1ecf536242a",
+  "ObjectType": "ServicePrincipal"
+}

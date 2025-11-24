@@ -1,0 +1,10 @@
+{
+  "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/8ff99037-8287-4add-a2a4-9002fae689f0",
+  "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.ContainerRegistry/registries/securetrack",
+  "DisplayName": "tasksmate/slots/dev",
+  "SignInName": null,
+  "RoleDefinitionName": "AcrPull",
+  "RoleDefinitionId": "7f951dda-4ed3-4680-a7ca-43fe172d538d",
+  "ObjectId": "823c7cf1-b8a2-418a-b65f-bd773f3e0386",
+  "ObjectType": "ServicePrincipal"
+}

@@ -1,0 +1,10 @@
+{
+  "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/b008b977-b8e0-42a4-941f-1751aef6cebd",
+  "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.ContainerRegistry/registries/securetrack",
+  "DisplayName": "indrasol-website",
+  "SignInName": null,
+  "RoleDefinitionName": "AcrPull",
+  "RoleDefinitionId": "7f951dda-4ed3-4680-a7ca-43fe172d538d",
+  "ObjectId": "5b4eafa9-dbbe-4706-bcb2-4646d48ebde1",
+  "ObjectType": "ServicePrincipal"
+}
