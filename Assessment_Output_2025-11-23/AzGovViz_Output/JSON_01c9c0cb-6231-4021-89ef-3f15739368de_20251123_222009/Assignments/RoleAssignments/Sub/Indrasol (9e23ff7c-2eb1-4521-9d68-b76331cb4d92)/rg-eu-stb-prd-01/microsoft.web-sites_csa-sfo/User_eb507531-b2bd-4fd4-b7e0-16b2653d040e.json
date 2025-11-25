@@ -1,0 +1,10 @@
+{
+  "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/csa-sfo/providers/microsoft.authorization/roleassignments/eb507531-b2bd-4fd4-b7e0-16b2653d040e",
+  "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.Web/sites/csa-sfo",
+  "DisplayName": "Kanoj Gollamudi",
+  "SignInName": "kanoj.gollamudi@indrasol.com",
+  "RoleDefinitionName": "Website Contributor",
+  "RoleDefinitionId": "de139f84-1756-47ae-9be6-808fbbe84772",
+  "ObjectId": "83b7709d-cbc9-4d8b-9933-9b8e351dd025",
+  "ObjectType": "User"
+}

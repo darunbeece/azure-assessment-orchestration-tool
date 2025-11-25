@@ -1,0 +1,10 @@
+{
+  "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/93f54ae2-9acb-4af0-b931-d80f4e623f02",
+  "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.KeyVault/vaults/KV-STB-PRD-01",
+  "DisplayName": null,
+  "SignInName": null,
+  "RoleDefinitionName": "Key Vault Secrets User",
+  "RoleDefinitionId": "4633458b-17de-408a-b874-0445c86b69e6",
+  "ObjectId": "7232ed95-b560-422a-be5f-a154c44e83c3",
+  "ObjectType": "Unknown"
+}

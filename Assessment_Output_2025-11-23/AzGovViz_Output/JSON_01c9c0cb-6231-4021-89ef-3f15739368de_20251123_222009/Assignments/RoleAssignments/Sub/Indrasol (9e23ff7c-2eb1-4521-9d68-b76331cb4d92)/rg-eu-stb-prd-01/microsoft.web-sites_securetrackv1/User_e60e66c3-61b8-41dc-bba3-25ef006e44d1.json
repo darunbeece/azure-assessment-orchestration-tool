@@ -1,0 +1,10 @@
+{
+  "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/securetrackv1/providers/microsoft.authorization/roleassignments/e60e66c3-61b8-41dc-bba3-25ef006e44d1",
+  "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.Web/sites/securetrackv1",
+  "DisplayName": "Vasavi Chavala",
+  "SignInName": "vasavi.chavala@indrasol.com",
+  "RoleDefinitionName": "Website Contributor",
+  "RoleDefinitionId": "de139f84-1756-47ae-9be6-808fbbe84772",
+  "ObjectId": "47c1a053-2845-47ae-97ba-1537f5712bf0",
+  "ObjectType": "User"
+}

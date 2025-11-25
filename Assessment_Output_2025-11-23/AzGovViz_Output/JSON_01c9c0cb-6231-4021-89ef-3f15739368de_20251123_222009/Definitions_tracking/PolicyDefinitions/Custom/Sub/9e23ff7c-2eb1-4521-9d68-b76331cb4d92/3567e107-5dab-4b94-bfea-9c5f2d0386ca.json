@@ -1,0 +1,77 @@
+{
+  "properties": {
+    "displayName": "Allowed_resources_Webapp",
+    "policyType": "Custom",
+    "mode": "All",
+    "metadata": {
+      "category": "Custom",
+      "createdBy": "037ca6a5-ac26-435b-a4d0-682d586a8d7a",
+      "createdOn": "2025-05-11T02:21:52.2513802Z",
+      "updatedBy": null,
+      "updatedOn": null
+    },
+    "parameters": {
+      "allowedLocations": {
+        "type": "Array",
+        "metadata": {
+          "displayName": "Allowed Locations",
+          "description": "Allowed regions (e.g., eastus, westus).",
+          "strongType": "location"
+        }
+      },
+      "allowedResourceTypes": {
+        "type": "Array",
+        "metadata": {
+          "displayName": "Allowed Resource Types",
+          "description": "Allowed Web App and component resource types.",
+          "strongType": "resourceTypes"
+        },
+        "defaultValue": [
+          "Microsoft.Web/sites",
+          "Microsoft.Web/serverfarms",
+          "Microsoft.Insights/components",
+          "Microsoft.Web/connections",
+          "Microsoft.Web/certificates",
+          "Microsoft.Web/sites/slots",
+          "Microsoft.Storage/storageAccounts"
+        ]
+      }
+    },
+    "policyRule": {
+      "if": {
+        "anyOf": [
+          {
+            "allOf": [
+              {
+                "field": "type",
+                "notIn": "[parameters('allowedResourceTypes')]"
+              },
+              {
+                "field": "type",
+                "notEquals": "Microsoft.Resources/resourceGroups"
+              }
+            ]
+          },
+          {
+            "field": "location",
+            "notIn": "[parameters('allowedLocations')]"
+          }
+        ]
+      },
+      "then": {
+        "effect": "deny"
+      }
+    }
+  },
+  "id": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/Microsoft.Authorization/policyDefinitions/3567e107-5dab-4b94-bfea-9c5f2d0386ca",
+  "type": "Microsoft.Authorization/policyDefinitions",
+  "name": "3567e107-5dab-4b94-bfea-9c5f2d0386ca",
+  "systemData": {
+    "createdBy": "arun.dhanaraj@indrasol.com",
+    "createdByType": "User",
+    "createdAt": "2025-05-11T02:21:52.2652828Z",
+    "lastModifiedBy": "arun.dhanaraj@indrasol.com",
+    "lastModifiedByType": "User",
+    "lastModifiedAt": "2025-05-11T02:21:52.2652828Z"
+  }
+}

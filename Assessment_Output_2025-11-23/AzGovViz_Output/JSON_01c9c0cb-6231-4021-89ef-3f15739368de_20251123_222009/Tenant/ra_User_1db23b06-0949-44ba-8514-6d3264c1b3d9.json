@@ -1,0 +1,10 @@
+{
+  "RoleAssignmentId": "/providers/microsoft.authorization/roleassignments/1db23b06-0949-44ba-8514-6d3264c1b3d9",
+  "Scope": "/",
+  "DisplayName": "Chandrasekhar Ilindra",
+  "SignInName": "chandra@indrasol.com",
+  "RoleDefinitionName": "User Access Administrator",
+  "RoleDefinitionId": "18d7d88d-d35e-4fb5-a5c3-7773c20a72d9",
+  "ObjectId": "270e9f35-d93b-4373-8244-625af9e13b67",
+  "ObjectType": "User"
+}

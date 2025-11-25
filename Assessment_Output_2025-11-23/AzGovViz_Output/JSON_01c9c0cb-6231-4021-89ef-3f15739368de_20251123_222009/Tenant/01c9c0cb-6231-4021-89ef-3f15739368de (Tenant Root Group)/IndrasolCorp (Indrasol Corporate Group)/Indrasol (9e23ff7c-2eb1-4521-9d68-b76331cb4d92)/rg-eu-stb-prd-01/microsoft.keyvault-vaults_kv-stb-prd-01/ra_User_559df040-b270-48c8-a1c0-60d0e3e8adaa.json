@@ -1,0 +1,10 @@
+{
+  "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/559df040-b270-48c8-a1c0-60d0e3e8adaa",
+  "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.KeyVault/vaults/KV-STB-PRD-01",
+  "DisplayName": "Raghavendra Dinesh",
+  "SignInName": "Raghavendra.Dinesh@indrasol.com",
+  "RoleDefinitionName": "Key Vault Secrets Officer",
+  "RoleDefinitionId": "b86a8fe4-44ce-4948-aee5-eccb2c155cd7",
+  "ObjectId": "585b7c31-eff9-4edd-92db-d7941b041eac",
+  "ObjectType": "User"
+}

@@ -1,0 +1,10 @@
+{
+  "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/62d1aa72-566d-445a-a940-bc7bfdf4c4c2",
+  "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92",
+  "DisplayName": "Vasavi Chavala",
+  "SignInName": "vasavi.chavala@indrasol.com",
+  "RoleDefinitionName": "Storage Blob Data Owner",
+  "RoleDefinitionId": "b7e6dc6d-f1e8-4753-8033-0f276bb0955b",
+  "ObjectId": "47c1a053-2845-47ae-97ba-1537f5712bf0",
+  "ObjectType": "User"
+}

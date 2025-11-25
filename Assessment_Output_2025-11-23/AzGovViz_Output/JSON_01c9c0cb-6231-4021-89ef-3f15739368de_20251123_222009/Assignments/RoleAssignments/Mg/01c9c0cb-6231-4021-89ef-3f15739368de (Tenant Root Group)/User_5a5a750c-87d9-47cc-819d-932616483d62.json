@@ -1,0 +1,10 @@
+{
+  "RoleAssignmentId": "/providers/microsoft.management/managementgroups/01c9c0cb-6231-4021-89ef-3f15739368de/providers/microsoft.authorization/roleassignments/5a5a750c-87d9-47cc-819d-932616483d62",
+  "Scope": "/providers/Microsoft.Management/managementGroups/01c9c0cb-6231-4021-89ef-3f15739368de",
+  "DisplayName": "Arun D",
+  "SignInName": "arund@indrasol.com",
+  "RoleDefinitionName": "Owner",
+  "RoleDefinitionId": "8e3af657-a8ff-443c-a75c-2fe8c4bcb635",
+  "ObjectId": "037ca6a5-ac26-435b-a4d0-682d586a8d7a",
+  "ObjectType": "User"
+}

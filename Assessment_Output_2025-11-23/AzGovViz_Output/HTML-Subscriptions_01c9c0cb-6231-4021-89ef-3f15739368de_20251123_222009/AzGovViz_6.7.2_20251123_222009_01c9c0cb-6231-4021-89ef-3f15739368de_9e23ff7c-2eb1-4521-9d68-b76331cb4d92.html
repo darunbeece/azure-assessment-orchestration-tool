@@ -1,0 +1,3784 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>Azure Governance Visualizer aka AzGovViz</title>
+    <script type="text/javascript">
+        var link = document.createElement( "link" );
+        rand = Math.floor(Math.random() * 99999);
+        link.href = "https://www.azadvertizer.net/azgovvizv4/css/azgovvizversion.css?rnd=" + rand;
+        link.type = "text/css";
+        link.rel = "stylesheet";
+        link.media = "screen,print";
+        document.getElementsByTagName( "head" )[0].appendChild( link );
+    </script>
+    <link rel="stylesheet" type="text/css" href="https://www.azadvertizer.net/azgovvizv4/css/azgovvizmain_004_052.css">
+    <!--<script src="https://www.azadvertizer.net/azgovvizv4/js/jquery-3.6.0.min.js"></script>-->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <!--<script src="https://www.azadvertizer.net/azgovvizv4/js/jquery-ui-1.13.0.min.js"></script>-->
+    <script src="https://code.jquery.com/ui/1.13.3/jquery-ui.min.js" integrity="sha256-sw0iNNXmOJbQhYFuC9OF2kOlD5KQKe1y5lfBn4C9Sjg=" crossorigin="anonymous"></script>
+    <script type="text/javascript" src="https://www.azadvertizer.net/azgovvizv4/js/highlight_v004_002.js"></script>
+    <script src="https://www.azadvertizer.net/azgovvizv4/js/fontawesome-0c0b5cbde8.js"></script>
+    <!--<script src="https://www.azadvertizer.net/azgovvizv4/tablefilter/tablefilter.js"></script>-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tablefilter/0.7.3/tablefilter.js" integrity="sha512-HDzCUKAvjWV4XogiGFmF59gZGeNUd7X/peY+4zRQQRlqjwYngxA2haFABelr9AEhnnq65CPM/yIgdi2ffpXxcw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tablefilter/0.7.3/tf-1-2aa33b10e0e549020c12.min.js" integrity="sha512-KEstgdRK/uzfufHDzCmFIcjBN20mv8joRQdiQR71s0V+sP3j3mmgedDmK8i12INhG4wEWoDJHSKOpGxpAZ48qw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="stylesheet" href="https://www.azadvertizer.net/azgovvizv4/css/highlight-10.5.0.min.css">
+    <!--<script src="https://www.azadvertizer.net/azgovvizv4/js/highlight-10.5.0.min.js"></script>-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.5.0/highlight.min.js" integrity="sha512-9GIHU4rPKUMvNOHFOer5Zm2zHnZOjayOO3lZpokhhCtgt8FNlNiW/bb7kl0R5ZXfCDVPcQ8S4oBdNs92p5Nm2w==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>hljs.initHighlightingOnLoad();</script>
+    <link rel="stylesheet" type="text/css" href="https://www.azadvertizer.net/azgovvizv4/css/jsonviewer_v01.css">
+    <script type="text/javascript" src="https://www.azadvertizer.net/azgovvizv4/js/jsonviewer_v02.js"></script>
+    <script src="https://www.azadvertizer.net/azgovvizv4/js/dom-to-image.min.js"></script>
+    <script>
+        $(window).on('load', function () {
+            // Animate loader off screen
+            $(".se-pre-con").fadeOut("slow");;
+        });
+    </script>
+
+    <script>
+    // Quick and simple export target #table_id into a csv
+    function download_table_as_csv_semicolon(table_id) {
+        // Select rows from table_id
+        var rows = document.querySelectorAll('table#' + table_id + ' tr');
+        // Construct csv
+        var csv = [];
+        if (window.helpertfConfig4TenantSummary_roleAssignmentsAll !== 1){
+            for (var i = 0; i < rows.length; i++) {
+                var row = [], cols = rows[i].querySelectorAll('td, th');
+                for (var j = 0; j < cols.length; j++) {
+                    // Clean innertext to remove multiple spaces and jumpline (break csv)
+                    var data = cols[j].innerText.replace(/(\r\n|\n|\r)/gm, '').replace(/(\s\s)/gm, ' ')
+                    // Escape double-quote with double-double-quote (see https://stackoverflow.com/questions/17808511/properly-escape-a-double-quote-in-csv)
+                    data = data.replace(/"/g, '""');
+                    // Push escaped string
+                    row.push('"' + data + '"');
+                }
+                csv.push(row.join(';'));
+            }
+        }
+        else{
+            for (var i = 1; i < rows.length; i++) {
+                var row = [], cols = rows[i].querySelectorAll('td, th');
+                for (var j = 0; j < cols.length; j++) {
+                    // Clean innertext to remove multiple spaces and jumpline (break csv)
+                    var data = cols[j].innerText.replace(/(\r\n|\n|\r)/gm, '').replace(/(\s\s)/gm, ' ')
+                    // Escape double-quote with double-double-quote (see https://stackoverflow.com/questions/17808511/properly-escape-a-double-quote-in-csv)
+                    data = data.replace(/"/g, '""');
+                    // Push escaped string
+                    row.push('"' + data + '"');
+                }
+                csv.push(row.join(';'));
+            }
+        }
+        var csv_string = csv.join('\n');
+        // Download it
+        var filename = 'export_' + table_id + '_' + new Date().toLocaleDateString('en-CA') + '.csv';
+        var link = document.createElement('a');
+        link.style.display = 'none';
+        link.setAttribute('target', '_blank');
+        link.setAttribute('href', 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv_string));
+        link.setAttribute('download', filename);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+    </script>
+
+    <script>
+    // Quick and simple export target #table_id into a csv
+    function download_table_as_csv_comma(table_id) {
+        // Select rows from table_id
+        var rows = document.querySelectorAll('table#' + table_id + ' tr');
+        // Construct csv
+        var csv = [];
+        if (window.helpertfConfig4TenantSummary_roleAssignmentsAll !== 1){
+            for (var i = 0; i < rows.length; i++) {
+                var row = [], cols = rows[i].querySelectorAll('td, th');
+                for (var j = 0; j < cols.length; j++) {
+                    // Clean innertext to remove multiple spaces and jumpline (break csv)
+                    var data = cols[j].innerText.replace(/(\r\n|\n|\r)/gm, '').replace(/(\s\s)/gm, ' ')
+                    // Escape double-quote with double-double-quote (see https://stackoverflow.com/questions/17808511/properly-escape-a-double-quote-in-csv)
+                    data = data.replace(/"/g, '""');
+                    // Push escaped string
+                    row.push('"' + data + '"');
+                }
+                csv.push(row.join(','));
+            }
+        }
+        else{
+            for (var i = 1; i < rows.length; i++) {
+                var row = [], cols = rows[i].querySelectorAll('td, th');
+                for (var j = 0; j < cols.length; j++) {
+                    // Clean innertext to remove multiple spaces and jumpline (break csv)
+                    var data = cols[j].innerText.replace(/(\r\n|\n|\r)/gm, '').replace(/(\s\s)/gm, ' ')
+                    // Escape double-quote with double-double-quote (see https://stackoverflow.com/questions/17808511/properly-escape-a-double-quote-in-csv)
+                    data = data.replace(/"/g, '""');
+                    // Push escaped string
+                    row.push('"' + data + '"');
+                }
+                csv.push(row.join(','));
+            }
+        }
+        var csv_string = csv.join('\n');
+        // Download it
+        var filename = 'export_' + table_id + '_' + new Date().toLocaleDateString('en-CA') + '.csv';
+        var link = document.createElement('a');
+        link.style.display = 'none';
+        link.setAttribute('target', '_blank');
+        link.setAttribute('href', 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv_string));
+        link.setAttribute('download', filename);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+    </script>
+</head>    <body>
+        <div class="se-pre-con"></div>
+
+        <div class="hierprnt" id="hierprnt">
+            <div class="hierarchyTables" id="hierarchyTables">
+                <p class="pbordered">ScopeInsights</p>
+                <table class="subTable"><tr><td class="detailstd">Subscription Name: <b>Indrasol</b></td></tr>
+<tr><td class="detailstd">Subscription Id: <b>9e23ff7c-2eb1-4521-9d68-b76331cb4d92</b></td></tr>
+<tr><td class="detailstd">Subscription Path: 01c9c0cb-6231-4021-89ef-3f15739368de/IndrasolCorp/9e23ff7c-2eb1-4521-9d68-b76331cb4d92</td></tr>
+<tr><td class="detailstd">State: Enabled</td></tr>
+<tr><td class="detailstd">QuotaId: MPN_2014-09-01</td></tr>
+<tr><td class="detailstd"><i class="fa fa-shield" aria-hidden="true"></i> Microsoft Defender for Cloud Secure Score: NaN% (0 of 0 points) <a class="externallink" href="https://www.youtube.com/watch?v=2EMnzxdqDhA" target="_blank" rel="noopener" rel="noopener">Video <i class="fa fa-external-link" aria-hidden="true"></i></a>, <a class="externallink" href="https://techcommunity.microsoft.com/t5/azure-security-center/security-controls-in-azure-security-center-enable-endpoint/ba-p/1624653" target="_blank" rel="noopener" rel="noopener">Blog <i class="fa fa-external-link" aria-hidden="true"></i></a>, <a class="externallink" href="https://learn.microsoft.com/azure/security-center/secure-score-security-controls#how-your-secure-score-is-calculated" target="_blank" rel="noopener" rel="noopener">learn <i class="fa fa-external-link" aria-hidden="true"></i></a></td></tr>
+<tr><td class="detailstd"><i class="fa fa-shield" aria-hidden="true"></i> Microsoft Defender for Cloud 'Email notifications' state: n/a</td></tr>
+<tr><td class="detailstd"><i class="fa fa-shield" aria-hidden="true"></i> Microsoft Defender for Cloud 'Email notifications' severity: n/a</td></tr>
+<tr><td class="detailstd"><i class="fa fa-shield" aria-hidden="true"></i> Microsoft Defender for Cloud 'Email notifications' roles: n/a</td></tr>
+<tr><td class="detailstd"><i class="fa fa-shield" aria-hidden="true"></i> Microsoft Defender for Cloud 'Email notifications' emails: n/a</td></tr>
+<tr><td class="detailstd">
+<button onclick="loadtffunc_ScopeInsights_DefenderPlans_9e23ff7c_2eb1_4521_9d68_b76331cb4d92()" type="button" class="collapsible"><i class="fa fa-shield" aria-hidden="true" style="color: #0078df"></i> <span class="valignMiddle">Microsoft Defender for Cloud plans</span> <a class="externallink" href="https://learn.microsoft.com/azure/defender-for-cloud/enhanced-security-features-overview" target="_blank" rel="noopener">learn <i class="fa fa-external-link" aria-hidden="true"></i></a></button>
+<div class="content contentSISub">
+&nbsp;&nbsp;<i class="fa fa-table" aria-hidden="true"></i> Download CSV <a class="externallink" href="#" onclick="download_table_as_csv_semicolon('ScopeInsights_DefenderPlans_9e23ff7c_2eb1_4521_9d68_b76331cb4d92');">semicolon</a> | <a class="externallink" href="#" onclick="download_table_as_csv_comma('ScopeInsights_DefenderPlans_9e23ff7c_2eb1_4521_9d68_b76331cb4d92');">comma</a>
+<table id="ScopeInsights_DefenderPlans_9e23ff7c_2eb1_4521_9d68_b76331cb4d92" class="subDetailsTable">
+<thead>
+<tr>
+<th>Plan</th>
+<th>Tier</th>
+</tr>
+</thead>
+<tbody>
+
+                    <tr>
+                    <td>AI</td>
+                    <td>Free</td>
+                    </tr>
+                    <tr>
+                    <td>Api</td>
+                    <td>Free</td>
+                    </tr>
+                    <tr>
+                    <td>AppServices</td>
+                    <td>Free</td>
+                    </tr>
+                    <tr>
+                    <td>Arm</td>
+                    <td>Free</td>
+                    </tr>
+                    <tr>
+                    <td>CloudPosture</td>
+                    <td>Free</td>
+                    </tr>
+                    <tr>
+                    <td>ContainerRegistry</td>
+                    <td>Free</td>
+                    </tr>
+                    <tr>
+                    <td>Containers</td>
+                    <td>Free</td>
+                    </tr>
+                    <tr>
+                    <td>CosmosDbs</td>
+                    <td>Free</td>
+                    </tr>
+                    <tr>
+                    <td>Discovery</td>
+                    <td>Standard</td>
+                    </tr>
+                    <tr>
+                    <td>Dns</td>
+                    <td>Free</td>
+                    </tr>
+                    <tr>
+                    <td>FoundationalCspm</td>
+                    <td>Standard</td>
+                    </tr>
+                    <tr>
+                    <td>KeyVaults</td>
+                    <td>Free</td>
+                    </tr>
+                    <tr>
+                    <td>KubernetesService</td>
+                    <td>Free</td>
+                    </tr>
+                    <tr>
+                    <td>OpenSourceRelationalDatabases</td>
+                    <td>Free</td>
+                    </tr>
+                    <tr>
+                    <td>SqlServers</td>
+                    <td>Free</td>
+                    </tr>
+                    <tr>
+                    <td>SqlServerVirtualMachines</td>
+                    <td>Free</td>
+                    </tr>
+                    <tr>
+                    <td>StorageAccounts</td>
+                    <td>Free</td>
+                    </tr>
+                    <tr>
+                    <td>VirtualMachines</td>
+                    <td>Free</td>
+                    </tr>
+
+</tbody>
+</table>
+<script>
+function loadtffunc_ScopeInsights_DefenderPlans_9e23ff7c_2eb1_4521_9d68_b76331cb4d92() { if (window.helpertfConfig4ScopeInsights_DefenderPlans_9e23ff7c_2eb1_4521_9d68_b76331cb4d92 !== 1) {
+window.helpertfConfig4ScopeInsights_DefenderPlans_9e23ff7c_2eb1_4521_9d68_b76331cb4d92 =1;
+var tfConfig4ScopeInsights_DefenderPlans_9e23ff7c_2eb1_4521_9d68_b76331cb4d92 = {
+base_path: 'https://www.azadvertizer.net/azgovvizv4/tablefilter/', rows_counter: true,
+btn_reset: true, highlight_keywords: true, alternate_rows: true, auto_filter: { delay: 1100 }, no_results_message: true,
+col_1: 'select',
+col_types: [
+    'caseinsensitivestring',
+    'caseinsensitivestring',
+    'caseinsensitivestring',
+    'caseinsensitivestring',
+    'caseinsensitivestring',
+    'caseinsensitivestring',
+    'caseinsensitivestring',
+    'caseinsensitivestring',
+    'caseinsensitivestring',
+    'caseinsensitivestring',
+    'caseinsensitivestring',
+    'caseinsensitivestring',
+    'caseinsensitivestring',
+    'caseinsensitivestring',
+    'caseinsensitivestring',
+    'caseinsensitivestring',
+    'caseinsensitivestring',
+    'caseinsensitivestring',
+    'caseinsensitivestring',
+    'caseinsensitivestring',
+    'caseinsensitivestring'
+],
+extensions: [{ name: 'sort' }]
+};
+var tf = new TableFilter('ScopeInsights_DefenderPlans_9e23ff7c_2eb1_4521_9d68_b76331cb4d92', tfConfig4ScopeInsights_DefenderPlans_9e23ff7c_2eb1_4521_9d68_b76331cb4d92);
+tf.init();}}
+</script>
+</div>
+</td></tr>
+<tr><!--y--><td class="detailstd"><!--y-->
+<i class="fa fa-ban" aria-hidden="true"></i> No Subscription Diagnostic settings <a class="externallink" href="https://learn.microsoft.com/azure/azure-monitor/essentials/quick-collect-activity-log-portal#create-diagnostic-setting" target="_blank" rel="noopener">learn <i class="fa fa-external-link" aria-hidden="true"></i></a>
+</td></tr>
+<tr><!--y--><td class="detailstd"><!--y-->
+            <i class="fa fa-ban" aria-hidden="true"></i> 0 Subscription Tags
+        </td></tr>
+        <tr><!--y--><td class="detailstd"><!--y-->
+<button onclick="loadtffunc_ScopeInsights_TagNameUsage_9e23ff7c_2eb1_4521_9d68_b76331cb4d92()" type="button" class="collapsible">
+<i class="fa fa-check-circle blue" aria-hidden="true"></i> <span class="valignMiddle">Tag Name Usage (7 unique Tag Names applied at Resource, ResourceGroup</span></button>
+<div class="content contentSISub">
+&nbsp;&nbsp;<i class="fa fa-lightbulb-o" aria-hidden="true"></i> <span class="info">Resource naming and tagging decision guide</span> <a class="externallink" href="https://learn.microsoft.com/azure/cloud-adoption-framework/decision-guides/resource-tagging" target="_blank" rel="noopener">learn <i class="fa fa-external-link" aria-hidden="true"></i></a><br>
+&nbsp;&nbsp;<i class="fa fa-table" aria-hidden="true"></i> Download CSV <a class="externallink" href="#" onclick="download_table_as_csv_semicolon('ScopeInsights_TagNameUsage_9e23ff7c_2eb1_4521_9d68_b76331cb4d92');">semicolon</a> | <a class="externallink" href="#" onclick="download_table_as_csv_comma('ScopeInsights_TagNameUsage_9e23ff7c_2eb1_4521_9d68_b76331cb4d92');">comma</a>
+<table id="ScopeInsights_TagNameUsage_9e23ff7c_2eb1_4521_9d68_b76331cb4d92" class="subDetailsTable">
+<thead>
+<tr>
+<th>Scope</th>
+<th>TagName</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Resource</td>
+<td>application</td>
+<td>7</td>
+</tr> <tr>
+<td>Resource</td>
+<td>databricks-environment</td>
+<td>7</td>
+</tr> <tr>
+<td>Resource</td>
+<td>hidden-link: /app-insights-resource-id</td>
+<td>2</td>
+</tr> <tr>
+<td>ResourceGroup</td>
+<td>Approval</td>
+<td>1</td>
+</tr> <tr>
+<td>ResourceGroup</td>
+<td>Environment</td>
+<td>1</td>
+</tr> <tr>
+<td>ResourceGroup</td>
+<td>Owner</td>
+<td>1</td>
+</tr> <tr>
+<td>ResourceGroup</td>
+<td>Project</td>
+<td>1</td>
+</tr>
+            </tbody>
+        </table>
+        <script>
+            function loadtffunc_ScopeInsights_TagNameUsage_9e23ff7c_2eb1_4521_9d68_b76331cb4d92() { if (window.helpertfConfig4ScopeInsights_TagNameUsage_9e23ff7c_2eb1_4521_9d68_b76331cb4d92 !== 1) {
+                window.helpertfConfig4ScopeInsights_TagNameUsage_9e23ff7c_2eb1_4521_9d68_b76331cb4d92 =1;
+                var tfConfig4ScopeInsights_TagNameUsage_9e23ff7c_2eb1_4521_9d68_b76331cb4d92 = {
+                base_path: 'https://www.azadvertizer.net/azgovvizv4/tablefilter/', rows_counter: true,
+            btn_reset: true, highlight_keywords: true, alternate_rows: true, auto_filter: { delay: 1100 }, no_results_message: true,
+            col_0: 'multiple',
+            col_types: [
+                'caseinsensitivestring',
+                'caseinsensitivestring',
+                'number'
+                ],
+            extensions: [{ name: 'sort' }]
+            };
+            var tf = new TableFilter('ScopeInsights_TagNameUsage_9e23ff7c_2eb1_4521_9d68_b76331cb4d92', tfConfig4ScopeInsights_TagNameUsage_9e23ff7c_2eb1_4521_9d68_b76331cb4d92);
+            tf.init();}}
+        </script>
+    </div>
+        </td></tr>
+        <tr><!--y--><td class="detailstd"><!--y-->
+<i class="fa fa-credit-card" aria-hidden="true"></i> No Consumption data available as switch parameter -DoAzureConsumption was not applied
+        </td></tr>
+        <tr><td class="detailstd">
+    <i class="fa fa-check-circle" aria-hidden="true"></i> 7 Resource Groups | Limit: (7/980)
+</td></tr>
+<tr><td class="detailstd">
+<button onclick="loadtffunc_ScopeInsights_ResourceProvider_9e23ff7c_2eb1_4521_9d68_b76331cb4d92()" type="button" class="collapsible"><i class="fa fa-check-circle blue" aria-hidden="true"></i> <span class="valignMiddle">Resource Providers Detailed</span></button>
+<div class="content contentSISub">
+&nbsp;&nbsp;<i class="fa fa-table" aria-hidden="true"></i> Download CSV <a class="externallink" href="#" onclick="download_table_as_csv_semicolon('ScopeInsights_ResourceProvider_9e23ff7c_2eb1_4521_9d68_b76331cb4d92');">semicolon</a> | <a class="externallink" href="#" onclick="download_table_as_csv_comma('ScopeInsights_ResourceProvider_9e23ff7c_2eb1_4521_9d68_b76331cb4d92');">comma</a>
+<table id="ScopeInsights_ResourceProvider_9e23ff7c_2eb1_4521_9d68_b76331cb4d92" class="subDetailsTable">
+<thead>
+<tr>
+<th>Provider</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microsoft.AlertsManagement</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.Web</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.CognitiveServices</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.CloudShell</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.Advisor</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.ManagedIdentity</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.Migrate</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.Diagnostics</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.DBforMySQL</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.DocumentDB</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.Search</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.Security</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.Logic</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.RecoveryServices</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.Devices</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.Relay</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.ContainerService</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.DevTestLab</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.Automation</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.DataLakeAnalytics</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.OperationsManagement</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.DataProtection</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.EventHub</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.CustomProviders</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.DataLakeStore</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.PowerBIDedicated</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.BotService</td>
+<td>Registered</td>
+</tr> <tr>
+<td>microsoft.insights</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.Databricks</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.HealthcareApis</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.Management</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.DBforMariaDB</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.ApiManagement</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.DataMigration</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.AppConfiguration</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.StreamAnalytics</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.OperationalInsights</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.EventGrid</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.SignalRService</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.DataFactory</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.KeyVault</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.SecurityInsights</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.ContainerRegistry</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.Maps</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.Blueprint</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.HDInsight</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.AVS</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.ServiceBus</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.AppPlatform</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.DesktopVirtualization</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.ManagedServices</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.NotificationHubs</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.Cache</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.Maintenance</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.ContainerInstance</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.MachineLearningServices</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.ServiceFabric</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.Compute</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.Kusto</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.Network</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.Sql</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.Monitor</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.Help</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.Storage</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.Cdn</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.ResourceHealth</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.DBforPostgreSQL</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.PolicyInsights</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.GuestConfiguration</td>
+<td>Registered</td>
+</tr> <tr>
+<td>ArizeAi.ObservabilityEval</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Astronomer.Astro</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Dell.Storage</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Dynatrace.Observability</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>GitHub.Network</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Informatica.DataManagement</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>LambdaTest.HyperExecute</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Liftrbasic.Samplerp</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.AAD</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.AadCustomSecurityAttributesDiagnosticSettings</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>microsoft.aadiam</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Addons</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.ADHybridHealthService</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.AgFoodPlatform</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.AgriculturePlatform</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.AnalysisServices</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.ApiCenter</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.App</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.AppAssessment</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.AppComplianceAutomation</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.ApplicationMigration</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.AppLink</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.ArcContainerStorage</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Attestation</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Authorization</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.Automanage</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.AwsConnector</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.AzureActiveDirectory</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.AzureArcData</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.AzureBusinessContinuity</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.AzureDataTransfer</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.AzureFleet</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.AzureImageTestingForLinux</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.AzureLargeInstance</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.AzurePlaywrightService</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.AzureResilienceManagement</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.AzureScan</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.AzureSphere</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.AzureStack</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.AzureStackHCI</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.AzureTerraform</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.BackupSolutions</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.BareMetal</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.BareMetalInfrastructure</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Batch</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Billing</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.BillingBenefits</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Bing</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.BlockchainTokens</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Capacity</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Carbon</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.CertificateRegistration</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.ChangeSafety</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.Chaos</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.ClassicCompute</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.ClassicInfrastructureMigrate</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.ClassicNetwork</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.ClassicStorage</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.ClassicSubscription</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.CleanRoom</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.CloudDevicePlatform</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.CloudHealth</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.CloudTest</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.CodeSigning</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Commerce</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.Communication</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Community</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.ComputeLimit</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.ComputeSchedule</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.ConfidentialLedger</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Confluent</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.ConnectedCache</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.ConnectedCredentials</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>microsoft.connectedopenstack</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.ConnectedVehicle</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.ConnectedVMwarevSphere</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Consumption</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.CostManagement</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.CostManagementExports</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.CustomerLockbox</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.D365CustomerInsights</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Dashboard</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.DatabaseFleetManager</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.DatabaseWatcher</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.DataBox</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.DataBoxEdge</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Datadog</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.DataReplication</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.DataShare</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.DependencyMap</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.DevCenter</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.DevelopmentWindows365</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.DevHub</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.DeviceOnboarding</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.DeviceRegistry</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.DeviceUpdate</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.DevOpsInfrastructure</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.DigitalTwins</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Discovery</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.DomainRegistration</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.DurableTask</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Easm</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Edge</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.EdgeManagement</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.EdgeMarketplace</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.EdgeOrder</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.EdgeOrderPartner</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.EdgeZones</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Elastic</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.ElasticSan</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.EnterpriseSupport</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.EntitlementManagement</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.EntraIDGovernance</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.EntraIdGovernanceAccelerator</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.ErrorAtlas</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Experimentation</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.ExtendedLocation</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Fabric</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Features</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.FileShares</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.FluidRelay</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.GCPConnector</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.GraphServices</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.HanaOnAzure</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.HardwareSecurityModules</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.HealthBot</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.HealthcareInterop</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.HealthDataAIServices</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.HealthModel</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.HealthPlatform</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.HybridCloud</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.HybridCompute</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.HybridConnectivity</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.HybridContainerService</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.HybridNetwork</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Impact</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.IntegrationSpaces</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.IoTCentral</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.IoTFirmwareDefense</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.IoTOperations</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.IoTOperationsDataProcessor</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.IoTSecurity</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Kubernetes</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.KubernetesConfiguration</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.KubernetesRuntime</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.LabServices</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.LoadTestService</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.ManagedNetworkFabric</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Marketplace</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.MarketplaceOrdering</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.MessagingCatalog</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.MessagingConnectors</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Mission</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.MySQLDiscovery</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.NetApp</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.NetworkCloud</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.NetworkFunction</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.NexusIdentity</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Nutanix</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.ObjectStore</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.OffAzure</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.OffAzureSpringBoot</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.OnlineExperimentation</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.OpenEnergyPlatform</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.OperatorVoicemail</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.OracleDiscovery</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Orbital</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.PartnerManagedConsumerRecurrence</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Peering</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Pki</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Portal</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.PortalServices</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.PowerBI</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.PowerPlatform</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Premonition</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.ProfessionalService</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.ProviderHub</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Purview</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Quantum</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Quota</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.RecommendationsService</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.RedHatOpenShift</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Relationships</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.ResourceBuilder</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.ResourceConnector</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.ResourceGraph</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.ResourceIntelligence</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.ResourceNotifications</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.Resources</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.SaaS</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.SaaSHub</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Scom</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.SCVMM</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.SecretSyncController</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.SecurityCopilot</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.SecurityDetonation</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.SecurityPlatform</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.SentinelPlatformServices</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.SerialConsole</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.ServiceFabricMesh</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.ServiceLinker</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.ServiceNetworking</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.ServicesHub</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Singularity</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.SoftwarePlan</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Solutions</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Sovereign</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.SqlVirtualMachine</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.StandbyPool</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.StorageActions</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.StorageCache</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.StorageDiscovery</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.StorageMover</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.StorageSync</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.StorageTasks</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Subscription</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.SupercomputerInfrastructure</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>microsoft.support</td>
+<td>Registered</td>
+</tr> <tr>
+<td>Microsoft.SustainabilityServices</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Synapse</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Syntex</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.ToolchainOrchestrator</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.UpdateManager</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.UsageBilling</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Validate</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.VerifiedId</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.VideoIndexer</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.VirtualMachineImages</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>microsoft.visualstudio</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.VMware</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.VoiceServices</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.WeightsAndBiases</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Windows365</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.WindowsPushNotificationServices</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.WorkloadBuilder</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Microsoft.Workloads</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>MongoDB.Atlas</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Neon.Postgres</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>NewRelic.Observability</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>NGINX.NGINXPLUS</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Oracle.Database</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>PaloAltoNetworks.Cloudngfw</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Pinecone.VectorDb</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>PureStorage.Block</td>
+<td>NotRegistered</td>
+</tr> <tr>
+<td>Qumulo.Storage</td>
+<td>NotRegistered</td>
+</tr>
+            </tbody>
+        </table>
+    </div>
+    <script>
+        function loadtffunc_ScopeInsights_ResourceProvider_9e23ff7c_2eb1_4521_9d68_b76331cb4d92() { if (window.helpertfConfig4ScopeInsights_ResourceProvider_9e23ff7c_2eb1_4521_9d68_b76331cb4d92 !== 1) {
+            window.helpertfConfig4ScopeInsights_ResourceProvider_9e23ff7c_2eb1_4521_9d68_b76331cb4d92=1;
+            var tfConfig4ScopeInsights_ResourceProvider_9e23ff7c_2eb1_4521_9d68_b76331cb4d92 = {
+            base_path: 'https://www.azadvertizer.net/azgovvizv4/tablefilter/', rows_counter: true,
+paging: {results_per_page: ['Records: ', [10, 30, 50, 100, 314]]},/*state: {types: ['local_storage'], filters: true, page_number: true, page_length: true, sort: true},*/
+btn_reset: true, highlight_keywords: true, alternate_rows: true, auto_filter: { delay: 1100 }, no_results_message: true,
+            col_1: 'select',
+            col_types: [
+                'caseinsensitivestring',
+                'caseinsensitivestring'
+            ],
+extensions: [{ name: 'sort' }]
+        };
+        var tf = new TableFilter('ScopeInsights_ResourceProvider_9e23ff7c_2eb1_4521_9d68_b76331cb4d92', tfConfig4ScopeInsights_ResourceProvider_9e23ff7c_2eb1_4521_9d68_b76331cb4d92);
+        tf.init();}}
+    </script>
+</td></tr>
+<tr><td class="detailstd">
+<button onclick="loadtffunc_ScopeInsights_SubscriptionFeatures_9e23ff7c_2eb1_4521_9d68_b76331cb4d92()" type="button" class="collapsible">
+<i class="fa fa-cube" aria-hidden="true" style="color: #0078df"></i> <span class="valignMiddle">1 enabled Subscription Features</span></button>
+<div class="content contentSISub">
+&nbsp;&nbsp;<i class="fa fa-lightbulb-o" aria-hidden="true"></i> <span class="info">Set up preview features in Azure subscription</span> <a class="externallink" href="https://learn.microsoft.com/azure/azure-resource-manager/management/preview-features" target="_blank" rel="noopener">learn <i class="fa fa-external-link" aria-hidden="true"></i></a>
+<table id="ScopeInsights_SubscriptionFeatures_9e23ff7c_2eb1_4521_9d68_b76331cb4d92" class="subDetailsTable">
+<thead>
+<tr>
+<th>Feature</th>
+</tr>
+</thead>
+<tbody>
+    <tr><td>Microsoft.DBforPostgreSQL/locationCapability</td></tr>
+</tbody>
+</table>
+<script>
+            function loadtffunc_ScopeInsights_SubscriptionFeatures_9e23ff7c_2eb1_4521_9d68_b76331cb4d92() { if (window.helpertfConfig4ScopeInsights_SubscriptionFeatures_9e23ff7c_2eb1_4521_9d68_b76331cb4d92 !== 1) {
+                window.helpertfConfig4ScopeInsights_SubscriptionFeatures_9e23ff7c_2eb1_4521_9d68_b76331cb4d92 =1;
+                var tfConfig4ScopeInsights_SubscriptionFeatures_9e23ff7c_2eb1_4521_9d68_b76331cb4d92 = {
+                base_path: 'https://www.azadvertizer.net/azgovvizv4/tablefilter/', rows_counter: true,
+btn_reset: true, highlight_keywords: true, alternate_rows: true, auto_filter: { delay: 1100 }, no_results_message: true,
+            linked_filters: true,
+            col_types: [
+                'caseinsensitivestring'
+            ],
+extensions: [{ name: 'sort' }]
+            };
+            var tf = new TableFilter('ScopeInsights_SubscriptionFeatures_9e23ff7c_2eb1_4521_9d68_b76331cb4d92', tfConfig4ScopeInsights_SubscriptionFeatures_9e23ff7c_2eb1_4521_9d68_b76331cb4d92);
+            tf.init();}}
+        </script>
+</div>
+        </td></tr>
+        <tr><!--y--><td class="detailstd"><!--y-->
+            <i class="fa fa-ban" aria-hidden="true"></i> 0 Resource Locks <a class="externallink" href="https://learn.microsoft.com/azure/azure-resource-manager/management/lock-resources#considerations-before-applying-locks" target="_blank" rel="noopener">learn <i class="fa fa-external-link" aria-hidden="true"></i></a>
+        </td></tr>
+        <tr><!--y--><td class="detailstd"><!--y-->
+<button onclick="loadtffunc_ScopeInsights_Resources_9e23ff7c_2eb1_4521_9d68_b76331cb4d92()" type="button" class="collapsible"><i class="fa fa-check-circle blue" aria-hidden="true"></i> <span class="valignMiddle">23 ResourceTypes (52 Resources) in 2 Locations</span></button>
+<div class="content contentSISub">
+&nbsp;&nbsp;<i class="fa fa-table" aria-hidden="true"></i> Download CSV <a class="externallink" href="#" onclick="download_table_as_csv_semicolon('ScopeInsights_Resources_9e23ff7c_2eb1_4521_9d68_b76331cb4d92');">semicolon</a> | <a class="externallink" href="#" onclick="download_table_as_csv_comma('ScopeInsights_Resources_9e23ff7c_2eb1_4521_9d68_b76331cb4d92');">comma</a>
+<table id="ScopeInsights_Resources_9e23ff7c_2eb1_4521_9d68_b76331cb4d92" class="subDetailsTable">
+<thead>
+<tr>
+<th class="widthCustom">ResourceType</th>
+<th>Location</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>microsoft.alertsmanagement/prometheusrulegroups</td>
+<td>eastus</td>
+<td>6</td>
+</tr> <tr>
+<td>microsoft.alertsmanagement/smartdetectoralertrules</td>
+<td>global</td>
+<td>2</td>
+</tr> <tr>
+<td>microsoft.containerregistry/registries</td>
+<td>eastus</td>
+<td>1</td>
+</tr> <tr>
+<td>microsoft.databricks/accessconnectors</td>
+<td>eastus</td>
+<td>1</td>
+</tr> <tr>
+<td>microsoft.databricks/workspaces</td>
+<td>eastus</td>
+<td>1</td>
+</tr> <tr>
+<td>microsoft.insights/actiongroups</td>
+<td>global</td>
+<td>2</td>
+</tr> <tr>
+<td>microsoft.insights/components</td>
+<td>eastus</td>
+<td>4</td>
+</tr> <tr>
+<td>microsoft.insights/datacollectionendpoints</td>
+<td>eastus</td>
+<td>2</td>
+</tr> <tr>
+<td>microsoft.insights/datacollectionrules</td>
+<td>eastus</td>
+<td>2</td>
+</tr> <tr>
+<td>microsoft.insights/metricalerts</td>
+<td>global</td>
+<td>2</td>
+</tr> <tr>
+<td>microsoft.keyvault/vaults</td>
+<td>eastus</td>
+<td>1</td>
+</tr> <tr>
+<td>microsoft.managedidentity/userassignedidentities</td>
+<td>eastus</td>
+<td>1</td>
+</tr> <tr>
+<td>microsoft.monitor/accounts</td>
+<td>eastus</td>
+<td>1</td>
+</tr> <tr>
+<td>microsoft.network/natgateways</td>
+<td>eastus</td>
+<td>1</td>
+</tr> <tr>
+<td>microsoft.network/networksecuritygroups</td>
+<td>eastus</td>
+<td>1</td>
+</tr> <tr>
+<td>microsoft.network/networkwatchers</td>
+<td>eastus</td>
+<td>1</td>
+</tr> <tr>
+<td>microsoft.network/publicipaddresses</td>
+<td>eastus</td>
+<td>1</td>
+</tr> <tr>
+<td>microsoft.network/virtualnetworks</td>
+<td>eastus</td>
+<td>2</td>
+</tr> <tr>
+<td>microsoft.operationalinsights/workspaces</td>
+<td>eastus</td>
+<td>1</td>
+</tr> <tr>
+<td>microsoft.storage/storageaccounts</td>
+<td>eastus</td>
+<td>2</td>
+</tr> <tr>
+<td>microsoft.web/serverfarms</td>
+<td>eastus</td>
+<td>3</td>
+</tr> <tr>
+<td>microsoft.web/sites</td>
+<td>eastus</td>
+<td>9</td>
+</tr> <tr>
+<td>microsoft.web/sites/slots</td>
+<td>eastus</td>
+<td>5</td>
+</tr>
+            </tbody>
+        </table>
+        <script>
+            function loadtffunc_ScopeInsights_Resources_9e23ff7c_2eb1_4521_9d68_b76331cb4d92() { if (window.helpertfConfig4ScopeInsights_Resources_9e23ff7c_2eb1_4521_9d68_b76331cb4d92 !== 1) {
+                window.helpertfConfig4ScopeInsights_Resources_9e23ff7c_2eb1_4521_9d68_b76331cb4d92 =1;
+                var tfConfig4ScopeInsights_Resources_9e23ff7c_2eb1_4521_9d68_b76331cb4d92 = {
+                base_path: 'https://www.azadvertizer.net/azgovvizv4/tablefilter/', rows_counter: true,
+paging: {results_per_page: ['Records: ', [10, 23]]},/*state: {types: ['local_storage'], filters: true, page_number: true, page_length: true, sort: true},*/
+btn_reset: true, highlight_keywords: true, alternate_rows: true, auto_filter: { delay: 1100 }, no_results_message: true,
+                col_types: [
+                    'caseinsensitivestring',
+                    'caseinsensitivestring',
+                    'number'
+                ],
+extensions: [{ name: 'sort' }]
+            };
+            var tf = new TableFilter('ScopeInsights_Resources_9e23ff7c_2eb1_4521_9d68_b76331cb4d92', tfConfig4ScopeInsights_Resources_9e23ff7c_2eb1_4521_9d68_b76331cb4d92);
+            tf.init();}}
+        </script>
+    </div>
+</td></tr>
+<tr><td class="detailstd">
+<button onclick="loadtffunc_ScopeInsights_CAFResourceNamingALL_9e23ff7c_2eb1_4521_9d68_b76331cb4d92()" type="button" class="collapsible"><i class="fa fa-star-o" aria-hidden="true" style="color: #0078df"></i> <span class="valignMiddle">CAF Naming Recommendation Compliance</span></button>
+<div class="content contentSISub">
+&nbsp;&nbsp;<i class="fa fa-lightbulb-o" aria-hidden="true"></i> <span class="info">CAF - Recommended abbreviations for Azure resource types</span> <a class="externallink" href="https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/resource-abbreviations" target="_blank" rel="noopener">learn <i class="fa fa-external-link" aria-hidden="true"></i></a><br>
+&nbsp;&nbsp;<i class="fa fa-lightbulb-o" aria-hidden="true"></i> Resource details can be found in the CSV output *_ResourcesAll.csv<br>
+&nbsp;&nbsp;<i class="fa fa-table" aria-hidden="true"></i> Download CSV <a class="externallink" href="#" onclick="download_table_as_csv_semicolon('ScopeInsights_CAFResourceNamingALL_9e23ff7c_2eb1_4521_9d68_b76331cb4d92');">semicolon</a> | <a class="externallink" href="#" onclick="download_table_as_csv_comma('ScopeInsights_CAFResourceNamingALL_9e23ff7c_2eb1_4521_9d68_b76331cb4d92');">comma</a>
+<table id="ScopeInsights_CAFResourceNamingALL_9e23ff7c_2eb1_4521_9d68_b76331cb4d92" class="subDetailsTable">
+<thead>
+<tr>
+<th>ResourceType</th>
+<th>Recommendation</th>
+<th>ResourceFriendlyName</th>
+<th>passed</th>
+<th>failed</th>
+<th>passed percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>microsoft.containerregistry/registries</td>
+<td>cr</td>
+<td>Container registry</td>
+<td>0</td>
+<td>1</td>
+<td>0%</td>
+</tr> <tr>
+<td>microsoft.databricks/workspaces</td>
+<td>dbw-</td>
+<td>Azure Databricks workspace</td>
+<td>0</td>
+<td>1</td>
+<td>0%</td>
+</tr> <tr>
+<td>microsoft.insights/actiongroups</td>
+<td>ag-</td>
+<td>Azure Monitor action group</td>
+<td>0</td>
+<td>2</td>
+<td>0%</td>
+</tr> <tr>
+<td>microsoft.insights/components</td>
+<td>appi-</td>
+<td>Application Insights</td>
+<td>0</td>
+<td>4</td>
+<td>0%</td>
+</tr> <tr>
+<td>microsoft.keyvault/vaults</td>
+<td>kv-</td>
+<td>Key vault</td>
+<td>1</td>
+<td>0</td>
+<td>100%</td>
+</tr> <tr>
+<td>microsoft.managedidentity/userassignedidentities</td>
+<td>id-</td>
+<td>Managed Identity</td>
+<td>0</td>
+<td>1</td>
+<td>0%</td>
+</tr> <tr>
+<td>microsoft.network/natgateways</td>
+<td>ng-</td>
+<td>NAT gateway</td>
+<td>0</td>
+<td>1</td>
+<td>0%</td>
+</tr> <tr>
+<td>microsoft.network/networksecuritygroups</td>
+<td>nsg-</td>
+<td>Network security group (NSG)</td>
+<td>0</td>
+<td>1</td>
+<td>0%</td>
+</tr> <tr>
+<td>microsoft.network/networkwatchers</td>
+<td>nw-</td>
+<td>Network Watcher</td>
+<td>0</td>
+<td>1</td>
+<td>0%</td>
+</tr> <tr>
+<td>microsoft.network/publicipaddresses</td>
+<td>pip-</td>
+<td>Public IP address</td>
+<td>0</td>
+<td>1</td>
+<td>0%</td>
+</tr> <tr>
+<td>microsoft.network/virtualnetworks</td>
+<td>vnet-</td>
+<td>Virtual network</td>
+<td>0</td>
+<td>2</td>
+<td>0%</td>
+</tr> <tr>
+<td>microsoft.operationalinsights/workspaces</td>
+<td>log-</td>
+<td>Log Analytics workspace</td>
+<td>0</td>
+<td>1</td>
+<td>0%</td>
+</tr> <tr>
+<td>microsoft.storage/storageaccounts</td>
+<td>st, stvm</td>
+<td>Storage account, VM storage account</td>
+<td>0</td>
+<td>2</td>
+<td>0%</td>
+</tr> <tr>
+<td>microsoft.web/serverfarms</td>
+<td>plan-</td>
+<td>App Service plan</td>
+<td>0</td>
+<td>3</td>
+<td>0%</td>
+</tr> <tr>
+<td>microsoft.web/sites</td>
+<td>app-, func-, ase-</td>
+<td>Web app, Function app, App Service environment</td>
+<td>0</td>
+<td>9</td>
+<td>0%</td>
+</tr>
+            </tbody>
+        </table>
+        <script>
+            function loadtffunc_ScopeInsights_CAFResourceNamingALL_9e23ff7c_2eb1_4521_9d68_b76331cb4d92() { if (window.helpertfConfig4ScopeInsights_CAFResourceNamingALL_9e23ff7c_2eb1_4521_9d68_b76331cb4d92 !== 1) {
+                window.helpertfConfig4ScopeInsights_CAFResourceNamingALL_9e23ff7c_2eb1_4521_9d68_b76331cb4d92 =1;
+                var tfConfig4ScopeInsights_CAFResourceNamingALL_9e23ff7c_2eb1_4521_9d68_b76331cb4d92 = {
+                base_path: 'https://www.azadvertizer.net/azgovvizv4/tablefilter/', rows_counter: true,
+paging: {results_per_page: ['Records: ', [10, 15]]},/*state: {types: ['local_storage'], filters: true, page_number: true, page_length: true, sort: true},*/
+btn_reset: true, highlight_keywords: true, alternate_rows: true, auto_filter: { delay: 1100 }, no_results_message: true,
+            col_types: [
+                'caseinsensitivestring',
+                'caseinsensitivestring',
+                'caseinsensitivestring',
+                'number',
+                'number',
+                'number'
+            ],
+            extensions: [{ name: 'sort' }]
+            };
+            var tf = new TableFilter('ScopeInsights_CAFResourceNamingALL_9e23ff7c_2eb1_4521_9d68_b76331cb4d92', tfConfig4ScopeInsights_CAFResourceNamingALL_9e23ff7c_2eb1_4521_9d68_b76331cb4d92);
+            tf.init();}}
+        </script>
+    </div>
+</td></tr>
+<tr><td class="detailstd">
+<button onclick="loadtffunc_ScopeInsights_OrphanedResources_9e23ff7c_2eb1_4521_9d68_b76331cb4d92()" type="button" class="collapsible"><i class="fa fa-trash-o" aria-hidden="true" style="color: #0078df"></i> <span class="valignMiddle">3 Cost optimization & cleanup (1 ResourceTypes)</span></button>
+<div class="content contentSISub">
+&nbsp;&nbsp;<i class="fa fa-lightbulb-o" aria-hidden="true"></i> <span class="info">'Azure Orphan Resources' ARG queries and workbooks</span> <a class="externallink" href="https://github.com/dolevshor/azure-orphan-resources" target="_blank" rel="noopener">GitHub <i class="fa fa-external-link" aria-hidden="true"></i></a><br>
+&nbsp;&nbsp;<i class="fa fa-lightbulb-o" aria-hidden="true"></i> Resource details can be found in the CSV output *_ResourcesCostOptimizationAndCleanup.csv<br>
+&nbsp;&nbsp;<i class="fa fa-table" aria-hidden="true"></i> Download CSV <a class="externallink" href="#" onclick="download_table_as_csv_semicolon('ScopeInsights_OrphanedResources_9e23ff7c_2eb1_4521_9d68_b76331cb4d92');">semicolon</a> | <a class="externallink" href="#" onclick="download_table_as_csv_comma('ScopeInsights_OrphanedResources_9e23ff7c_2eb1_4521_9d68_b76331cb4d92');">comma</a>
+<table id="ScopeInsights_OrphanedResources_9e23ff7c_2eb1_4521_9d68_b76331cb4d92" class="subDetailsTable">
+<thead>
+<tr>
+<th>ResourceType</th>
+<th>Resource count</th>
+<th>Intent</th>
+<th>Cost</th>
+<th>Currency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>microsoft.network/virtualnetworks</td>
+<td>3</td>
+<td>misconfiguration</td>
+<td></td>
+<td></td>
+</tr>
+            </tbody>
+        </table>
+        <script>
+            function loadtffunc_ScopeInsights_OrphanedResources_9e23ff7c_2eb1_4521_9d68_b76331cb4d92() { if (window.helpertfConfig4ScopeInsights_OrphanedResources_9e23ff7c_2eb1_4521_9d68_b76331cb4d92 !== 1) {
+                window.helpertfConfig4ScopeInsights_OrphanedResources_9e23ff7c_2eb1_4521_9d68_b76331cb4d92 =1;
+                var tfConfig4ScopeInsights_OrphanedResources_9e23ff7c_2eb1_4521_9d68_b76331cb4d92 = {
+                base_path: 'https://www.azadvertizer.net/azgovvizv4/tablefilter/', rows_counter: true,
+btn_reset: true, highlight_keywords: true, alternate_rows: true, auto_filter: { delay: 1100 }, no_results_message: true,
+                col_0: 'multiple',
+                col_2: 'select',
+                col_4: 'select',
+                col_types: [
+                    'caseinsensitivestring',
+                    'number',
+                    'caseinsensitivestring',
+                    'number',
+                    'caseinsensitivestring'
+                ],
+extensions: [{ name: 'sort' }]
+            };
+            var tf = new TableFilter('ScopeInsights_OrphanedResources_9e23ff7c_2eb1_4521_9d68_b76331cb4d92', tfConfig4ScopeInsights_OrphanedResources_9e23ff7c_2eb1_4521_9d68_b76331cb4d92);
+            tf.init();}}
+        </script>
+    </div>
+</td></tr>
+<tr><td class="detailstd">
+<button onclick="loadtffunc_ScopeInsights_resourcesDiagnosticsCapable_9e23ff7c_2eb1_4521_9d68_b76331cb4d92()" type="button" class="collapsible"><i class="fa fa-check-circle blue" aria-hidden="true"></i> <span class="valignMiddle">15/23 ResourceTypes (1st party) Diagnostics capable (13 Metrics, 12 Logs)</span></button>
+<div class="content contentSISub">
+&nbsp;&nbsp;<i class="fa fa-table" aria-hidden="true"></i> Download CSV <a class="externallink" href="#" onclick="download_table_as_csv_semicolon('ScopeInsights_resourcesDiagnosticsCapable_9e23ff7c_2eb1_4521_9d68_b76331cb4d92');">semicolon</a> | <a class="externallink" href="#" onclick="download_table_as_csv_comma('ScopeInsights_resourcesDiagnosticsCapable_9e23ff7c_2eb1_4521_9d68_b76331cb4d92');">comma</a>
+<table id="ScopeInsights_resourcesDiagnosticsCapable_9e23ff7c_2eb1_4521_9d68_b76331cb4d92" class="subDetailsTable">
+<thead>
+<tr>
+<th class="widthCustom">ResourceType</th>
+<th>Resource Count</th>
+<th>Diagnostics capable</th>
+<th>Metrics</th>
+<th>Logs</th>
+<th>LogCategories</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>microsoft.alertsmanagement/prometheusrulegroups</td>
+<td>6</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td></td>
+</tr> <tr>
+<td>microsoft.alertsmanagement/smartdetectoralertrules</td>
+<td>2</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td></td>
+</tr> <tr>
+<td>microsoft.containerregistry/registries</td>
+<td>1</td>
+<td>True</td>
+<td>True</td>
+<td>True</td>
+<td>ContainerRegistryRepositoryEvents, ContainerRegistryLoginEvents</td>
+</tr> <tr>
+<td>microsoft.databricks/accessconnectors</td>
+<td>1</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td></td>
+</tr> <tr>
+<td>microsoft.databricks/workspaces</td>
+<td>1</td>
+<td>True</td>
+<td>False</td>
+<td>True</td>
+<td>dbfs, clusters, accounts, jobs, notebook, ssh, workspace, secrets, sqlPermissions, instancePools, sqlanalytics, genie, globalInitScripts, iamRole, mlflowExperiment, featureStore, RemoteHistoryService, mlflowAcledArtifact, databrickssql, deltaPipelines, modelRegistry, repos, unityCatalog, gitCredentials, webTerminal, serverlessRealTimeInference, clusterLibraries, partnerHub, clamAVScan, capsule8Dataplane, BrickStoreHttpGateway, Dashboards, CloudStorageMetadata, PredictiveOptimization, DataMonitoring, Ingestion, MarketplaceConsumer, LineageTracking, Apps, ClusterPolicies, DataRooms, Groups, MarketplaceProvider, OnlineTables, RBAC, RFA, VectorSearch, WebhookNotifications, WorkspaceFiles, Files, LakeviewConfig, BudgetPolicyCentral, Filesystem</td>
+</tr> <tr>
+<td>microsoft.insights/actiongroups</td>
+<td>2</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td></td>
+</tr> <tr>
+<td>microsoft.insights/components</td>
+<td>4</td>
+<td>True</td>
+<td>True</td>
+<td>True</td>
+<td>AppAvailabilityResults, AppBrowserTimings, AppEvents, AppMetrics, AppDependencies, AppExceptions, AppPageViews, AppPerformanceCounters, AppRequests, AppSystemEvents, AppTraces, OTelResources</td>
+</tr> <tr>
+<td>microsoft.insights/datacollectionendpoints</td>
+<td>2</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td></td>
+</tr> <tr>
+<td>microsoft.insights/datacollectionrules</td>
+<td>2</td>
+<td>True</td>
+<td>True</td>
+<td>True</td>
+<td>LogErrors</td>
+</tr> <tr>
+<td>microsoft.insights/metricalerts</td>
+<td>2</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td></td>
+</tr> <tr>
+<td>microsoft.keyvault/vaults</td>
+<td>1</td>
+<td>True</td>
+<td>True</td>
+<td>True</td>
+<td>AuditEvent, AzurePolicyEvaluationDetails</td>
+</tr> <tr>
+<td>microsoft.managedidentity/userassignedidentities</td>
+<td>1</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td></td>
+</tr> <tr>
+<td>microsoft.monitor/accounts</td>
+<td>1</td>
+<td>True</td>
+<td>True</td>
+<td>True</td>
+<td>MetricsUsageDetails</td>
+</tr> <tr>
+<td>microsoft.network/natgateways</td>
+<td>1</td>
+<td>True</td>
+<td>True</td>
+<td>False</td>
+<td></td>
+</tr> <tr>
+<td>microsoft.network/networksecuritygroups</td>
+<td>1</td>
+<td>True</td>
+<td>False</td>
+<td>True</td>
+<td>NetworkSecurityGroupEvent, NetworkSecurityGroupRuleCounter</td>
+</tr> <tr>
+<td>microsoft.network/networkwatchers</td>
+<td>1</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td></td>
+</tr> <tr>
+<td>microsoft.network/publicipaddresses</td>
+<td>1</td>
+<td>True</td>
+<td>True</td>
+<td>True</td>
+<td>DDoSProtectionNotifications, DDoSMitigationFlowLogs, DDoSMitigationReports</td>
+</tr> <tr>
+<td>microsoft.network/virtualnetworks</td>
+<td>2</td>
+<td>True</td>
+<td>True</td>
+<td>True</td>
+<td>VMProtectionAlerts</td>
+</tr> <tr>
+<td>microsoft.operationalinsights/workspaces</td>
+<td>1</td>
+<td>True</td>
+<td>True</td>
+<td>True</td>
+<td>Audit, SummaryLogs, Jobs</td>
+</tr> <tr>
+<td>microsoft.storage/storageaccounts</td>
+<td>2</td>
+<td>True</td>
+<td>True</td>
+<td>False</td>
+<td></td>
+</tr> <tr>
+<td>microsoft.web/serverfarms</td>
+<td>3</td>
+<td>True</td>
+<td>True</td>
+<td>False</td>
+<td></td>
+</tr> <tr>
+<td>microsoft.web/sites</td>
+<td>9</td>
+<td>True</td>
+<td>True</td>
+<td>True</td>
+<td>AppServiceAntivirusScanAuditLogs, AppServiceHTTPLogs, AppServiceConsoleLogs, AppServiceAppLogs, AppServiceFileAuditLogs, AppServiceAuditLogs, AppServiceIPSecAuditLogs, AppServicePlatformLogs, AppServiceAuthenticationLogs</td>
+</tr> <tr>
+<td>microsoft.web/sites/slots</td>
+<td>5</td>
+<td>True</td>
+<td>True</td>
+<td>True</td>
+<td>AppServiceAntivirusScanAuditLogs, AppServiceHTTPLogs, AppServiceConsoleLogs, AppServiceAppLogs, AppServiceFileAuditLogs, AppServiceAuditLogs, AppServiceIPSecAuditLogs, AppServicePlatformLogs</td>
+</tr>
+            </tbody>
+        </table>
+        <script>
+            function loadtffunc_ScopeInsights_resourcesDiagnosticsCapable_9e23ff7c_2eb1_4521_9d68_b76331cb4d92() { if (window.helpertfConfig4ScopeInsights_resourcesDiagnosticsCapable_9e23ff7c_2eb1_4521_9d68_b76331cb4d92 !== 1) {
+                window.helpertfConfig4ScopeInsights_resourcesDiagnosticsCapable_9e23ff7c_2eb1_4521_9d68_b76331cb4d92 =1;
+                var tfConfig4ScopeInsights_resourcesDiagnosticsCapable_9e23ff7c_2eb1_4521_9d68_b76331cb4d92 = {
+                base_path: 'https://www.azadvertizer.net/azgovvizv4/tablefilter/', rows_counter: true,
+paging: {results_per_page: ['Records: ', [10, 23]]},/*state: {types: ['local_storage'], filters: true, page_number: true, page_length: true, sort: true},*/
+btn_reset: true, highlight_keywords: true, alternate_rows: true, auto_filter: { delay: 1100 }, no_results_message: true,
+                linked_filters: true,
+                col_2: 'select',
+                col_3: 'select',
+                col_4: 'select',
+                col_types: [
+                    'caseinsensitivestring',
+                    'number',
+                    'caseinsensitivestring',
+                    'caseinsensitivestring',
+                    'caseinsensitivestring',
+                    'caseinsensitivestring'
+                ],
+extensions: [{ name: 'sort' }]
+            };
+            var tf = new TableFilter('ScopeInsights_resourcesDiagnosticsCapable_9e23ff7c_2eb1_4521_9d68_b76331cb4d92', tfConfig4ScopeInsights_resourcesDiagnosticsCapable_9e23ff7c_2eb1_4521_9d68_b76331cb4d92);
+            tf.init();}}
+        </script>
+    </div>
+</td></tr>
+<tr><td class="detailstd">
+            <i class="fa fa-ban" aria-hidden="true"></i> No UserAssigned Managed Identities assigned to Resources / vice versa - at all
+        </td></tr>
+        <tr><!--y--><td class="detailstd"><!--y-->
+            <i class="fa fa-check-square-o" aria-hidden="true"></i> PSRule for Azure - <span class="info">integration paused - <a class="externallink" href="https://azure.github.io/PSRule.Rules.Azure/integrations" target="_blank" rel="noopener">PSRule for Azure <i class="fa fa-external-link" aria-hidden="true"></i></a>
+    <i class="fa fa-ban" aria-hidden="true"></i> 0 Policy assignments
+        </td></tr>
+        <tr><!--y--><td class="detailstd"><!--y-->
+    <i class="fa fa-ban" aria-hidden="true"></i> 0 PolicySet assignments
+        </td></tr>
+        <tr><!--y--><td class="detailstd"><!--y-->
+            <i class="fa fa-ban" aria-hidden="true"></i> Policy Assignment Limit: 0/200
+</td></tr>
+<tr><td class="detailstd">
+<button onclick="loadtffunc_ScopeInsights_ScopedPolicies_9e23ff7c_2eb1_4521_9d68_b76331cb4d92()" type="button" class="collapsible"><i class="fa fa-check-circle blue" aria-hidden="true"></i> <span class="valignMiddle">1 Custom Policy definitions scoped | Limit: (1/500)</span></button>
+<div class="content contentSISub">
+&nbsp;&nbsp;<i class="fa fa-table" aria-hidden="true"></i> Download CSV <a class="externallink" href="#" onclick="download_table_as_csv_semicolon('ScopeInsights_ScopedPolicies_9e23ff7c_2eb1_4521_9d68_b76331cb4d92');">semicolon</a> | <a class="externallink" href="#" onclick="download_table_as_csv_comma('ScopeInsights_ScopedPolicies_9e23ff7c_2eb1_4521_9d68_b76331cb4d92');">comma</a>
+<table id="ScopeInsights_ScopedPolicies_9e23ff7c_2eb1_4521_9d68_b76331cb4d92" class="subDetailsTable">
+<thead>
+<tr>
+<th class="widthCustom">Policy DisplayName</th>
+<th>PolicyId</th>
+<th>Category</th>
+<th>ALZ</th>
+<th>Policy effect</th>
+<th>Role definitions</th>
+<th>Unique assignments</th>
+<th>Used in PolicySets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Allowed_resources_Webapp</td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/policydefinitions/3567e107-5dab-4b94-bfea-9c5f2d0386ca</td>
+<td>Custom</td>
+<td>false</td>
+<td>Fixed: deny</td>
+<td>n/a</td>
+<td class="breakwordall">0</td>
+<td class="breakwordall">0</td>
+</tr>
+                </tbody>
+            </table>
+        </div>
+        <script>
+            function loadtffunc_ScopeInsights_ScopedPolicies_9e23ff7c_2eb1_4521_9d68_b76331cb4d92() { if (window.helpertfConfig4ScopeInsights_ScopedPolicies_9e23ff7c_2eb1_4521_9d68_b76331cb4d92 !== 1) {
+                window.helpertfConfig4ScopeInsights_ScopedPolicies_9e23ff7c_2eb1_4521_9d68_b76331cb4d92 =1;
+                var tfConfig4ScopeInsights_ScopedPolicies_9e23ff7c_2eb1_4521_9d68_b76331cb4d92 = {
+                base_path: 'https://www.azadvertizer.net/azgovvizv4/tablefilter/', rows_counter: true,
+btn_reset: true, highlight_keywords: true, alternate_rows: true, auto_filter: { delay: 1100 }, no_results_message: true,
+                col_3: 'select',
+                col_types: [
+                    'caseinsensitivestring',
+                    'caseinsensitivestring',
+                    'caseinsensitivestring',
+                    'caseinsensitivestring',
+                    'caseinsensitivestring',
+                    'caseinsensitivestring',
+                    'caseinsensitivestring',
+                    'caseinsensitivestring'
+                ],
+extensions: [{ name: 'sort' }]
+            };
+            var tf = new TableFilter('ScopeInsights_ScopedPolicies_9e23ff7c_2eb1_4521_9d68_b76331cb4d92', tfConfig4ScopeInsights_ScopedPolicies_9e23ff7c_2eb1_4521_9d68_b76331cb4d92);
+            tf.init();}}
+        </script>
+</td></tr>
+<tr><td class="detailstd">
+                    <i class="fa fa-ban" aria-hidden="true"></i> 0 Custom PolicySet definitions scoped
+</td></tr>
+<tr><td class="detailstd">
+                    <i class="fa fa-ban" aria-hidden="true"></i> 0 Blueprints assigned
+</td></tr>
+<tr><td class="detailstd">
+                    <i class="fa fa-ban" aria-hidden="true"></i> 0 Blueprints scoped
+</td></tr>
+<tr><td class="detailstd">
+<button onclick="loadtffunc_ScopeInsights_ClassicAdministrators_9e23ff7c_2eb1_4521_9d68_b76331cb4d92()" type="button" class="collapsible"><i class="fa fa-check-circle blue" aria-hidden="true"></i> <span class="valignMiddle">1 Classic Administrators</span></button>
+<div class="content contentSISub">
+&nbsp;&nbsp;<i class="fa fa-table" aria-hidden="true"></i> Download CSV <a class="externallink" href="#" onclick="download_table_as_csv_semicolon('ScopeInsights_ClassicAdministrators_9e23ff7c_2eb1_4521_9d68_b76331cb4d92');">semicolon</a> | <a class="externallink" href="#" onclick="download_table_as_csv_comma('ScopeInsights_ClassicAdministrators_9e23ff7c_2eb1_4521_9d68_b76331cb4d92');">comma</a>
+<table id="ScopeInsights_ClassicAdministrators_9e23ff7c_2eb1_4521_9d68_b76331cb4d92" class="subDetailsTable">
+<thead>
+<tr>
+<th>Role</th>
+<th>Identity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AccountAdministrator</td>
+<td>chandra@indrasol.com</td>
+</tr>
+                </tbody>
+            </table>
+        </div>
+        <script>
+            function loadtffunc_ScopeInsights_ClassicAdministrators_9e23ff7c_2eb1_4521_9d68_b76331cb4d92() { if (window.helpertfConfig4ScopeInsights_ClassicAdministrators_9e23ff7c_2eb1_4521_9d68_b76331cb4d92 !== 1) {
+                window.helpertfConfig4ScopeInsights_ClassicAdministrators_9e23ff7c_2eb1_4521_9d68_b76331cb4d92 =1;
+                var tfConfig4ScopeInsights_ClassicAdministrators_9e23ff7c_2eb1_4521_9d68_b76331cb4d92 = {
+                base_path: 'https://www.azadvertizer.net/azgovvizv4/tablefilter/', rows_counter: true,
+                btn_reset: true, highlight_keywords: true, alternate_rows: true, auto_filter: { delay: 1100 }, no_results_message: true,
+                col_types: [
+                    'caseinsensitivestring',
+                    'caseinsensitivestring'
+                ],
+                extensions: [{ name: 'sort' }]
+            };
+            var tf = new TableFilter('ScopeInsights_ClassicAdministrators_9e23ff7c_2eb1_4521_9d68_b76331cb4d92', tfConfig4ScopeInsights_ClassicAdministrators_9e23ff7c_2eb1_4521_9d68_b76331cb4d92);
+            tf.init();}}
+        </script>
+</td></tr>
+<tr><td class="detailstd">
+<button onclick="loadtffunc_ScopeInsights_RoleAssignments_9e23ff7c_2eb1_4521_9d68_b76331cb4d92()" type="button" class="collapsible"><i class="fa fa-check-circle blue" aria-hidden="true"></i> <span class="valignMiddle">92 Role assignments (4 inherited) (User: 37 | Group: 1 | ServicePrincipal: 48 | Orphaned: 6) (CustomRoleOwner: 0, OwnerAssignmentSP: 0) (Policy related: 0) | Limit: (88/4000)</span></button>
+<div class="content contentSISub">
+&nbsp;&nbsp;<i class="fa fa-table" aria-hidden="true"></i> Download CSV <a class="externallink" href="#" onclick="download_table_as_csv_semicolon('ScopeInsights_RoleAssignments_9e23ff7c_2eb1_4521_9d68_b76331cb4d92');">semicolon</a> | <a class="externallink" href="#" onclick="download_table_as_csv_comma('ScopeInsights_RoleAssignments_9e23ff7c_2eb1_4521_9d68_b76331cb4d92');">comma</a><br>
+&nbsp;&nbsp;<span class="hintTableSize">*Depending on the number of rows and your computer´s performance the table may respond with delay, download the csv for better filtering experience</span>
+<table id="ScopeInsights_RoleAssignments_9e23ff7c_2eb1_4521_9d68_b76331cb4d92" class="subDetailsTable">
+<thead>
+<tr>
+<th>Scope</th>
+<th>Role</th>
+<th>RoleId</th>
+<th>Role Type</th>
+<th>Data</th>
+<th>Can do Role assignment</th>
+<th>Identity Displayname</th>
+<th>Identity SignInName</th>
+<th>Identity ObjectId</th>
+<th>Identity Type</th>
+<th>Applicability</th>
+<th>Applies through membership <abbr title="Note: the identity might not be a direct member of the group it could also be member of a nested group"><i class="fa fa-question-circle" aria-hidden="true"></i></abbr></th>
+<th>Group Details</th>
+<th>Role AssignmentId</th>
+<th>Related Policy Assignment </th>
+<th>CreatedOn</th>
+<th>CreatedBy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>inherited 01c9c0cb-6231-4021-89ef-3f15739368de</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/8e3af657-a8ff-443c-a75c-2fe8c4bcb635.html" target="_blank" rel="noopener">Owner</a></td>
+<td>8e3af657-a8ff-443c-a75c-2fe8c4bcb635</td>
+<td>Builtin</td>
+<td>false</td>
+<td>True</td>
+<td class="breakwordall">Arun D</td>
+<td class="breakwordall">arund@indrasol.com</td>
+<td class="breakwordall">037ca6a5-ac26-435b-a4d0-682d586a8d7a</td>
+<td style="width:76px" class="breakwordnone">User Member</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/providers/microsoft.management/managementgroups/01c9c0cb-6231-4021-89ef-3f15739368de/providers/microsoft.authorization/roleassignments/5a5a750c-87d9-47cc-819d-932616483d62</td>
+<td class="breakwordall">none</td>
+<td>05/11/2025 01:55:56</td>
+<td>ObjectType: User Member, ObjectDisplayName: Arun D, ObjectSignInName: arund@indrasol.com, ObjectId: 037ca6a5-ac26-435b-a4d0-682d586a8d7a</td>
+</tr> <tr>
+<td>inherited IndrasolCorp</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/8e3af657-a8ff-443c-a75c-2fe8c4bcb635.html" target="_blank" rel="noopener">Owner</a></td>
+<td>8e3af657-a8ff-443c-a75c-2fe8c4bcb635</td>
+<td>Builtin</td>
+<td>false</td>
+<td>True</td>
+<td class="breakwordall">Chandrasekhar Ilindra</td>
+<td class="breakwordall">chandra@indrasol.com</td>
+<td class="breakwordall">270e9f35-d93b-4373-8244-625af9e13b67</td>
+<td style="width:76px" class="breakwordnone">User Member</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/providers/microsoft.management/managementgroups/indrasolcorp/providers/microsoft.authorization/roleassignments/c59d1fd0-b0ed-4c8d-be84-1167a4d3082a</td>
+<td class="breakwordall">none</td>
+<td>10/17/2024 08:33:42</td>
+<td>ObjectType: SP App EXT, ObjectDisplayName: Azure Management Groups, ObjectSignInName: n/a, ObjectId: 8a23b8c3-3286-4059-b05c-41571de10e5d (r)</td>
+</tr> <tr>
+<td>inherited Tenant</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/18d7d88d-d35e-4fb5-a5c3-7773c20a72d9.html" target="_blank" rel="noopener">User Access Administrator</a></td>
+<td>18d7d88d-d35e-4fb5-a5c3-7773c20a72d9</td>
+<td>Builtin</td>
+<td>false</td>
+<td>True</td>
+<td class="breakwordall">Arun D</td>
+<td class="breakwordall">arund@indrasol.com</td>
+<td class="breakwordall">037ca6a5-ac26-435b-a4d0-682d586a8d7a</td>
+<td style="width:76px" class="breakwordnone">User Member</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/providers/microsoft.authorization/roleassignments/649c14fb-5286-4d95-ba6c-64a0742f36e0</td>
+<td class="breakwordall">none</td>
+<td>05/11/2025 01:51:58</td>
+<td>ObjectType: User Member, ObjectDisplayName: Arun D, ObjectSignInName: arund@indrasol.com, ObjectId: 037ca6a5-ac26-435b-a4d0-682d586a8d7a</td>
+</tr> <tr>
+<td>inherited Tenant</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/18d7d88d-d35e-4fb5-a5c3-7773c20a72d9.html" target="_blank" rel="noopener">User Access Administrator</a></td>
+<td>18d7d88d-d35e-4fb5-a5c3-7773c20a72d9</td>
+<td>Builtin</td>
+<td>false</td>
+<td>True</td>
+<td class="breakwordall">Chandrasekhar Ilindra</td>
+<td class="breakwordall">chandra@indrasol.com</td>
+<td class="breakwordall">270e9f35-d93b-4373-8244-625af9e13b67</td>
+<td style="width:76px" class="breakwordnone">User Member</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/providers/microsoft.authorization/roleassignments/1db23b06-0949-44ba-8514-6d3264c1b3d9</td>
+<td class="breakwordall">none</td>
+<td>10/18/2024 06:01:08</td>
+<td>ObjectType: User Member, ObjectDisplayName: Chandrasekhar Ilindra, ObjectSignInName: chandra@indrasol.com, ObjectId: 270e9f35-d93b-4373-8244-625af9e13b67</td>
+</tr> <tr>
+<td>thisScope Sub</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/17d1049b-9a84-46fb-8f53-869881c3d3ab.html" target="_blank" rel="noopener">Storage Account Contributor</a></td>
+<td>17d1049b-9a84-46fb-8f53-869881c3d3ab</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">Vasavi Chavala</td>
+<td class="breakwordall">vasavi.chavala@indrasol.com</td>
+<td class="breakwordall">47c1a053-2845-47ae-97ba-1537f5712bf0</td>
+<td style="width:76px" class="breakwordnone">User Member</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/90c7097a-2015-4a52-8d03-7c3827d710ae</td>
+<td class="breakwordall">none</td>
+<td>10/29/2024 07:21:27</td>
+<td>ObjectType: User Member, ObjectDisplayName: Brahma Gupta  Ilindra, ObjectSignInName: bgupta@indrasol.com, ObjectId: 48b87c77-194f-4401-a03c-fcdae0e10125</td>
+</tr> <tr>
+<td>thisScope Sub</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/39bc4728-0917-49c7-9d2c-d95423bc2eb4.html" target="_blank" rel="noopener">Security Reader</a></td>
+<td>39bc4728-0917-49c7-9d2c-d95423bc2eb4</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">Karthik Gudipally</td>
+<td class="breakwordall">karthik.gudipally@indrasol.com</td>
+<td class="breakwordall">8013e283-7b3a-4c0e-b473-fa0a938c7567</td>
+<td style="width:76px" class="breakwordnone">User Member</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/e2759ff2-dc48-43f3-8eb3-36b305eee889</td>
+<td class="breakwordall">none</td>
+<td>07/29/2025 03:22:58</td>
+<td>ObjectType: User Member, ObjectDisplayName: Arun D, ObjectSignInName: arund@indrasol.com, ObjectId: 037ca6a5-ac26-435b-a4d0-682d586a8d7a</td>
+</tr> <tr>
+<td>thisScope Sub</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/8e3af657-a8ff-443c-a75c-2fe8c4bcb635.html" target="_blank" rel="noopener">Owner</a></td>
+<td>8e3af657-a8ff-443c-a75c-2fe8c4bcb635</td>
+<td>Builtin</td>
+<td>false</td>
+<td>True</td>
+<td class="breakwordall">Arun D</td>
+<td class="breakwordall">arund@indrasol.com</td>
+<td class="breakwordall">037ca6a5-ac26-435b-a4d0-682d586a8d7a</td>
+<td style="width:76px" class="breakwordnone">User Member</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/4d894a3c-eecf-4375-90ea-9940f65d26ed</td>
+<td class="breakwordall">none</td>
+<td>04/01/2025 22:17:38</td>
+<td>ObjectType: User Member, ObjectDisplayName: Arun D, ObjectSignInName: arund@indrasol.com, ObjectId: 037ca6a5-ac26-435b-a4d0-682d586a8d7a</td>
+</tr> <tr>
+<td>thisScope Sub</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/8e3af657-a8ff-443c-a75c-2fe8c4bcb635.html" target="_blank" rel="noopener">Owner</a></td>
+<td>8e3af657-a8ff-443c-a75c-2fe8c4bcb635</td>
+<td>Builtin</td>
+<td>false</td>
+<td>True</td>
+<td class="breakwordall">Chandrasekhar Ilindra</td>
+<td class="breakwordall">chandra@indrasol.com</td>
+<td class="breakwordall">270e9f35-d93b-4373-8244-625af9e13b67</td>
+<td style="width:76px" class="breakwordnone">User Member</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/d973761f-253c-45be-8524-942bc96c4da2</td>
+<td class="breakwordall">none</td>
+<td>08/29/2024 07:15:47</td>
+<td>ObjectType: User Member, ObjectDisplayName: Chandrasekhar Ilindra, ObjectSignInName: chandra@indrasol.com, ObjectId: 270e9f35-d93b-4373-8244-625af9e13b67</td>
+</tr> <tr>
+<td>thisScope Sub</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/8e3af657-a8ff-443c-a75c-2fe8c4bcb635.html" target="_blank" rel="noopener">Owner</a></td>
+<td>8e3af657-a8ff-443c-a75c-2fe8c4bcb635</td>
+<td>Builtin</td>
+<td>false</td>
+<td>True</td>
+<td class="breakwordall">Brahma Gupta  Ilindra</td>
+<td class="breakwordall">bgupta@indrasol.com</td>
+<td class="breakwordall">48b87c77-194f-4401-a03c-fcdae0e10125</td>
+<td style="width:76px" class="breakwordnone">User Member</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/e3fb8bde-e826-45c1-93f5-de5e3cd665e3</td>
+<td class="breakwordall">none</td>
+<td>10/17/2024 07:53:49</td>
+<td>ObjectType: User Member, ObjectDisplayName: Chandrasekhar Ilindra, ObjectSignInName: chandra@indrasol.com, ObjectId: 270e9f35-d93b-4373-8244-625af9e13b67</td>
+</tr> <tr>
+<td>thisScope Sub</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/acdd72a7-3385-48ef-bd42-f606fba81ae7.html" target="_blank" rel="noopener">Reader</a></td>
+<td>acdd72a7-3385-48ef-bd42-f606fba81ae7</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">Rithin Gullapalli</td>
+<td class="breakwordall">rithin.gullapalli@indrasol.com</td>
+<td class="breakwordall">0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+<td style="width:76px" class="breakwordnone">User Member</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/8a9bea61-9820-4532-9d2c-93f8048cd176</td>
+<td class="breakwordall">none</td>
+<td>05/14/2025 19:43:09</td>
+<td>ObjectType: User Member, ObjectDisplayName: Arun D, ObjectSignInName: arund@indrasol.com, ObjectId: 037ca6a5-ac26-435b-a4d0-682d586a8d7a</td>
+</tr> <tr>
+<td>thisScope Sub</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/acdd72a7-3385-48ef-bd42-f606fba81ae7.html" target="_blank" rel="noopener">Reader</a></td>
+<td>acdd72a7-3385-48ef-bd42-f606fba81ae7</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">Karthik Gudipally</td>
+<td class="breakwordall">karthik.gudipally@indrasol.com</td>
+<td class="breakwordall">8013e283-7b3a-4c0e-b473-fa0a938c7567</td>
+<td style="width:76px" class="breakwordnone">User Member</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/6dada076-4a0e-4f99-b7b9-4a7a9fe40cf5</td>
+<td class="breakwordall">none</td>
+<td>07/29/2025 03:22:28</td>
+<td>ObjectType: User Member, ObjectDisplayName: Arun D, ObjectSignInName: arund@indrasol.com, ObjectId: 037ca6a5-ac26-435b-a4d0-682d586a8d7a</td>
+</tr> <tr>
+<td>thisScope Sub</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/acdd72a7-3385-48ef-bd42-f606fba81ae7.html" target="_blank" rel="noopener">Reader</a></td>
+<td>acdd72a7-3385-48ef-bd42-f606fba81ae7</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">Indraone</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">d3aefd40-748e-4eb4-b2b2-0dbdd432a7dd</td>
+<td style="width:76px" class="breakwordnone">SP APP INT</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/68990e3f-75a3-4ffa-9ac0-62a00fa96cdc</td>
+<td class="breakwordall">none</td>
+<td>11/18/2025 20:48:08</td>
+<td>ObjectType: User Member, ObjectDisplayName: Arun D, ObjectSignInName: arund@indrasol.com, ObjectId: 037ca6a5-ac26-435b-a4d0-682d586a8d7a</td>
+</tr> <tr>
+<td>thisScope Sub</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/acdd72a7-3385-48ef-bd42-f606fba81ae7.html" target="_blank" rel="noopener">Reader</a></td>
+<td>acdd72a7-3385-48ef-bd42-f606fba81ae7</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">INDRA-CMD-SEARCH</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">f44e95d2-49d0-4cc9-bc4b-7a4ddbfca246</td>
+<td style="width:76px" class="breakwordnone">SP APP INT</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/e322532d-1721-45fe-b950-605fdb8f34d2</td>
+<td class="breakwordall">none</td>
+<td>11/18/2025 20:48:08</td>
+<td>ObjectType: User Member, ObjectDisplayName: Arun D, ObjectSignInName: arund@indrasol.com, ObjectId: 037ca6a5-ac26-435b-a4d0-682d586a8d7a</td>
+</tr> <tr>
+<td>thisScope Sub</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/b24988ac-6180-42a0-ab88-20f7382dd24c.html" target="_blank" rel="noopener">Contributor</a></td>
+<td>b24988ac-6180-42a0-ab88-20f7382dd24c</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">SPN-STB-PRD-03</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">4a9fa455-6ddd-4f3c-a862-fc3e573fb7e5</td>
+<td style="width:76px" class="breakwordnone">SP APP INT</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/67f113b2-6f33-4f79-81b7-c1cd8d0197d3</td>
+<td class="breakwordall">none</td>
+<td>05/16/2025 21:17:01</td>
+<td>ObjectType: User Member, ObjectDisplayName: Arun D, ObjectSignInName: arund@indrasol.com, ObjectId: 037ca6a5-ac26-435b-a4d0-682d586a8d7a</td>
+</tr> <tr>
+<td>thisScope Sub</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/b24988ac-6180-42a0-ab88-20f7382dd24c.html" target="_blank" rel="noopener">Contributor</a></td>
+<td>b24988ac-6180-42a0-ab88-20f7382dd24c</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">az-demo</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">741a81aa-48ed-43d9-b20f-145c6fd43186</td>
+<td style="width:76px" class="breakwordnone">SP APP INT</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/df1f5ac2-e87d-400d-b334-c1ab59c0332b</td>
+<td class="breakwordall">none</td>
+<td>04/01/2025 22:12:21</td>
+<td>ObjectType: User Member, ObjectDisplayName: Arun D, ObjectSignInName: arund@indrasol.com, ObjectId: 037ca6a5-ac26-435b-a4d0-682d586a8d7a</td>
+</tr> <tr>
+<td>thisScope Sub</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/b7e6dc6d-f1e8-4753-8033-0f276bb0955b.html" target="_blank" rel="noopener">Storage Blob Data Owner</a></td>
+<td>b7e6dc6d-f1e8-4753-8033-0f276bb0955b</td>
+<td>Builtin</td>
+<td>true</td>
+<td>False</td>
+<td class="breakwordall">Vasavi Chavala</td>
+<td class="breakwordall">vasavi.chavala@indrasol.com</td>
+<td class="breakwordall">47c1a053-2845-47ae-97ba-1537f5712bf0</td>
+<td style="width:76px" class="breakwordnone">User Member</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/62d1aa72-566d-445a-a940-bc7bfdf4c4c2</td>
+<td class="breakwordall">none</td>
+<td>10/29/2024 07:24:55</td>
+<td>ObjectType: User Member, ObjectDisplayName: Brahma Gupta  Ilindra, ObjectSignInName: bgupta@indrasol.com, ObjectId: 48b87c77-194f-4401-a03c-fcdae0e10125</td>
+</tr> <tr>
+<td>thisScope Sub</td>
+<td>scan_role</td>
+<td>83ed39fd-30c2-46e2-a0c6-67fc2ceb66c0</td>
+<td>Custom</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">SPN-SCAN-POC-01</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">c997838c-d264-4698-abf4-3ef3c02d1a04</td>
+<td style="width:76px" class="breakwordnone">SP APP INT</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/4f439729-9919-4a9e-856e-0ad97459be3b</td>
+<td class="breakwordall">none</td>
+<td>07/17/2025 02:49:15</td>
+<td>ObjectType: User Member, ObjectDisplayName: Arun D, ObjectSignInName: arund@indrasol.com, ObjectId: 037ca6a5-ac26-435b-a4d0-682d586a8d7a</td>
+</tr> <tr>
+<td>thisScope Sub RG</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/18d7d88d-d35e-4fb5-a5c3-7773c20a72d9.html" target="_blank" rel="noopener">User Access Administrator</a></td>
+<td>18d7d88d-d35e-4fb5-a5c3-7773c20a72d9</td>
+<td>Builtin</td>
+<td>false</td>
+<td>True</td>
+<td class="breakwordall">Rithin Gullapalli</td>
+<td class="breakwordall">rithin.gullapalli@indrasol.com</td>
+<td class="breakwordall">0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+<td style="width:76px" class="breakwordnone">User Member</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.authorization/roleassignments/d202422c-fe90-4c7f-9ed3-b927ca21b493</td>
+<td class="breakwordall">none</td>
+<td>06/04/2025 17:03:59</td>
+<td>ObjectType: User Member, ObjectDisplayName: Arun D, ObjectSignInName: arund@indrasol.com, ObjectId: 037ca6a5-ac26-435b-a4d0-682d586a8d7a</td>
+</tr> <tr>
+<td>thisScope Sub RG</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/2cc479cb-7b4d-49a8-b449-8c00fd0f0a4b.html" target="_blank" rel="noopener">Web Plan Contributor</a></td>
+<td>2cc479cb-7b4d-49a8-b449-8c00fd0f0a4b</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">SPN-STB-PRD-03</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">4a9fa455-6ddd-4f3c-a862-fc3e573fb7e5</td>
+<td style="width:76px" class="breakwordnone">SP APP INT</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.authorization/roleassignments/86eadc4e-70f8-4655-ac25-be0e10d510f4</td>
+<td class="breakwordall">none</td>
+<td>05/20/2025 02:31:57</td>
+<td>ObjectType: User Member, ObjectDisplayName: Arun D, ObjectSignInName: arund@indrasol.com, ObjectId: 037ca6a5-ac26-435b-a4d0-682d586a8d7a</td>
+</tr> <tr>
+<td>thisScope Sub RG</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/7f951dda-4ed3-4680-a7ca-43fe172d538d.html" target="_blank" rel="noopener">AcrPull</a></td>
+<td>7f951dda-4ed3-4680-a7ca-43fe172d538d</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">19584011-7db8-484d-b4b0-f8011cb7c55c</td>
+<td style="width:76px" class="breakwordnone">Unknown</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.authorization/roleassignments/a2346e6c-a11e-43f8-9817-838c57e54723</td>
+<td class="breakwordall">none</td>
+<td>06/04/2025 15:12:17</td>
+<td>ObjectType: User Member, ObjectDisplayName: Arun D, ObjectSignInName: arund@indrasol.com, ObjectId: 037ca6a5-ac26-435b-a4d0-682d586a8d7a</td>
+</tr> <tr>
+<td>thisScope Sub RG</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/b24988ac-6180-42a0-ab88-20f7382dd24c.html" target="_blank" rel="noopener">Contributor</a></td>
+<td>b24988ac-6180-42a0-ab88-20f7382dd24c</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">Rithin Gullapalli</td>
+<td class="breakwordall">rithin.gullapalli@indrasol.com</td>
+<td class="breakwordall">0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+<td style="width:76px" class="breakwordnone">User Member</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.authorization/roleassignments/5175c00c-38bc-4650-94e9-2ec5bdb8512c</td>
+<td class="breakwordall">none</td>
+<td>06/02/2025 21:33:28</td>
+<td>ObjectType: User Member, ObjectDisplayName: Arun D, ObjectSignInName: arund@indrasol.com, ObjectId: 037ca6a5-ac26-435b-a4d0-682d586a8d7a</td>
+</tr> <tr>
+<td>thisScope Sub RG</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/b24988ac-6180-42a0-ab88-20f7382dd24c.html" target="_blank" rel="noopener">Contributor</a></td>
+<td>b24988ac-6180-42a0-ab88-20f7382dd24c</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">SPN-STB-PRD-02</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">92021403-d1e0-4569-b9d5-d1ecf536242a</td>
+<td style="width:76px" class="breakwordnone">SP APP INT</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.authorization/roleassignments/356655d7-d897-4160-bc83-fbf57b02168a</td>
+<td class="breakwordall">none</td>
+<td>05/11/2025 18:23:47</td>
+<td>ObjectType: User Member, ObjectDisplayName: Arun D, ObjectSignInName: arund@indrasol.com, ObjectId: 037ca6a5-ac26-435b-a4d0-682d586a8d7a</td>
+</tr> <tr>
+<td>thisScope Sub RG</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/b24988ac-6180-42a0-ab88-20f7382dd24c.html" target="_blank" rel="noopener">Contributor</a></td>
+<td>b24988ac-6180-42a0-ab88-20f7382dd24c</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">SPN-STB-PRD-01</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">cc7abda1-ede1-42f1-95b7-4173f5814ebf</td>
+<td style="width:76px" class="breakwordnone">SP APP INT</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.authorization/roleassignments/3bf11d70-f922-4c8f-acc5-b03ab62deff2</td>
+<td class="breakwordall">none</td>
+<td>05/11/2025 02:07:49</td>
+<td>ObjectType: User Member, ObjectDisplayName: Arun D, ObjectSignInName: arund@indrasol.com, ObjectId: 037ca6a5-ac26-435b-a4d0-682d586a8d7a</td>
+</tr> <tr>
+<td>thisScope Sub RG</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/de139f84-1756-47ae-9be6-808fbbe84772.html" target="_blank" rel="noopener">Website Contributor</a></td>
+<td>de139f84-1756-47ae-9be6-808fbbe84772</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">Rithin Gullapalli</td>
+<td class="breakwordall">rithin.gullapalli@indrasol.com</td>
+<td class="breakwordall">0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+<td style="width:76px" class="breakwordnone">User Member</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.authorization/roleassignments/b8591560-3b4c-492c-a183-e602f4bc5212</td>
+<td class="breakwordall">none</td>
+<td>05/29/2025 02:30:01</td>
+<td>ObjectType: User Member, ObjectDisplayName: Arun D, ObjectSignInName: arund@indrasol.com, ObjectId: 037ca6a5-ac26-435b-a4d0-682d586a8d7a</td>
+</tr> <tr>
+<td>thisScope Sub RG</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/de139f84-1756-47ae-9be6-808fbbe84772.html" target="_blank" rel="noopener">Website Contributor</a></td>
+<td>de139f84-1756-47ae-9be6-808fbbe84772</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">SPN-STB-PRD-03</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">4a9fa455-6ddd-4f3c-a862-fc3e573fb7e5</td>
+<td style="width:76px" class="breakwordnone">SP APP INT</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.authorization/roleassignments/192f5d71-3fd7-4df8-92e4-41d580565d0c</td>
+<td class="breakwordall">none</td>
+<td>05/20/2025 02:31:38</td>
+<td>ObjectType: User Member, ObjectDisplayName: Arun D, ObjectSignInName: arund@indrasol.com, ObjectId: 037ca6a5-ac26-435b-a4d0-682d586a8d7a</td>
+</tr> <tr>
+<td>thisScope Sub RG</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/de139f84-1756-47ae-9be6-808fbbe84772.html" target="_blank" rel="noopener">Website Contributor</a></td>
+<td>de139f84-1756-47ae-9be6-808fbbe84772</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">Indraone</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">d3aefd40-748e-4eb4-b2b2-0dbdd432a7dd</td>
+<td style="width:76px" class="breakwordnone">SP APP INT</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.authorization/roleassignments/ead9454d-f1be-4cf6-863a-e9d5f09713c1</td>
+<td class="breakwordall">none</td>
+<td>11/19/2025 21:30:29</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/de139f84-1756-47ae-9be6-808fbbe84772.html" target="_blank" rel="noopener">Website Contributor</a></td>
+<td>de139f84-1756-47ae-9be6-808fbbe84772</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">INDRA-CMD-SEARCH</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">f44e95d2-49d0-4cc9-bc4b-7a4ddbfca246</td>
+<td style="width:76px" class="breakwordnone">SP APP INT</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.authorization/roleassignments/2f709554-6a94-4f6d-b2e4-23d0d1e374e0</td>
+<td class="breakwordall">none</td>
+<td>11/19/2025 21:25:25</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/4633458b-17de-408a-b874-0445c86b69e6.html" target="_blank" rel="noopener">Key Vault Secrets User</a></td>
+<td>4633458b-17de-408a-b874-0445c86b69e6</td>
+<td>Builtin</td>
+<td>true</td>
+<td>False</td>
+<td class="breakwordall">indrasol-website/slots/dev</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">0e0138ca-e4d3-4675-a59d-92602c5571f7</td>
+<td style="width:76px" class="breakwordnone">SP MI Sys</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/b4c754aa-3836-4649-ad23-c4c446feb7ea</td>
+<td class="breakwordall">none</td>
+<td>11/23/2025 23:53:22</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/4633458b-17de-408a-b874-0445c86b69e6.html" target="_blank" rel="noopener">Key Vault Secrets User</a></td>
+<td>4633458b-17de-408a-b874-0445c86b69e6</td>
+<td>Builtin</td>
+<td>true</td>
+<td>False</td>
+<td class="breakwordall">bizradarv1/slots/dev</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">1d929899-32a1-4398-a06a-20b466456091</td>
+<td style="width:76px" class="breakwordnone">SP MI Sys</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/8dcafe02-57a6-40c3-9757-f97d45f8bffb</td>
+<td class="breakwordall">none</td>
+<td>09/02/2025 02:57:25</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/4633458b-17de-408a-b874-0445c86b69e6.html" target="_blank" rel="noopener">Key Vault Secrets User</a></td>
+<td>4633458b-17de-408a-b874-0445c86b69e6</td>
+<td>Builtin</td>
+<td>true</td>
+<td>False</td>
+<td class="breakwordall">my-ai-receptionist</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">313afd08-9fb7-430f-9a1c-415784da310c</td>
+<td style="width:76px" class="breakwordnone">SP MI Sys</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/60613fa6-3a40-47b3-ac4b-f4a8a963bda9</td>
+<td class="breakwordall">none</td>
+<td>07/17/2025 02:28:29</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/4633458b-17de-408a-b874-0445c86b69e6.html" target="_blank" rel="noopener">Key Vault Secrets User</a></td>
+<td>4633458b-17de-408a-b874-0445c86b69e6</td>
+<td>Builtin</td>
+<td>true</td>
+<td>False</td>
+<td class="breakwordall">csa-sfo</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">31e7e05c-f878-4f3f-b606-0a9484f88c80</td>
+<td style="width:76px" class="breakwordnone">SP MI Sys</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/a882c53d-2f9b-4c4e-b9ba-42193d571aae</td>
+<td class="breakwordall">none</td>
+<td>08/08/2025 16:09:50</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/4633458b-17de-408a-b874-0445c86b69e6.html" target="_blank" rel="noopener">Key Vault Secrets User</a></td>
+<td>4633458b-17de-408a-b874-0445c86b69e6</td>
+<td>Builtin</td>
+<td>true</td>
+<td>False</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">32298279-e7b6-4eb1-ac47-5469f1e61b8e</td>
+<td style="width:76px" class="breakwordnone">Unknown</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/00457c44-a717-4bca-97f9-1908b4681194</td>
+<td class="breakwordall">none</td>
+<td>05/16/2025 21:51:23</td>
+<td>ObjectType: User Member, ObjectDisplayName: Arun D, ObjectSignInName: arund@indrasol.com, ObjectId: 037ca6a5-ac26-435b-a4d0-682d586a8d7a</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/4633458b-17de-408a-b874-0445c86b69e6.html" target="_blank" rel="noopener">Key Vault Secrets User</a></td>
+<td>4633458b-17de-408a-b874-0445c86b69e6</td>
+<td>Builtin</td>
+<td>true</td>
+<td>False</td>
+<td class="breakwordall">indrasearch</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">37305c2c-3286-4d60-b747-8ca71d471c69</td>
+<td style="width:76px" class="breakwordnone">SP MI Sys</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/d77a600d-c9d3-4060-92d1-b3d8a90ae0b6</td>
+<td class="breakwordall">none</td>
+<td>11/18/2025 02:39:18</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/4633458b-17de-408a-b874-0445c86b69e6.html" target="_blank" rel="noopener">Key Vault Secrets User</a></td>
+<td>4633458b-17de-408a-b874-0445c86b69e6</td>
+<td>Builtin</td>
+<td>true</td>
+<td>False</td>
+<td class="breakwordall">rangmantra</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">447c65e5-7744-43d1-9f23-9f2b6f90caa4</td>
+<td style="width:76px" class="breakwordnone">SP MI Sys</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/60990ad4-ea7e-48be-b714-46d66345bab6</td>
+<td class="breakwordall">none</td>
+<td>09/04/2025 01:40:02</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/4633458b-17de-408a-b874-0445c86b69e6.html" target="_blank" rel="noopener">Key Vault Secrets User</a></td>
+<td>4633458b-17de-408a-b874-0445c86b69e6</td>
+<td>Builtin</td>
+<td>true</td>
+<td>False</td>
+<td class="breakwordall">bizradarv1</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">4f30a20f-eb78-46ce-8579-125b79253462</td>
+<td style="width:76px" class="breakwordnone">SP MI Sys</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/8cac6ef9-cff0-46df-8711-bd7d55e62b6c</td>
+<td class="breakwordall">none</td>
+<td>06/08/2025 02:47:21</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/4633458b-17de-408a-b874-0445c86b69e6.html" target="_blank" rel="noopener">Key Vault Secrets User</a></td>
+<td>4633458b-17de-408a-b874-0445c86b69e6</td>
+<td>Builtin</td>
+<td>true</td>
+<td>False</td>
+<td class="breakwordall">my-ai-receptionist/slots/dev</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">4fe44d0b-0a6a-4e49-b2e7-3e5f15a558b5</td>
+<td style="width:76px" class="breakwordnone">SP MI Sys</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/95b16e67-a82c-461e-860a-c5b0ef2a10a2</td>
+<td class="breakwordall">none</td>
+<td>09/03/2025 01:40:42</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/4633458b-17de-408a-b874-0445c86b69e6.html" target="_blank" rel="noopener">Key Vault Secrets User</a></td>
+<td>4633458b-17de-408a-b874-0445c86b69e6</td>
+<td>Builtin</td>
+<td>true</td>
+<td>False</td>
+<td class="breakwordall">indrasol-website</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">5b4eafa9-dbbe-4706-bcb2-4646d48ebde1</td>
+<td style="width:76px" class="breakwordnone">SP MI Sys</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/6a4ad32f-7e72-42c1-986d-51ad7c4a6972</td>
+<td class="breakwordall">none</td>
+<td>06/13/2025 22:30:32</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/4633458b-17de-408a-b874-0445c86b69e6.html" target="_blank" rel="noopener">Key Vault Secrets User</a></td>
+<td>4633458b-17de-408a-b874-0445c86b69e6</td>
+<td>Builtin</td>
+<td>true</td>
+<td>False</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">7232ed95-b560-422a-be5f-a154c44e83c3</td>
+<td style="width:76px" class="breakwordnone">Unknown</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/93f54ae2-9acb-4af0-b931-d80f4e623f02</td>
+<td class="breakwordall">none</td>
+<td>05/16/2025 21:51:23</td>
+<td>ObjectType: User Member, ObjectDisplayName: Arun D, ObjectSignInName: arund@indrasol.com, ObjectId: 037ca6a5-ac26-435b-a4d0-682d586a8d7a</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/4633458b-17de-408a-b874-0445c86b69e6.html" target="_blank" rel="noopener">Key Vault Secrets User</a></td>
+<td>4633458b-17de-408a-b874-0445c86b69e6</td>
+<td>Builtin</td>
+<td>true</td>
+<td>False</td>
+<td class="breakwordall">tasksmate</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">7328b857-5f83-45a3-8346-88c94a291b13</td>
+<td style="width:76px" class="breakwordnone">SP MI Sys</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/f34390eb-7d1c-49d0-846f-32a3b7942e40</td>
+<td class="breakwordall">none</td>
+<td>08/02/2025 03:10:31</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/4633458b-17de-408a-b874-0445c86b69e6.html" target="_blank" rel="noopener">Key Vault Secrets User</a></td>
+<td>4633458b-17de-408a-b874-0445c86b69e6</td>
+<td>Builtin</td>
+<td>true</td>
+<td>False</td>
+<td class="breakwordall">securetrackv1</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">77ca68f1-8b79-446e-8504-1dcf20c27002</td>
+<td style="width:76px" class="breakwordnone">SP MI Sys</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/8ad98534-52fa-41a9-b551-fe4f366acf8d</td>
+<td class="breakwordall">none</td>
+<td>06/08/2025 02:47:21</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/4633458b-17de-408a-b874-0445c86b69e6.html" target="_blank" rel="noopener">Key Vault Secrets User</a></td>
+<td>4633458b-17de-408a-b874-0445c86b69e6</td>
+<td>Builtin</td>
+<td>true</td>
+<td>False</td>
+<td class="breakwordall">tasksmate/slots/dev</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">823c7cf1-b8a2-418a-b65f-bd773f3e0386</td>
+<td style="width:76px" class="breakwordnone">SP MI Sys</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/4d992b22-c1e8-47ed-a762-610abbfb107a</td>
+<td class="breakwordall">none</td>
+<td>08/28/2025 20:45:18</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/4633458b-17de-408a-b874-0445c86b69e6.html" target="_blank" rel="noopener">Key Vault Secrets User</a></td>
+<td>4633458b-17de-408a-b874-0445c86b69e6</td>
+<td>Builtin</td>
+<td>true</td>
+<td>False</td>
+<td class="breakwordall">indraone</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">869c12ab-2663-4296-8e42-93a5f0c4ee59</td>
+<td style="width:76px" class="breakwordnone">SP MI Sys</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/090fc9d6-912e-4467-a8be-3dc4eef1fe5e</td>
+<td class="breakwordall">none</td>
+<td>11/18/2025 21:16:57</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/4d97b98b-1d4f-4787-a291-c67834d212e7.html" target="_blank" rel="noopener">Network Contributor</a></td>
+<td>4d97b98b-1d4f-4787-a291-c67834d212e7</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">3072ea51-8558-4ca0-bbc5-5e81695ca0b0</td>
+<td style="width:76px" class="breakwordnone">Unknown</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-dev-prd-01/providers/microsoft.network/virtualnetworks/rg-eu-dev-prd-01-vnet/subnets/default/providers/microsoft.authorization/roleassignments/4a2cabb4-e429-889e-20e2-3537e77ee0f4</td>
+<td class="breakwordall">none</td>
+<td>07/29/2025 03:57:05</td>
+<td>ObjectType: User Member, ObjectDisplayName: Arun D, ObjectSignInName: arund@indrasol.com, ObjectId: 037ca6a5-ac26-435b-a4d0-682d586a8d7a</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/4d97b98b-1d4f-4787-a291-c67834d212e7.html" target="_blank" rel="noopener">Network Contributor</a></td>
+<td>4d97b98b-1d4f-4787-a291-c67834d212e7</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">3f33a80c-e4d4-4af0-99a7-8db5d87c8102</td>
+<td style="width:76px" class="breakwordnone">Unknown</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-dev-prd-01/providers/microsoft.network/virtualnetworks/rg-eu-dev-prd-01-vnet/subnets/virtual-node-aci/providers/microsoft.authorization/roleassignments/f3d66160-dd90-581a-f8e8-bcdd45596adc</td>
+<td class="breakwordall">none</td>
+<td>07/29/2025 03:57:04</td>
+<td>ObjectType: User Member, ObjectDisplayName: Arun D, ObjectSignInName: arund@indrasol.com, ObjectId: 037ca6a5-ac26-435b-a4d0-682d586a8d7a</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/7f951dda-4ed3-4680-a7ca-43fe172d538d.html" target="_blank" rel="noopener">AcrPull</a></td>
+<td>7f951dda-4ed3-4680-a7ca-43fe172d538d</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">indrasol-website/slots/dev</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">0e0138ca-e4d3-4675-a59d-92602c5571f7</td>
+<td style="width:76px" class="breakwordnone">SP MI Sys</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/72ff91ac-185f-462b-93b6-8a1b5695e544</td>
+<td class="breakwordall">none</td>
+<td>11/23/2025 23:52:15</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/7f951dda-4ed3-4680-a7ca-43fe172d538d.html" target="_blank" rel="noopener">AcrPull</a></td>
+<td>7f951dda-4ed3-4680-a7ca-43fe172d538d</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">bizradarv1/slots/dev</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">1d929899-32a1-4398-a06a-20b466456091</td>
+<td style="width:76px" class="breakwordnone">SP MI Sys</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/e07f7212-d9f4-4f00-aee7-c358fc1f1199</td>
+<td class="breakwordall">none</td>
+<td>09/02/2025 02:56:47</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/7f951dda-4ed3-4680-a7ca-43fe172d538d.html" target="_blank" rel="noopener">AcrPull</a></td>
+<td>7f951dda-4ed3-4680-a7ca-43fe172d538d</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">my-ai-receptionist</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">313afd08-9fb7-430f-9a1c-415784da310c</td>
+<td style="width:76px" class="breakwordnone">SP MI Sys</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/aada2d9d-b3f0-4ae0-a2a8-103bfba2adcb</td>
+<td class="breakwordall">none</td>
+<td>07/15/2025 03:46:09</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/7f951dda-4ed3-4680-a7ca-43fe172d538d.html" target="_blank" rel="noopener">AcrPull</a></td>
+<td>7f951dda-4ed3-4680-a7ca-43fe172d538d</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">csa-sfo</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">31e7e05c-f878-4f3f-b606-0a9484f88c80</td>
+<td style="width:76px" class="breakwordnone">SP MI Sys</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/4fdd2622-ee11-448b-81ae-7b1484856339</td>
+<td class="breakwordall">none</td>
+<td>08/08/2025 16:05:28</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/7f951dda-4ed3-4680-a7ca-43fe172d538d.html" target="_blank" rel="noopener">AcrPull</a></td>
+<td>7f951dda-4ed3-4680-a7ca-43fe172d538d</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">indrasearch</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">37305c2c-3286-4d60-b747-8ca71d471c69</td>
+<td style="width:76px" class="breakwordnone">SP MI Sys</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/b35415a9-e62e-4182-afe8-092e6cab1ff2</td>
+<td class="breakwordall">none</td>
+<td>11/15/2025 00:04:29</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/7f951dda-4ed3-4680-a7ca-43fe172d538d.html" target="_blank" rel="noopener">AcrPull</a></td>
+<td>7f951dda-4ed3-4680-a7ca-43fe172d538d</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">rangmantra</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">447c65e5-7744-43d1-9f23-9f2b6f90caa4</td>
+<td style="width:76px" class="breakwordnone">SP MI Sys</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/d325dbc9-8e60-41fe-a78b-5a14052c9f76</td>
+<td class="breakwordall">none</td>
+<td>09/04/2025 01:37:21</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/7f951dda-4ed3-4680-a7ca-43fe172d538d.html" target="_blank" rel="noopener">AcrPull</a></td>
+<td>7f951dda-4ed3-4680-a7ca-43fe172d538d</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">bizradarv1</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">4f30a20f-eb78-46ce-8579-125b79253462</td>
+<td style="width:76px" class="breakwordnone">SP MI Sys</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/49bf341b-9f3b-4c24-932d-abdca5f7775e</td>
+<td class="breakwordall">none</td>
+<td>06/08/2025 01:28:43</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/7f951dda-4ed3-4680-a7ca-43fe172d538d.html" target="_blank" rel="noopener">AcrPull</a></td>
+<td>7f951dda-4ed3-4680-a7ca-43fe172d538d</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">my-ai-receptionist/slots/dev</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">4fe44d0b-0a6a-4e49-b2e7-3e5f15a558b5</td>
+<td style="width:76px" class="breakwordnone">SP MI Sys</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/1eaa82e1-2add-4992-8109-f7ed59c0b241</td>
+<td class="breakwordall">none</td>
+<td>09/03/2025 01:41:15</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/7f951dda-4ed3-4680-a7ca-43fe172d538d.html" target="_blank" rel="noopener">AcrPull</a></td>
+<td>7f951dda-4ed3-4680-a7ca-43fe172d538d</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">indrasol-website</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">5b4eafa9-dbbe-4706-bcb2-4646d48ebde1</td>
+<td style="width:76px" class="breakwordnone">SP MI Sys</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/b008b977-b8e0-42a4-941f-1751aef6cebd</td>
+<td class="breakwordall">none</td>
+<td>06/13/2025 21:50:08</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/7f951dda-4ed3-4680-a7ca-43fe172d538d.html" target="_blank" rel="noopener">AcrPull</a></td>
+<td>7f951dda-4ed3-4680-a7ca-43fe172d538d</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">69997413-f888-439b-b0b2-1f0dae3b7000</td>
+<td style="width:76px" class="breakwordnone">Unknown</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/7df2dd58-c48b-4575-bc40-dbfe6735c5af</td>
+<td class="breakwordall">none</td>
+<td>07/29/2025 03:57:04</td>
+<td>ObjectType: User Member, ObjectDisplayName: Arun D, ObjectSignInName: arund@indrasol.com, ObjectId: 037ca6a5-ac26-435b-a4d0-682d586a8d7a</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/7f951dda-4ed3-4680-a7ca-43fe172d538d.html" target="_blank" rel="noopener">AcrPull</a></td>
+<td>7f951dda-4ed3-4680-a7ca-43fe172d538d</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">tasksmate</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">7328b857-5f83-45a3-8346-88c94a291b13</td>
+<td style="width:76px" class="breakwordnone">SP MI Sys</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/a929cb20-4b57-4127-a1ab-5b7c45ac5858</td>
+<td class="breakwordall">none</td>
+<td>08/02/2025 02:57:01</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/7f951dda-4ed3-4680-a7ca-43fe172d538d.html" target="_blank" rel="noopener">AcrPull</a></td>
+<td>7f951dda-4ed3-4680-a7ca-43fe172d538d</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">securetrackv1</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">77ca68f1-8b79-446e-8504-1dcf20c27002</td>
+<td style="width:76px" class="breakwordnone">SP MI Sys</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/a1866ac2-d5a8-4622-81a9-922a9445c111</td>
+<td class="breakwordall">none</td>
+<td>06/05/2025 04:54:48</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/7f951dda-4ed3-4680-a7ca-43fe172d538d.html" target="_blank" rel="noopener">AcrPull</a></td>
+<td>7f951dda-4ed3-4680-a7ca-43fe172d538d</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">tasksmate/slots/dev</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">823c7cf1-b8a2-418a-b65f-bd773f3e0386</td>
+<td style="width:76px" class="breakwordnone">SP MI Sys</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/8ff99037-8287-4add-a2a4-9002fae689f0</td>
+<td class="breakwordall">none</td>
+<td>08/28/2025 21:11:21</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/7f951dda-4ed3-4680-a7ca-43fe172d538d.html" target="_blank" rel="noopener">AcrPull</a></td>
+<td>7f951dda-4ed3-4680-a7ca-43fe172d538d</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">indraone</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">869c12ab-2663-4296-8e42-93a5f0c4ee59</td>
+<td style="width:76px" class="breakwordnone">SP MI Sys</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/3fc0c231-13cd-4d93-ac1f-c85542faf5dc</td>
+<td class="breakwordall">none</td>
+<td>11/18/2025 21:14:33</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/8311e382-0749-4cb8-b61a-304f252e45ec.html" target="_blank" rel="noopener">AcrPush</a></td>
+<td>8311e382-0749-4cb8-b61a-304f252e45ec</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">indrasearch</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">37305c2c-3286-4d60-b747-8ca71d471c69</td>
+<td style="width:76px" class="breakwordnone">SP MI Sys</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/46874562-401e-4712-8389-72fffe365abe</td>
+<td class="breakwordall">none</td>
+<td>11/19/2025 20:01:18</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/8311e382-0749-4cb8-b61a-304f252e45ec.html" target="_blank" rel="noopener">AcrPush</a></td>
+<td>8311e382-0749-4cb8-b61a-304f252e45ec</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">indraone</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">869c12ab-2663-4296-8e42-93a5f0c4ee59</td>
+<td style="width:76px" class="breakwordnone">SP MI Sys</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/f16824f9-cfbe-4574-a4f4-050ff48be9f5</td>
+<td class="breakwordall">none</td>
+<td>11/19/2025 20:02:42</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/8311e382-0749-4cb8-b61a-304f252e45ec.html" target="_blank" rel="noopener">AcrPush</a></td>
+<td>8311e382-0749-4cb8-b61a-304f252e45ec</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">Indraone</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">d3aefd40-748e-4eb4-b2b2-0dbdd432a7dd</td>
+<td style="width:76px" class="breakwordnone">SP APP INT</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/be42f268-93bb-4013-bcaa-e4bfff5c24f1</td>
+<td class="breakwordall">none</td>
+<td>11/19/2025 22:33:18</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/8311e382-0749-4cb8-b61a-304f252e45ec.html" target="_blank" rel="noopener">AcrPush</a></td>
+<td>8311e382-0749-4cb8-b61a-304f252e45ec</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">INDRA-CMD-SEARCH</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">f44e95d2-49d0-4cc9-bc4b-7a4ddbfca246</td>
+<td style="width:76px" class="breakwordnone">SP APP INT</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/b6ff1ced-9be7-4bf2-bba5-e6226343cbe4</td>
+<td class="breakwordall">none</td>
+<td>11/19/2025 20:07:05</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/acdd72a7-3385-48ef-bd42-f606fba81ae7.html" target="_blank" rel="noopener">Reader</a></td>
+<td>acdd72a7-3385-48ef-bd42-f606fba81ae7</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">Raghavendra Dinesh</td>
+<td class="breakwordall">Raghavendra.Dinesh@indrasol.com</td>
+<td class="breakwordall">585b7c31-eff9-4edd-92db-d7941b041eac</td>
+<td style="width:76px" class="breakwordnone">User Member</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/38d2cd6b-93ad-42ee-86d7-882fa9660683</td>
+<td class="breakwordall">none</td>
+<td>10/15/2025 01:33:07</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/acdd72a7-3385-48ef-bd42-f606fba81ae7.html" target="_blank" rel="noopener">Reader</a></td>
+<td>acdd72a7-3385-48ef-bd42-f606fba81ae7</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">Kanoj Gollamudi</td>
+<td class="breakwordall">kanoj.gollamudi@indrasol.com</td>
+<td class="breakwordall">83b7709d-cbc9-4d8b-9933-9b8e351dd025</td>
+<td style="width:76px" class="breakwordnone">User Member</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/my-ai-receptionist/providers/microsoft.authorization/roleassignments/79425cc1-d449-4c77-980b-e0e0007ab07d</td>
+<td class="breakwordall">none</td>
+<td>08/22/2025 23:17:57</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/b86a8fe4-44ce-4948-aee5-eccb2c155cd7.html" target="_blank" rel="noopener">Key Vault Secrets Officer</a></td>
+<td>b86a8fe4-44ce-4948-aee5-eccb2c155cd7</td>
+<td>Builtin</td>
+<td>true</td>
+<td>False</td>
+<td class="breakwordall">Rithin Gullapalli</td>
+<td class="breakwordall">rithin.gullapalli@indrasol.com</td>
+<td class="breakwordall">0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+<td style="width:76px" class="breakwordnone">User Member</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/4111b1b1-1be8-41e9-a6c1-63dfce6c2962</td>
+<td class="breakwordall">none</td>
+<td>05/16/2025 21:48:45</td>
+<td>ObjectType: User Member, ObjectDisplayName: Arun D, ObjectSignInName: arund@indrasol.com, ObjectId: 037ca6a5-ac26-435b-a4d0-682d586a8d7a</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/b86a8fe4-44ce-4948-aee5-eccb2c155cd7.html" target="_blank" rel="noopener">Key Vault Secrets Officer</a></td>
+<td>b86a8fe4-44ce-4948-aee5-eccb2c155cd7</td>
+<td>Builtin</td>
+<td>true</td>
+<td>False</td>
+<td class="breakwordall">SPN-STB-PRD-03</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">4a9fa455-6ddd-4f3c-a862-fc3e573fb7e5</td>
+<td style="width:76px" class="breakwordnone">SP APP INT</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/114fbdf9-e438-4865-b9fe-755e91d60fd3</td>
+<td class="breakwordall">none</td>
+<td>05/20/2025 22:54:39</td>
+<td>ObjectType: User Member, ObjectDisplayName: Arun D, ObjectSignInName: arund@indrasol.com, ObjectId: 037ca6a5-ac26-435b-a4d0-682d586a8d7a</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/b86a8fe4-44ce-4948-aee5-eccb2c155cd7.html" target="_blank" rel="noopener">Key Vault Secrets Officer</a></td>
+<td>b86a8fe4-44ce-4948-aee5-eccb2c155cd7</td>
+<td>Builtin</td>
+<td>true</td>
+<td>False</td>
+<td class="breakwordall">Raghavendra Dinesh</td>
+<td class="breakwordall">Raghavendra.Dinesh@indrasol.com</td>
+<td class="breakwordall">585b7c31-eff9-4edd-92db-d7941b041eac</td>
+<td style="width:76px" class="breakwordnone">User Member</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/559df040-b270-48c8-a1c0-60d0e3e8adaa</td>
+<td class="breakwordall">none</td>
+<td>09/17/2025 23:34:48</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/b86a8fe4-44ce-4948-aee5-eccb2c155cd7.html" target="_blank" rel="noopener">Key Vault Secrets Officer</a></td>
+<td>b86a8fe4-44ce-4948-aee5-eccb2c155cd7</td>
+<td>Builtin</td>
+<td>true</td>
+<td>False</td>
+<td class="breakwordall">Kanoj Gollamudi</td>
+<td class="breakwordall">kanoj.gollamudi@indrasol.com</td>
+<td class="breakwordall">83b7709d-cbc9-4d8b-9933-9b8e351dd025</td>
+<td style="width:76px" class="breakwordnone">User Member</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/5aa08dde-dd2e-4fdb-a52f-7b1841e7e89c</td>
+<td class="breakwordall">none</td>
+<td>08/28/2025 23:14:34</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/b86a8fe4-44ce-4948-aee5-eccb2c155cd7.html" target="_blank" rel="noopener">Key Vault Secrets Officer</a></td>
+<td>b86a8fe4-44ce-4948-aee5-eccb2c155cd7</td>
+<td>Builtin</td>
+<td>true</td>
+<td>False</td>
+<td class="breakwordall">Dharmatej Nandikanti</td>
+<td class="breakwordall">dharmatej.nandikanti@indrasol.com</td>
+<td class="breakwordall">d7cdc6c8-14da-4cc1-a7a7-f9e6b58bef7d</td>
+<td style="width:76px" class="breakwordnone">User Member</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/723229a4-7e12-4a2d-9f4a-b75c12277dde</td>
+<td class="breakwordall">none</td>
+<td>09/11/2025 04:03:56</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/ba92f5b4-2d11-453d-a403-e96b0029c9fe.html" target="_blank" rel="noopener">Storage Blob Data Contributor</a></td>
+<td>ba92f5b4-2d11-453d-a403-e96b0029c9fe</td>
+<td>Builtin</td>
+<td>true</td>
+<td>False</td>
+<td class="breakwordall">Arun D</td>
+<td class="breakwordall">arund@indrasol.com</td>
+<td class="breakwordall">037ca6a5-ac26-435b-a4d0-682d586a8d7a</td>
+<td style="width:76px" class="breakwordnone">User Member</td>
+<td>indirect</td>
+<td>ADB-METASTORE-ADMIN (fc0a8ef6-0fa4-42eb-9d94-1e4d92044b40)</td>
+<td>2 (Usr: 2, Grp: 0, SP: 0)</td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-adb-dev-01/providers/microsoft.storage/storageaccounts/saadbuc02/providers/microsoft.authorization/roleassignments/8825cd1f-d76a-4be5-9f19-436af57c4b82</td>
+<td class="breakwordall">none</td>
+<td>09/29/2025 21:23:51</td>
+<td>ObjectType: User Member, ObjectDisplayName: Arun D, ObjectSignInName: arund@indrasol.com, ObjectId: 037ca6a5-ac26-435b-a4d0-682d586a8d7a</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/ba92f5b4-2d11-453d-a403-e96b0029c9fe.html" target="_blank" rel="noopener">Storage Blob Data Contributor</a></td>
+<td>ba92f5b4-2d11-453d-a403-e96b0029c9fe</td>
+<td>Builtin</td>
+<td>true</td>
+<td>False</td>
+<td class="breakwordall">Rithin Gullapalli</td>
+<td class="breakwordall">rithin.gullapalli@indrasol.com</td>
+<td class="breakwordall">0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+<td style="width:76px" class="breakwordnone">User Member</td>
+<td>indirect</td>
+<td>ADB-METASTORE-ADMIN (fc0a8ef6-0fa4-42eb-9d94-1e4d92044b40)</td>
+<td>2 (Usr: 2, Grp: 0, SP: 0)</td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-adb-dev-01/providers/microsoft.storage/storageaccounts/saadbuc02/providers/microsoft.authorization/roleassignments/8825cd1f-d76a-4be5-9f19-436af57c4b82</td>
+<td class="breakwordall">none</td>
+<td>09/29/2025 21:23:51</td>
+<td>ObjectType: User Member, ObjectDisplayName: Arun D, ObjectSignInName: arund@indrasol.com, ObjectId: 037ca6a5-ac26-435b-a4d0-682d586a8d7a</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/ba92f5b4-2d11-453d-a403-e96b0029c9fe.html" target="_blank" rel="noopener">Storage Blob Data Contributor</a></td>
+<td>ba92f5b4-2d11-453d-a403-e96b0029c9fe</td>
+<td>Builtin</td>
+<td>true</td>
+<td>False</td>
+<td class="breakwordall">unity-catalog-access-connector</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">e0b0f96c-ec15-4f23-bdf3-e196748ebd09</td>
+<td style="width:76px" class="breakwordnone">SP MI Sys</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/databricks-rg-adb-eu-dev-01-bfrp67nvsvbew/providers/microsoft.storage/storageaccounts/dbstoragefkw3d2oqgajf4/providers/microsoft.authorization/roleassignments/2a144663-9e43-43d8-8f8a-8720cf937e16</td>
+<td class="breakwordall">none</td>
+<td>09/25/2025 19:43:50</td>
+<td>ObjectType: SP App EXT, ObjectDisplayName: Databricks Resource Provider, ObjectSignInName: n/a, ObjectId: adc6d09e-be78-4557-ae9d-4896062d3123 (r)</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/ba92f5b4-2d11-453d-a403-e96b0029c9fe.html" target="_blank" rel="noopener">Storage Blob Data Contributor</a></td>
+<td>ba92f5b4-2d11-453d-a403-e96b0029c9fe</td>
+<td>Builtin</td>
+<td>true</td>
+<td>False</td>
+<td class="breakwordall">unity-catalog-access-connector</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">e0b0f96c-ec15-4f23-bdf3-e196748ebd09</td>
+<td style="width:76px" class="breakwordnone">SP MI Sys</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-adb-dev-01/providers/microsoft.storage/storageaccounts/saadbuc02/providers/microsoft.authorization/roleassignments/205b78a0-261f-4cf6-8d62-0f89a1845d7a</td>
+<td class="breakwordall">none</td>
+<td>09/25/2025 20:09:30</td>
+<td>ObjectType: User Member, ObjectDisplayName: Arun D, ObjectSignInName: arund@indrasol.com, ObjectId: 037ca6a5-ac26-435b-a4d0-682d586a8d7a</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/ba92f5b4-2d11-453d-a403-e96b0029c9fe.html" target="_blank" rel="noopener">Storage Blob Data Contributor</a></td>
+<td>ba92f5b4-2d11-453d-a403-e96b0029c9fe</td>
+<td>Builtin</td>
+<td>true</td>
+<td>False</td>
+<td class="breakwordall">ADB-METASTORE-ADMIN</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">fc0a8ef6-0fa4-42eb-9d94-1e4d92044b40</td>
+<td style="width:76px" class="breakwordnone">Group</td>
+<td>direct</td>
+<td></td>
+<td>2 (Usr: 2, Grp: 0, SP: 0)</td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-adb-dev-01/providers/microsoft.storage/storageaccounts/saadbuc02/providers/microsoft.authorization/roleassignments/8825cd1f-d76a-4be5-9f19-436af57c4b82</td>
+<td class="breakwordall">none</td>
+<td>09/29/2025 21:23:51</td>
+<td>ObjectType: User Member, ObjectDisplayName: Arun D, ObjectSignInName: arund@indrasol.com, ObjectId: 037ca6a5-ac26-435b-a4d0-682d586a8d7a</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/c2f4ef07-c644-48eb-af81-4b1b4947fb11.html" target="_blank" rel="noopener">AcrDelete</a></td>
+<td>c2f4ef07-c644-48eb-af81-4b1b4947fb11</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">indrasearch</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">37305c2c-3286-4d60-b747-8ca71d471c69</td>
+<td style="width:76px" class="breakwordnone">SP MI Sys</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/3fdca90d-ec11-4bcb-a8ee-4c93ab62b1f4</td>
+<td class="breakwordall">none</td>
+<td>11/19/2025 20:02:10</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/c2f4ef07-c644-48eb-af81-4b1b4947fb11.html" target="_blank" rel="noopener">AcrDelete</a></td>
+<td>c2f4ef07-c644-48eb-af81-4b1b4947fb11</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">Raghavendra Dinesh</td>
+<td class="breakwordall">Raghavendra.Dinesh@indrasol.com</td>
+<td class="breakwordall">585b7c31-eff9-4edd-92db-d7941b041eac</td>
+<td style="width:76px" class="breakwordnone">User Member</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/23e2c31f-581d-4a6e-b251-9c5f0a6822a9</td>
+<td class="breakwordall">none</td>
+<td>10/15/2025 01:31:51</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/c2f4ef07-c644-48eb-af81-4b1b4947fb11.html" target="_blank" rel="noopener">AcrDelete</a></td>
+<td>c2f4ef07-c644-48eb-af81-4b1b4947fb11</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">indraone</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">869c12ab-2663-4296-8e42-93a5f0c4ee59</td>
+<td style="width:76px" class="breakwordnone">SP MI Sys</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/5800a8c1-994a-45c1-b671-12c26c913b28</td>
+<td class="breakwordall">none</td>
+<td>11/19/2025 20:02:10</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/c2f4ef07-c644-48eb-af81-4b1b4947fb11.html" target="_blank" rel="noopener">AcrDelete</a></td>
+<td>c2f4ef07-c644-48eb-af81-4b1b4947fb11</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">Indraone</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">d3aefd40-748e-4eb4-b2b2-0dbdd432a7dd</td>
+<td style="width:76px" class="breakwordnone">SP APP INT</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/7ab80c18-71b9-40a9-81ca-8be81e96bb55</td>
+<td class="breakwordall">none</td>
+<td>11/19/2025 22:33:53</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/c2f4ef07-c644-48eb-af81-4b1b4947fb11.html" target="_blank" rel="noopener">AcrDelete</a></td>
+<td>c2f4ef07-c644-48eb-af81-4b1b4947fb11</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">INDRA-CMD-SEARCH</td>
+<td class="breakwordall">n/a</td>
+<td class="breakwordall">f44e95d2-49d0-4cc9-bc4b-7a4ddbfca246</td>
+<td style="width:76px" class="breakwordnone">SP APP INT</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/48906103-1cac-4cb2-aca1-79d9af67f8cf</td>
+<td class="breakwordall">none</td>
+<td>11/19/2025 20:07:32</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/de139f84-1756-47ae-9be6-808fbbe84772.html" target="_blank" rel="noopener">Website Contributor</a></td>
+<td>de139f84-1756-47ae-9be6-808fbbe84772</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">Keerthi Yerabolu</td>
+<td class="breakwordall">keerthi.yerabolu@indrasol.com</td>
+<td class="breakwordall">3c9039c5-8c67-42e1-9b86-2b1869ce2a75</td>
+<td style="width:76px" class="breakwordnone">User Member</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/csa-sfo/providers/microsoft.authorization/roleassignments/ee8ea74b-0278-4a29-b397-7eda4ae5aff8</td>
+<td class="breakwordall">none</td>
+<td>08/22/2025 23:49:37</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/de139f84-1756-47ae-9be6-808fbbe84772.html" target="_blank" rel="noopener">Website Contributor</a></td>
+<td>de139f84-1756-47ae-9be6-808fbbe84772</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">Vasavi Chavala</td>
+<td class="breakwordall">vasavi.chavala@indrasol.com</td>
+<td class="breakwordall">47c1a053-2845-47ae-97ba-1537f5712bf0</td>
+<td style="width:76px" class="breakwordnone">User Member</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/securetrackv1/providers/microsoft.authorization/roleassignments/e60e66c3-61b8-41dc-bba3-25ef006e44d1</td>
+<td class="breakwordall">none</td>
+<td>08/22/2025 23:53:45</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/de139f84-1756-47ae-9be6-808fbbe84772.html" target="_blank" rel="noopener">Website Contributor</a></td>
+<td>de139f84-1756-47ae-9be6-808fbbe84772</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">Raghavendra Dinesh</td>
+<td class="breakwordall">Raghavendra.Dinesh@indrasol.com</td>
+<td class="breakwordall">585b7c31-eff9-4edd-92db-d7941b041eac</td>
+<td style="width:76px" class="breakwordnone">User Member</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/bizradarv1/providers/microsoft.authorization/roleassignments/2b8381a1-190d-4f65-87cb-003de34e06b4</td>
+<td class="breakwordall">none</td>
+<td>08/22/2025 23:52:43</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/de139f84-1756-47ae-9be6-808fbbe84772.html" target="_blank" rel="noopener">Website Contributor</a></td>
+<td>de139f84-1756-47ae-9be6-808fbbe84772</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">Raghavendra Dinesh</td>
+<td class="breakwordall">Raghavendra.Dinesh@indrasol.com</td>
+<td class="breakwordall">585b7c31-eff9-4edd-92db-d7941b041eac</td>
+<td style="width:76px" class="breakwordnone">User Member</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/csa-sfo/providers/microsoft.authorization/roleassignments/3f0fde49-da72-4577-a496-fd2927f7ffc2</td>
+<td class="breakwordall">none</td>
+<td>08/22/2025 23:49:37</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/de139f84-1756-47ae-9be6-808fbbe84772.html" target="_blank" rel="noopener">Website Contributor</a></td>
+<td>de139f84-1756-47ae-9be6-808fbbe84772</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">Raghavendra Dinesh</td>
+<td class="breakwordall">Raghavendra.Dinesh@indrasol.com</td>
+<td class="breakwordall">585b7c31-eff9-4edd-92db-d7941b041eac</td>
+<td style="width:76px" class="breakwordnone">User Member</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/indraone/providers/microsoft.authorization/roleassignments/f31718da-ef07-4a88-bd85-981621c130d1</td>
+<td class="breakwordall">none</td>
+<td>11/18/2025 21:19:01</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/de139f84-1756-47ae-9be6-808fbbe84772.html" target="_blank" rel="noopener">Website Contributor</a></td>
+<td>de139f84-1756-47ae-9be6-808fbbe84772</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">Raghavendra Dinesh</td>
+<td class="breakwordall">Raghavendra.Dinesh@indrasol.com</td>
+<td class="breakwordall">585b7c31-eff9-4edd-92db-d7941b041eac</td>
+<td style="width:76px" class="breakwordnone">User Member</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/indrasearch/providers/microsoft.authorization/roleassignments/82d5594a-17d4-4b4f-8144-fea0e7f17eb7</td>
+<td class="breakwordall">none</td>
+<td>11/17/2025 16:13:17</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/de139f84-1756-47ae-9be6-808fbbe84772.html" target="_blank" rel="noopener">Website Contributor</a></td>
+<td>de139f84-1756-47ae-9be6-808fbbe84772</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">Raghavendra Dinesh</td>
+<td class="breakwordall">Raghavendra.Dinesh@indrasol.com</td>
+<td class="breakwordall">585b7c31-eff9-4edd-92db-d7941b041eac</td>
+<td style="width:76px" class="breakwordnone">User Member</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/indrasol-website/providers/microsoft.authorization/roleassignments/72c12391-afe1-4e01-b55f-f8ba570ee5ce</td>
+<td class="breakwordall">none</td>
+<td>10/06/2025 21:59:04</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/de139f84-1756-47ae-9be6-808fbbe84772.html" target="_blank" rel="noopener">Website Contributor</a></td>
+<td>de139f84-1756-47ae-9be6-808fbbe84772</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">Raghavendra Dinesh</td>
+<td class="breakwordall">Raghavendra.Dinesh@indrasol.com</td>
+<td class="breakwordall">585b7c31-eff9-4edd-92db-d7941b041eac</td>
+<td style="width:76px" class="breakwordnone">User Member</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/securetrackv1/providers/microsoft.authorization/roleassignments/175be867-107c-4a2f-894e-4dca66185281</td>
+<td class="breakwordall">none</td>
+<td>10/15/2025 01:07:55</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/de139f84-1756-47ae-9be6-808fbbe84772.html" target="_blank" rel="noopener">Website Contributor</a></td>
+<td>de139f84-1756-47ae-9be6-808fbbe84772</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">Kanoj Gollamudi</td>
+<td class="breakwordall">kanoj.gollamudi@indrasol.com</td>
+<td class="breakwordall">83b7709d-cbc9-4d8b-9933-9b8e351dd025</td>
+<td style="width:76px" class="breakwordnone">User Member</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/csa-sfo/providers/microsoft.authorization/roleassignments/eb507531-b2bd-4fd4-b7e0-16b2653d040e</td>
+<td class="breakwordall">none</td>
+<td>08/22/2025 23:49:37</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/de139f84-1756-47ae-9be6-808fbbe84772.html" target="_blank" rel="noopener">Website Contributor</a></td>
+<td>de139f84-1756-47ae-9be6-808fbbe84772</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">Kanoj Gollamudi</td>
+<td class="breakwordall">kanoj.gollamudi@indrasol.com</td>
+<td class="breakwordall">83b7709d-cbc9-4d8b-9933-9b8e351dd025</td>
+<td style="width:76px" class="breakwordnone">User Member</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/my-ai-receptionist/providers/microsoft.authorization/roleassignments/aaf6f2b2-c108-4137-9226-a1677fe8ea59</td>
+<td class="breakwordall">none</td>
+<td>08/22/2025 23:47:15</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/de139f84-1756-47ae-9be6-808fbbe84772.html" target="_blank" rel="noopener">Website Contributor</a></td>
+<td>de139f84-1756-47ae-9be6-808fbbe84772</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">Kanoj Gollamudi</td>
+<td class="breakwordall">kanoj.gollamudi@indrasol.com</td>
+<td class="breakwordall">83b7709d-cbc9-4d8b-9933-9b8e351dd025</td>
+<td style="width:76px" class="breakwordnone">User Member</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/tasksmate/providers/microsoft.authorization/roleassignments/db9b6889-9cb7-4fd1-96fb-784e50b17f80</td>
+<td class="breakwordall">none</td>
+<td>10/23/2025 23:37:03</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/de139f84-1756-47ae-9be6-808fbbe84772.html" target="_blank" rel="noopener">Website Contributor</a></td>
+<td>de139f84-1756-47ae-9be6-808fbbe84772</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">Kanoj Gollamudi</td>
+<td class="breakwordall">kanoj.gollamudi@indrasol.com</td>
+<td class="breakwordall">83b7709d-cbc9-4d8b-9933-9b8e351dd025</td>
+<td style="width:76px" class="breakwordnone">User Member</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/tasksmate/slots/dev/providers/microsoft.authorization/roleassignments/f512e29a-43af-418c-bf5a-5a92f903f457</td>
+<td class="breakwordall">none</td>
+<td>10/23/2025 23:38:41</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr> <tr>
+<td>thisScope Sub RG Res</td>
+<td><a class="externallink" href="https://www.azadvertizer.net/azrolesadvertizer/de139f84-1756-47ae-9be6-808fbbe84772.html" target="_blank" rel="noopener">Website Contributor</a></td>
+<td>de139f84-1756-47ae-9be6-808fbbe84772</td>
+<td>Builtin</td>
+<td>false</td>
+<td>False</td>
+<td class="breakwordall">Dharmatej Nandikanti</td>
+<td class="breakwordall">dharmatej.nandikanti@indrasol.com</td>
+<td class="breakwordall">d7cdc6c8-14da-4cc1-a7a7-f9e6b58bef7d</td>
+<td style="width:76px" class="breakwordnone">User Member</td>
+<td>direct</td>
+<td></td>
+<td></td>
+<td class="breakwordall">/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/tasksmate/providers/microsoft.authorization/roleassignments/32562377-eec3-4764-bc99-5136367e9b1a</td>
+<td class="breakwordall">none</td>
+<td>08/22/2025 23:51:08</td>
+<td>ObjectType: User Member, ObjectDisplayName: Rithin Gullapalli, ObjectSignInName: rithin.gullapalli@indrasol.com, ObjectId: 0615080f-1c3f-4f04-9714-e2e05d31a97f</td>
+</tr>
+            </tbody>
+        </table>
+    </div>
+    <script>
+        function loadtffunc_ScopeInsights_RoleAssignments_9e23ff7c_2eb1_4521_9d68_b76331cb4d92() { if (window.helpertfConfig4ScopeInsights_RoleAssignments_9e23ff7c_2eb1_4521_9d68_b76331cb4d92 !== 1) {
+            window.helpertfConfig4ScopeInsights_RoleAssignments_9e23ff7c_2eb1_4521_9d68_b76331cb4d92 =1;
+            var tfConfig4ScopeInsights_RoleAssignments_9e23ff7c_2eb1_4521_9d68_b76331cb4d92 = {
+            base_path: 'https://www.azadvertizer.net/azgovvizv4/tablefilter/', rows_counter: true,
+paging: {results_per_page: ['Records: ', [10, 25, 50, 92]]},/*state: {types: ['local_storage'], filters: true, page_number: true, page_length: true, sort: true},*/
+btn_reset: true, highlight_keywords: true, alternate_rows: true, auto_filter: { delay: 1100 }, no_results_message: true,
+            linked_filters: true,
+            col_3: 'select',
+            col_4: 'select',
+            col_5: 'select',
+            col_9: 'multiple',
+            col_10: 'select',
+            locale: 'en-US',
+            col_types: [
+                'caseinsensitivestring',
+                'caseinsensitivestring',
+                'caseinsensitivestring',
+                'caseinsensitivestring',
+                'caseinsensitivestring',
+                'caseinsensitivestring',
+                'caseinsensitivestring',
+                'caseinsensitivestring',
+                'caseinsensitivestring',
+                'caseinsensitivestring',
+                'caseinsensitivestring',
+                'caseinsensitivestring',
+                'caseinsensitivestring',
+                'caseinsensitivestring',
+                'caseinsensitivestring',
+                'date',
+                'caseinsensitivestring'
+            ],
+            watermark: ['', 'try owner||reader', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''],
+            extensions: [{ name: 'colsVisibility', text: 'Columns: ', enable_tick_all: true },{ name: 'sort' }]
+        };
+        var tf = new TableFilter('ScopeInsights_RoleAssignments_9e23ff7c_2eb1_4521_9d68_b76331cb4d92', tfConfig4ScopeInsights_RoleAssignments_9e23ff7c_2eb1_4521_9d68_b76331cb4d92);
+        tf.init();}}
+    </script>
+    </td></tr><!--rsi-->
+            </table>
+        </div>
+        </div>
+        <div class="footer">
+            <div class="VersionDiv VersionLatest"></div>
+            <div class="VersionDiv VersionThis"></div>
+            <div class="VersionAlert"></div>
+        </div>
+        <script src="https://www.azadvertizer.net/azgovvizv4/js/toggle_v004_004.js"></script>
+        <script src="https://www.azadvertizer.net/azgovvizv4/js/collapsetable_v004_001.js"></script>
+        <script src="https://www.azadvertizer.net/azgovvizv4/js/fitty_v004_001.min.js"></script>
+        <script src="https://www.azadvertizer.net/azgovvizv4/js/version_v004_004.js"></script>
+        <script src="https://www.azadvertizer.net/azgovvizv4/js/autocorrectOff_v004_001.js"></script>
+        <script>
+            fitty('#fitme', {
+                minSize: 7,
+                maxSize: 10
+            });
+        </script>
+        <script>
+            $("#getImage").on('click', function () {
+
+            element = document.getElementById('saveAsImageArea')
+            var images = element.getElementsByTagName('img');
+            var l = images.length;
+            for (var i = 0; i < l; i++) {
+                images[0].parentNode.removeChild(images[0]);
+            }
+
+            var scale = 3;
+            domtoimage.toPng(element, { quality: 0.95 , width: element.clientWidth * scale,
+                height: element.clientHeight * scale,
+                style: {
+                    transform: 'scale('+scale+')',
+                    transformOrigin: 'top left'
+            }})
+                .then(function (dataUrl) {
+                var link = document.createElement('a');
+                link.download = 'AzGovViz_6.7.2_20251123_222009_01c9c0cb-6231-4021-89ef-3f15739368de.png';
+                link.href = dataUrl;
+                link.click();
+            });
+
+            })
+        </script>
+    </body>
+</html>

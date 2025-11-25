@@ -1,0 +1,10 @@
+{
+  "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-adb-dev-01/providers/microsoft.storage/storageaccounts/saadbuc02/providers/microsoft.authorization/roleassignments/205b78a0-261f-4cf6-8d62-0f89a1845d7a",
+  "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-ADB-DEV-01/providers/Microsoft.Storage/storageAccounts/saadbuc02",
+  "DisplayName": "unity-catalog-access-connector",
+  "SignInName": null,
+  "RoleDefinitionName": "Storage Blob Data Contributor",
+  "RoleDefinitionId": "ba92f5b4-2d11-453d-a403-e96b0029c9fe",
+  "ObjectId": "e0b0f96c-ec15-4f23-bdf3-e196748ebd09",
+  "ObjectType": "ServicePrincipal"
+}

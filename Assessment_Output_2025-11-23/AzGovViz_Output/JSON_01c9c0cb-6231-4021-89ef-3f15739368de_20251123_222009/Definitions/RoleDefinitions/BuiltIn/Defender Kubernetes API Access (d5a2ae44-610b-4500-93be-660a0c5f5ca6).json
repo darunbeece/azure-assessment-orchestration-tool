@@ -1,0 +1,29 @@
+{
+  "roleName": "Defender Kubernetes API Access",
+  "type": "BuiltInRole",
+  "description": "Grants Microsoft Defender for Cloud access to Azure Kubernetes Services",
+  "assignableScopes": [
+    "/"
+  ],
+  "permissions": [
+    {
+      "actions": [
+        "Microsoft.ContainerService/managedClusters/trustedAccessRoleBindings/write",
+        "Microsoft.ContainerService/managedClusters/trustedAccessRoleBindings/read",
+        "Microsoft.ContainerService/managedClusters/trustedAccessRoleBindings/delete",
+        "Microsoft.ContainerService/managedClusters/read",
+        "Microsoft.Features/features/read",
+        "Microsoft.Features/providers/features/read",
+        "Microsoft.Features/providers/features/register/action",
+        "Microsoft.Security/pricings/securityoperators/read"
+      ],
+      "notActions": [],
+      "dataActions": [],
+      "notDataActions": []
+    }
+  ],
+  "createdOn": "2023-01-13T15:12:20.5820146Z",
+  "updatedOn": "2025-09-15T15:09:06.0045496Z",
+  "createdBy": null,
+  "updatedBy": null
+}

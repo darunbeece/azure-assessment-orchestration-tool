@@ -1,0 +1,10 @@
+{
+  "RoleAssignmentId": "/providers/microsoft.management/managementgroups/indrasolcorp/providers/microsoft.authorization/roleassignments/c59d1fd0-b0ed-4c8d-be84-1167a4d3082a",
+  "Scope": "/providers/Microsoft.Management/managementGroups/IndrasolCorp",
+  "DisplayName": "Chandrasekhar Ilindra",
+  "SignInName": "chandra@indrasol.com",
+  "RoleDefinitionName": "Owner",
+  "RoleDefinitionId": "8e3af657-a8ff-443c-a75c-2fe8c4bcb635",
+  "ObjectId": "270e9f35-d93b-4373-8244-625af9e13b67",
+  "ObjectType": "User"
+}

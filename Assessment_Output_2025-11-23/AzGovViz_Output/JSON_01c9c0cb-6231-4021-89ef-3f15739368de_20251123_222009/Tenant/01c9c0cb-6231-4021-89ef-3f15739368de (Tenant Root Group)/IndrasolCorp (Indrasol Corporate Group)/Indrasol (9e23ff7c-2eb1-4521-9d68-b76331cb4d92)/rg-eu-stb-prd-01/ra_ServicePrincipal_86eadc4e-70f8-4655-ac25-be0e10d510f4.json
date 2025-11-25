@@ -1,0 +1,10 @@
+{
+  "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.authorization/roleassignments/86eadc4e-70f8-4655-ac25-be0e10d510f4",
+  "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01",
+  "DisplayName": "SPN-STB-PRD-03",
+  "SignInName": null,
+  "RoleDefinitionName": "Web Plan Contributor",
+  "RoleDefinitionId": "2cc479cb-7b4d-49a8-b449-8c00fd0f0a4b",
+  "ObjectId": "4a9fa455-6ddd-4f3c-a862-fc3e573fb7e5",
+  "ObjectType": "ServicePrincipal"
+}

@@ -1,0 +1,10 @@
+{
+  "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/38d2cd6b-93ad-42ee-86d7-882fa9660683",
+  "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.ContainerRegistry/registries/securetrack",
+  "DisplayName": "Raghavendra Dinesh",
+  "SignInName": "Raghavendra.Dinesh@indrasol.com",
+  "RoleDefinitionName": "Reader",
+  "RoleDefinitionId": "acdd72a7-3385-48ef-bd42-f606fba81ae7",
+  "ObjectId": "585b7c31-eff9-4edd-92db-d7941b041eac",
+  "ObjectType": "User"
+}

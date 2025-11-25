@@ -1,0 +1,28 @@
+{
+  "properties": {
+    "roleName": "FHIR Data Importer",
+    "type": "BuiltInRole",
+    "description": "Role allows user or principal to read and import FHIR Data",
+    "assignableScopes": [
+      "/"
+    ],
+    "permissions": [
+      {
+        "actions": [],
+        "notActions": [],
+        "dataActions": [
+          "Microsoft.HealthcareApis/workspaces/fhirservices/resources/read",
+          "Microsoft.HealthcareApis/workspaces/fhirservices/resources/import/action"
+        ],
+        "notDataActions": []
+      }
+    ],
+    "createdOn": "2022-04-19T14:05:02.2341374Z",
+    "updatedOn": "2022-04-21T15:21:45.3114429Z",
+    "createdBy": null,
+    "updatedBy": null
+  },
+  "id": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/Microsoft.Authorization/roleDefinitions/4465e953-8ced-4406-a58e-0f6e3f3b530b",
+  "type": "Microsoft.Authorization/roleDefinitions",
+  "name": "4465e953-8ced-4406-a58e-0f6e3f3b530b"
+}

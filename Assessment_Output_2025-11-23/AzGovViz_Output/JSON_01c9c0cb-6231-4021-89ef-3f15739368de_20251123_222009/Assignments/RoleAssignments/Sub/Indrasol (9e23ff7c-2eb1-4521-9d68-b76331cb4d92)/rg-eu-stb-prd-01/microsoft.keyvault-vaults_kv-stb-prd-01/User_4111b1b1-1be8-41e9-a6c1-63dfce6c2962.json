@@ -1,0 +1,10 @@
+{
+  "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/4111b1b1-1be8-41e9-a6c1-63dfce6c2962",
+  "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.KeyVault/vaults/KV-STB-PRD-01",
+  "DisplayName": "Rithin Gullapalli",
+  "SignInName": "rithin.gullapalli@indrasol.com",
+  "RoleDefinitionName": "Key Vault Secrets Officer",
+  "RoleDefinitionId": "b86a8fe4-44ce-4948-aee5-eccb2c155cd7",
+  "ObjectId": "0615080f-1c3f-4f04-9714-e2e05d31a97f",
+  "ObjectType": "User"
+}

@@ -1,0 +1,10 @@
+{
+  "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/6dada076-4a0e-4f99-b7b9-4a7a9fe40cf5",
+  "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92",
+  "DisplayName": "Karthik Gudipally",
+  "SignInName": "karthik.gudipally@indrasol.com",
+  "RoleDefinitionName": "Reader",
+  "RoleDefinitionId": "acdd72a7-3385-48ef-bd42-f606fba81ae7",
+  "ObjectId": "8013e283-7b3a-4c0e-b473-fa0a938c7567",
+  "ObjectType": "User"
+}

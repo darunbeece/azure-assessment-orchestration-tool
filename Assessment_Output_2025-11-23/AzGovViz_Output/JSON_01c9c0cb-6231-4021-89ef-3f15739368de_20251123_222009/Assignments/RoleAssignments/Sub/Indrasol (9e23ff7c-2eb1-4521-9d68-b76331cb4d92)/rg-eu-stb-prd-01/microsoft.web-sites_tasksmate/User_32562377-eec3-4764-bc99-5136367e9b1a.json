@@ -1,0 +1,10 @@
+{
+  "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/tasksmate/providers/microsoft.authorization/roleassignments/32562377-eec3-4764-bc99-5136367e9b1a",
+  "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.Web/sites/tasksmate",
+  "DisplayName": "Dharmatej Nandikanti",
+  "SignInName": "dharmatej.nandikanti@indrasol.com",
+  "RoleDefinitionName": "Website Contributor",
+  "RoleDefinitionId": "de139f84-1756-47ae-9be6-808fbbe84772",
+  "ObjectId": "d7cdc6c8-14da-4cc1-a7a7-f9e6b58bef7d",
+  "ObjectType": "User"
+}

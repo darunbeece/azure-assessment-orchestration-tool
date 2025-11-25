@@ -1,0 +1,10 @@
+{
+  "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/723229a4-7e12-4a2d-9f4a-b75c12277dde",
+  "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.KeyVault/vaults/KV-STB-PRD-01",
+  "DisplayName": "Dharmatej Nandikanti",
+  "SignInName": "dharmatej.nandikanti@indrasol.com",
+  "RoleDefinitionName": "Key Vault Secrets Officer",
+  "RoleDefinitionId": "b86a8fe4-44ce-4948-aee5-eccb2c155cd7",
+  "ObjectId": "d7cdc6c8-14da-4cc1-a7a7-f9e6b58bef7d",
+  "ObjectType": "User"
+}

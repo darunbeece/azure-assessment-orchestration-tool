@@ -1,0 +1,10 @@
+{
+  "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/f16824f9-cfbe-4574-a4f4-050ff48be9f5",
+  "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.ContainerRegistry/registries/securetrack",
+  "DisplayName": "indraone",
+  "SignInName": null,
+  "RoleDefinitionName": "AcrPush",
+  "RoleDefinitionId": "8311e382-0749-4cb8-b61a-304f252e45ec",
+  "ObjectId": "869c12ab-2663-4296-8e42-93a5f0c4ee59",
+  "ObjectType": "ServicePrincipal"
+}

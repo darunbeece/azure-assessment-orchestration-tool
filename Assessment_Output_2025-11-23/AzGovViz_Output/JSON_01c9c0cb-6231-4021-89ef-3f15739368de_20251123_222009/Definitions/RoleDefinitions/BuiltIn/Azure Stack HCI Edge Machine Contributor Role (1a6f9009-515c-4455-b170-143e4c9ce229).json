@@ -1,0 +1,22 @@
+{
+  "roleName": "Azure Stack HCI Edge Machine Contributor Role",
+  "type": "BuiltInRole",
+  "description": "Microsoft.AzureStackHCI Edge Machine Contributor Role",
+  "assignableScopes": [
+    "/"
+  ],
+  "permissions": [
+    {
+      "actions": [
+        "Microsoft.AzureStackHCI/EdgeMachines/*"
+      ],
+      "notActions": [],
+      "dataActions": [],
+      "notDataActions": []
+    }
+  ],
+  "createdOn": "2025-01-31T17:57:03.7837888Z",
+  "updatedOn": "2025-01-31T17:57:03.7837888Z",
+  "createdBy": null,
+  "updatedBy": null
+}

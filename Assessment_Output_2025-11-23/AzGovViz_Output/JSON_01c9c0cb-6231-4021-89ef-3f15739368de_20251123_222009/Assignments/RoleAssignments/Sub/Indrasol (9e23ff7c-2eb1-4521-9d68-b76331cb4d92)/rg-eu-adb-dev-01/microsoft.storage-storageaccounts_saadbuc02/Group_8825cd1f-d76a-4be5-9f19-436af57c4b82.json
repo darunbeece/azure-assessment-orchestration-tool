@@ -1,0 +1,10 @@
+{
+  "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-adb-dev-01/providers/microsoft.storage/storageaccounts/saadbuc02/providers/microsoft.authorization/roleassignments/8825cd1f-d76a-4be5-9f19-436af57c4b82",
+  "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-ADB-DEV-01/providers/Microsoft.Storage/storageAccounts/saadbuc02",
+  "DisplayName": "ADB-METASTORE-ADMIN",
+  "SignInName": null,
+  "RoleDefinitionName": "Storage Blob Data Contributor",
+  "RoleDefinitionId": "ba92f5b4-2d11-453d-a403-e96b0029c9fe",
+  "ObjectId": "fc0a8ef6-0fa4-42eb-9d94-1e4d92044b40",
+  "ObjectType": "Group"
+}

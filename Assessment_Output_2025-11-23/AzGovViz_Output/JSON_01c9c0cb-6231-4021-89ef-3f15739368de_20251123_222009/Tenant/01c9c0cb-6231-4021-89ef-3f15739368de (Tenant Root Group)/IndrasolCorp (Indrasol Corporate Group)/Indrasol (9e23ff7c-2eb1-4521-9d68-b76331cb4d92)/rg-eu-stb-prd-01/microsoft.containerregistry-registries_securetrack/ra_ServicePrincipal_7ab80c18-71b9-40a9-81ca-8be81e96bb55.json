@@ -1,0 +1,10 @@
+{
+  "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.containerregistry/registries/securetrack/providers/microsoft.authorization/roleassignments/7ab80c18-71b9-40a9-81ca-8be81e96bb55",
+  "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.ContainerRegistry/registries/securetrack",
+  "DisplayName": "Indraone",
+  "SignInName": null,
+  "RoleDefinitionName": "AcrDelete",
+  "RoleDefinitionId": "c2f4ef07-c644-48eb-af81-4b1b4947fb11",
+  "ObjectId": "d3aefd40-748e-4eb4-b2b2-0dbdd432a7dd",
+  "ObjectType": "ServicePrincipal"
+}

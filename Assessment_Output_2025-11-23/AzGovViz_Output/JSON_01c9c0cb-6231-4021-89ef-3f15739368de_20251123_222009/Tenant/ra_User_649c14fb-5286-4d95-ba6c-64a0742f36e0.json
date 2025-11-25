@@ -1,0 +1,10 @@
+{
+  "RoleAssignmentId": "/providers/microsoft.authorization/roleassignments/649c14fb-5286-4d95-ba6c-64a0742f36e0",
+  "Scope": "/",
+  "DisplayName": "Arun D",
+  "SignInName": "arund@indrasol.com",
+  "RoleDefinitionName": "User Access Administrator",
+  "RoleDefinitionId": "18d7d88d-d35e-4fb5-a5c3-7773c20a72d9",
+  "ObjectId": "037ca6a5-ac26-435b-a4d0-682d586a8d7a",
+  "ObjectType": "User"
+}

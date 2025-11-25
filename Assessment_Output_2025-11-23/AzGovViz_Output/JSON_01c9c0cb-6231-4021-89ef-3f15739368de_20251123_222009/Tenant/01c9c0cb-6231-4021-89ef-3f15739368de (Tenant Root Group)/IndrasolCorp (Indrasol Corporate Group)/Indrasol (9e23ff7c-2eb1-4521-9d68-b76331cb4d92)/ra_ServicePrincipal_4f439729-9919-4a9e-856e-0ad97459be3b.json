@@ -1,0 +1,10 @@
+{
+  "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/4f439729-9919-4a9e-856e-0ad97459be3b",
+  "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92",
+  "DisplayName": "SPN-SCAN-POC-01",
+  "SignInName": null,
+  "RoleDefinitionName": "scan_role",
+  "RoleDefinitionId": "83ed39fd-30c2-46e2-a0c6-67fc2ceb66c0",
+  "ObjectId": "c997838c-d264-4698-abf4-3ef3c02d1a04",
+  "ObjectType": "ServicePrincipal"
+}

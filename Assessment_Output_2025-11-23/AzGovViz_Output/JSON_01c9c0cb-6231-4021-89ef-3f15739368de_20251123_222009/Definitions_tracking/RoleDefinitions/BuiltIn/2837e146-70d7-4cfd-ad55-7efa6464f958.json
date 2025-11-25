@@ -1,0 +1,32 @@
+{
+  "properties": {
+    "roleName": "Trusted Signing Certificate Profile Signer",
+    "type": "BuiltInRole",
+    "description": "Sign files with a certificate profile. This role is in preview and subject to change.",
+    "assignableScopes": [
+      "/"
+    ],
+    "permissions": [
+      {
+        "actions": [
+          "Microsoft.CodeSigning/*/read",
+          "Microsoft.Authorization/*/read",
+          "Microsoft.Resources/deployments/*",
+          "Microsoft.Resources/subscriptions/resourceGroups/read"
+        ],
+        "notActions": [],
+        "dataActions": [
+          "Microsoft.CodeSigning/certificateProfiles/Sign/action"
+        ],
+        "notDataActions": []
+      }
+    ],
+    "createdOn": "2021-08-16T23:17:53.0002693Z",
+    "updatedOn": "2024-04-08T15:07:46.2519733Z",
+    "createdBy": null,
+    "updatedBy": null
+  },
+  "id": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/Microsoft.Authorization/roleDefinitions/2837e146-70d7-4cfd-ad55-7efa6464f958",
+  "type": "Microsoft.Authorization/roleDefinitions",
+  "name": "2837e146-70d7-4cfd-ad55-7efa6464f958"
+}

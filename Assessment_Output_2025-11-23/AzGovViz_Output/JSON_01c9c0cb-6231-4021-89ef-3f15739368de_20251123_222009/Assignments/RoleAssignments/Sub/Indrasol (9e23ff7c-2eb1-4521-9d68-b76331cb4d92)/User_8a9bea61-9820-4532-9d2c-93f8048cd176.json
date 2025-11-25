@@ -1,0 +1,10 @@
+{
+  "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/providers/microsoft.authorization/roleassignments/8a9bea61-9820-4532-9d2c-93f8048cd176",
+  "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92",
+  "DisplayName": "Rithin Gullapalli",
+  "SignInName": "rithin.gullapalli@indrasol.com",
+  "RoleDefinitionName": "Reader",
+  "RoleDefinitionId": "acdd72a7-3385-48ef-bd42-f606fba81ae7",
+  "ObjectId": "0615080f-1c3f-4f04-9714-e2e05d31a97f",
+  "ObjectType": "User"
+}

@@ -1,0 +1,10 @@
+{
+  "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.authorization/roleassignments/d202422c-fe90-4c7f-9ed3-b927ca21b493",
+  "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01",
+  "DisplayName": "Rithin Gullapalli",
+  "SignInName": "rithin.gullapalli@indrasol.com",
+  "RoleDefinitionName": "User Access Administrator",
+  "RoleDefinitionId": "18d7d88d-d35e-4fb5-a5c3-7773c20a72d9",
+  "ObjectId": "0615080f-1c3f-4f04-9714-e2e05d31a97f",
+  "ObjectType": "User"
+}

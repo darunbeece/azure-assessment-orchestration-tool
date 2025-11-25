@@ -1,0 +1,10 @@
+{
+  "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.web/sites/csa-sfo/providers/microsoft.authorization/roleassignments/ee8ea74b-0278-4a29-b397-7eda4ae5aff8",
+  "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.Web/sites/csa-sfo",
+  "DisplayName": "Keerthi Yerabolu",
+  "SignInName": "keerthi.yerabolu@indrasol.com",
+  "RoleDefinitionName": "Website Contributor",
+  "RoleDefinitionId": "de139f84-1756-47ae-9be6-808fbbe84772",
+  "ObjectId": "3c9039c5-8c67-42e1-9b86-2b1869ce2a75",
+  "ObjectType": "User"
+}

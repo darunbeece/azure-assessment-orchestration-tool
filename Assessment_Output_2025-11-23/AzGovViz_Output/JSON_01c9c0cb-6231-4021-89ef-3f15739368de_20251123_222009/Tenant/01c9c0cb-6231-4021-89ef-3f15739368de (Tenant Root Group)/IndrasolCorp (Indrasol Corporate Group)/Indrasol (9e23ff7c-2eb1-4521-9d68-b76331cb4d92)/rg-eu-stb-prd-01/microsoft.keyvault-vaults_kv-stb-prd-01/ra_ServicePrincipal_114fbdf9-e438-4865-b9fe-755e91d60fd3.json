@@ -1,0 +1,10 @@
+{
+  "RoleAssignmentId": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourcegroups/rg-eu-stb-prd-01/providers/microsoft.keyvault/vaults/kv-stb-prd-01/providers/microsoft.authorization/roleassignments/114fbdf9-e438-4865-b9fe-755e91d60fd3",
+  "Scope": "/subscriptions/9e23ff7c-2eb1-4521-9d68-b76331cb4d92/resourceGroups/RG-EU-STB-PRD-01/providers/Microsoft.KeyVault/vaults/KV-STB-PRD-01",
+  "DisplayName": "SPN-STB-PRD-03",
+  "SignInName": null,
+  "RoleDefinitionName": "Key Vault Secrets Officer",
+  "RoleDefinitionId": "b86a8fe4-44ce-4948-aee5-eccb2c155cd7",
+  "ObjectId": "4a9fa455-6ddd-4f3c-a862-fc3e573fb7e5",
+  "ObjectType": "ServicePrincipal"
+}
